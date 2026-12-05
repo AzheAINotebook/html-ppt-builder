@@ -6,7 +6,7 @@
 
 [![循环预览：工时表盘开场、成本卡翻面、团队人数变化时实时测算](examples/previews/team-overview.gif)](examples/previews/team-overview.mp4)
 
-🎬 [观看高清演示（MP4）](examples/previews/team-overview.mp4) · [视频原版 HTML（含逐页讲稿）](examples/team-proposal-original.html) · [新版 HTML（动态表盘封面）](examples/team-proposal.html)
+🎬 [观看高清演示（MP4）](examples/previews/team-overview.mp4) · [视频原版 HTML（含逐页讲稿）](examples/team-proposal-original.html) · [新版 HTML（现场互动版）](examples/team-proposal.html)
 
 ---
 
@@ -29,20 +29,22 @@
 
 ---
 
-## ✨ 演示视频中的 六种动效（附提示词）
+## ✨ 视频中的六种动效（附提示词）
 
 点击动图可以看高清 MP4。以下演示截取自实录案例《一个 5 人团队的算账提案》（第 2–7 页）。你可以直接复制右侧的**提示词模板**，把业务参数换成你自己的内容发给 Skill：
 
 | 效果实录 | 适用场景与提示词模板 |
 | :--- | :--- |
 | **第 2 页 · 悬停聚焦 (Hover Focus)**<br>[![悬停聚焦](examples/team-motion/audit.gif)](examples/team-motion/audit.mp4) | **适用场景**：多项数据罗列，突出核心矛盾。<br>**提示词参考**：<br>`在「工时去向审计」页，横向排列 5 张工时卡片。默认展示全貌，当鼠标悬停在占比 32% 的「汇报排版」卡片时，其余卡片压暗并虚化，放大高亮该卡片并展开年度损耗数据。` |
-| **第 3 页 · 分步递进 (Step Reveal)**<br>[![分步递进](examples/team-motion/friction.gif)](examples/team-motion/friction.mp4) | **适用场景**：拆解多阶段原因，引导听众注意力。<br>**提示词参考**：<br>`在「损耗拆解」页分步讲解 3 次格式摩擦。初始只展示第一项，之后我每按一次空格键，弹性展开下一张卡片，前面讲过的内容保持留在原位。` |
-| **第 4 页 · 翻卡揭晓 (3D Reveal)**<br>[![翻卡揭晓](examples/team-motion/bill.gif)](examples/team-motion/bill.mp4) | **适用场景**：制造悬念、反常识竞猜、调动全场参与感。<br>**提示词参考**：<br>`在「人才成本账单」页做一张 3D 悬念卡。正面写「时薪 300 元的专家，周五下午在忙什么？」，点击按钮或按键后 3D 翻转至背面，用醒目的大字揭晓「43.8%」，并附上具体去向分析。` |
+| **第 3 页 · 分步递进 (Step Reveal)**<br>[![分步递进](examples/team-motion/friction.gif)](examples/team-motion/friction.mp4) | **适用场景**：拆解多阶段原因，引导听众注意力。<br>**提示词参考**：<br>`在「损耗拆解」页分步讲解 3 次格式摩擦。三张卡各展示一个排版故障：标题越界、换行走样、截图里的旧数值。每按一次空格展开下一张，已经讲过的卡留在原位。` |
+| **第 4 页 · 翻卡揭晓 (3D Reveal)**<br>[![翻卡揭晓](examples/team-motion/bill.gif)](examples/team-motion/bill.mp4) | **适用场景**：制造悬念、反常识竞猜、调动全场参与感。<br>**提示词参考**：<br>`在「人才成本账单」页做一张 3D 悬念卡。正面左侧放夜间工位照片，右侧写「时薪 300 元的专家，周五下午在忙什么？」等观众猜过之后，点击卡片或按空格翻到背面，揭晓 43.8%，写出这段工时花在了哪里。` |
 | **第 5 页 · 跨页飞渡 (View Transition)**<br>[![跨页飞渡](examples/team-motion/bridge.gif)](examples/team-motion/bridge.mp4) | **适用场景**：逻辑承上启下，从个人个案过渡到团队大盘。<br>**提示词参考**：<br>`在过渡页使用平滑共享元素转场。上一页的「43.8% 隐形成本」标签不要淡出消失，而是在翻页时平滑位移并放大，随后移到团队测算区，仍标明这是个人追踪的比例。` |
-| **第 6 页 · 实时参数推演 (ROI Calculator)**<br>[![滑块推演](examples/team-motion/roi.gif)](examples/team-motion/roi.mp4) | **适用场景**：现场算账、成本与收益博弈、管理层汇报。<br>**提示词参考**：<br>`在「ROI 测算」页制作一个交互计算器。左侧提供「团队人数」拖动滑块（3–50 人，默认 5 人），右侧按 12、24、36、48 周画两组累计工时柱。拖动人数时，同步更新传统排版与 HTML 流程的工时、全年差额及折合价值；更改时薪只影响价值。` |
+| **第 6 页 · 实时参数推演 (ROI Calculator)**<br>[![滑块推演](examples/team-motion/roi.gif)](examples/team-motion/roi.mp4) | **适用场景**：现场算账、成本与收益博弈、管理层汇报。<br>**提示词参考**：<br>`在「ROI 测算」页制作一个交互计算器。把团队人数滑块（3–50 人，默认 5 人）放进磨砂面板。右侧按 12、24、36、48 周绘制成对的浅侧视柱，两种流程共用零线，每组依次升起。拖动人数时，同步更新传统排版与 HTML 流程的工时、全年差额及折合价值；更改时薪只影响价值。` |
 | **第 7 页 · 双状态对比 (Toggle Playback)**<br>[![双场景回放](examples/team-motion/replay.gif)](examples/team-motion/replay.mp4) | **适用场景**：新旧方案对照、改造前后体验流转。<br>**提示词参考**：<br>`在「双场景回放」页提供双态开关。默认展示冷灰色的旧流程（满屏返工与回路）；点击切换到「新协作流」后，让节点重新排成定逻辑、生成交互页、投屏定案三个步骤。` |
 
 ---
+
+第 4 页的夜间工位照片由 Zoshua Colah 拍摄。[查看照片原作与授权说明](examples/PHOTO-CREDITS.md)
 
 ## 📦 安装与配置
 
