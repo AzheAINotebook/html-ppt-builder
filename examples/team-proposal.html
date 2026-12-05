@@ -180,7 +180,7 @@ function replay(){let s=state.replay||0,f=s>0,nodes=f?newNodes:oldNodes;$('#repl
 all('.switch button').forEach((x,i)=>x.onclick=()=>set(i));$('.endbtn').onclick=()=>set(2);
 function render(){slides.forEach((s,i)=>s.classList.toggle('on',i===index));$('.grid').classList.toggle('focus',!!state.audit);all('.step').forEach((x,i)=>x.classList.toggle('active',i<=(state.friction||0)));$('.flowline').hidden=state.friction!==2;$('.flip').classList.toggle('turned',!!state.bill);replay();all('.badge').forEach(x=>x.style.viewTransitionName=current().contains(x)?'cost':'none');page.textContent=String(index+1).padStart(2,'0')+' / 07';hint.textContent=({cover:'空格或 → 翻页',audit:'移入第三栏聚焦 · → 继续',friction:'单击或按空格展开',bill:'点击卡片揭晓 · → 继续',bridge:'个人工时追踪 → 团队成本模型',roi:'拖动滑块推演 · → 继续',replay:step()===2?'提案完':'点击切换场景 · 空格推进'})[current().id];sync()}
 function go(i,auto=false){i=Math.max(0,Math.min(6,i));if(i===index)return;clearTimeout(tour);let old=current().id;let paint=()=>{index=i;render();$('aside').classList.remove('open')};if(document.startViewTransition&&(['bill','bridge'].includes(old))&&i===index+1)document.startViewTransition(paint);else paint();if(auto&&i===4)tour=setTimeout(()=>go(5),1500)}
-function advance(d){let s=step(),limit=caps[current().id]||0;if(s+d>=0&&s+d<=limit)set(s+d);else go(index+d,d>0)}
+function advance(d,autoBridge=true){let s=step(),limit=caps[current().id]||0;if(s+d>=0&&s+d<=limit)set(s+d);else go(index+d,d>0 && autoBridge)}
 prev.onclick=()=>go(index-1);next.onclick=()=>go(index+1,true);menu.onclick=()=>$('aside').classList.toggle('open');slides.forEach((s,i)=>{let b=document.createElement('button');b.textContent=(i+1)+'　'+s.dataset.title;b.onclick=()=>go(i);$('aside').append(b)});
 play.onclick=()=>document.documentElement.requestFullscreen();document.onfullscreenchange=()=>document.body.classList.toggle('play',!!document.fullscreenElement);
 onkeydown=e=>{if(e.target.matches('input'))return;if([' ','ArrowDown','ArrowUp','ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();if(e.key==='ArrowRight'||e.key==='ArrowLeft')go(index+(e.key==='ArrowRight'?1:-1),true);else advance(e.key==='ArrowUp'?-1:1)}};
@@ -235,6 +235,7 @@ function sync(){
     get('notes').value=readNote(slide);
     get('save-status').textContent='';
   }
+  get('restore-note').disabled=get('notes').value===slide.dataset.note;
   get('prev-page').disabled=index===0;
   get('next-page').disabled=index===slides.length-1;
   get('prev-step').disabled=index===0 && step()===0;
@@ -273,20 +274,31 @@ speaker.onclick=async()=>{
   <div class="controls"><button id="prev-page">← 上一页</button><button id="prev-step">↑ 上一步</button><button id="next-step">下一步</button><button id="next-page">下一页 →</button></div>
   <div class="next"><iframe id="next-preview" tabindex="-1" title="下一页预览"></iframe><div><small>下一页</small><h3 id="upcoming"></h3></div></div></article>
   <article><small>当前讲解</small><h2 id="cue"></h2><div id="model"><label for="size">团队规模　<span id="size-label"></span></label><input id="size" type="range" min="3" max="50"></div>
-  <div class="note-head"><label for="notes">本页讲稿</label><small id="save-status"></small></div><textarea id="notes"></textarea>
-  <p class="sub" id="placement">把此窗口留在讲师屏，在投影屏播放主窗口。</p></article></div>`;
+  <div class="note-head"><label for="notes">本页讲稿</label><button id="restore-note">恢复原稿</button></div><textarea id="notes"></textarea>
+  <small id="save-status" role="status"></small><p class="sub" id="placement">把此窗口留在讲师屏，在投影屏播放主窗口。</p></article></div>`;
   const get=id=>reader.getElementById(id);
   previews=[...reader.querySelectorAll('iframe')];
   get('prev-page').onclick=()=>go(index-1);
   get('next-page').onclick=()=>go(index+1);
   get('prev-step').onclick=()=>advance(-1);
-  get('next-step').onclick=()=>advance(1);
+  get('next-step').onclick=()=>advance(1,false);
   get('reset').onclick=()=>{start=Date.now();updateClock()};
   get('notes').oninput=e=>{
     const id=e.target.dataset.page,value=e.target.value;
     noteCache.set(id,value);
+    get('restore-note').disabled=value===current().dataset.note;
     try{localStorage.setItem(noteKey(id),value);get('save-status').textContent='已保存到本机'}
     catch{get('save-status').textContent='已保存在本次会话'}
+  };
+  get('restore-note').onclick=()=>{
+    const slide=current();
+    noteCache.set(slide.id,slide.dataset.note);
+    get('notes').value=slide.dataset.note;
+    get('restore-note').disabled=true;
+    try {
+      localStorage.removeItem(noteKey(slide.id));
+      get('save-status').textContent='已恢复本页原稿';
+    } catch { get('save-status').textContent='已在本次会话恢复原稿'; }
   };
   get('size').oninput=e=>{people.value=e.target.value;get('size-label').textContent=people.value+' 人';calc()};
   presenter.onresize=sync;
