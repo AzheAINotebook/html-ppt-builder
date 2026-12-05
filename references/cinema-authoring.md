@@ -12,11 +12,11 @@
 
 五种场景都有 `stages`。每个停点填写 `label`、`cue`、整数 `value`（0–100），还可以填写 `notes`。让 `cue` 对应眼前确实能看到的变化。`summaryStage` 是从零数的打印停点，默认取最后一个。颜色写六位十六进制，如 `#267967`。对照及纸带页会另给静态阅读所需的信息。
 
-最少改动的试做方法是从[科学馆试展的五页作者稿](cinema-examples.json)选一页，换主题、标题、材料和讲稿，再预览动作与生成文件。在技能目录运行：
+把这一页的标题、材料、停点和讲稿写入自己的 deck.json，然后在技能目录运行：
 
 ```sh
-python scripts/build_deck.py references/cinema-examples.json --outline
-python scripts/build_deck.py references/cinema-examples.json demo.html
+python scripts/build_deck.py deck.json --outline
+python scripts/build_deck.py deck.json demo.html
 ```
 
 打开 HTML，先按 ↓ 和 ↑ 检查预设，再拖动查看中间状态，最后打印预览。纸带拉远时应该始终认得近景的那张卡；分界滑过一个类别时，其横坐标应保持稳定；增长率取零时，所有柱子应当等高。线框换形后转动视角，检查远侧的线是否还能看清。

@@ -10,21 +10,12 @@ from tempfile import TemporaryDirectory
 from build_deck import embed_images
 
 ROOT = Path(__file__).resolve().parents[1]
-REF = ROOT / "references"
 ASSETS = ROOT / "assets"
 
 
-def read_data(name):
-    return json.loads((REF / name).read_text(encoding="utf-8-sig"))
-
-
-def build_catalog(output):
-    samples = read_data("catalog-samples.json")
-    deck = read_data("entrance-examples.json")
-    deck["title"] = "演示动效样板"
-    for filename in ("everyday-examples.json", "continuity-examples.json",
-                     "data-motion-examples.json", "scene-examples.json"):
-        deck["slides"].extend(read_data(filename)["slides"])
+def build_catalog(deck_path, catalog_path, output):
+    deck = json.loads(deck_path.read_text(encoding="utf-8-sig"))
+    samples = json.loads(catalog_path.read_text(encoding="utf-8-sig"))
     ids = {s["id"] for s in samples}
     if len(ids) != len(samples):
         raise ValueError("样板编号须唯一")
@@ -43,7 +34,7 @@ def build_catalog(output):
     if {s["id"] for s in deck["slides"]} != referenced:
         raise ValueError("样板引用了不存在的课件页")
     # Pack relative image paths before copying the merged input outside references/.
-    embed_images(deck, REF)
+    embed_images(deck, deck_path.resolve().parent)
     with TemporaryDirectory() as tmp:
         source, dest = Path(tmp) / "deck.json", Path(tmp) / "deck.html"
         source.write_text(json.dumps(deck,ensure_ascii=False),encoding="utf-8")
@@ -72,5 +63,8 @@ body.sampler-view.playback .workspace{background:var(--paper)}
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("deck", type=Path, help="课件 JSON")
+    parser.add_argument("catalog", type=Path, help="目录清单 JSON")
     parser.add_argument("output",type=Path,help="输出的作者样板 HTML")
-    build_catalog(parser.parse_args().output)
+    args = parser.parse_args()
+    build_catalog(args.deck, args.catalog, args.output)
