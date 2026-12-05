@@ -1,0 +1,191 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>一个 5 人团队的算账提案</title><style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden}body{background:#070a10;color:#eff4fa;font:20px "Microsoft YaHei",sans-serif;--mint:#79f1c1;--gold:#ffbd79;--muted:#99a6b8}main{position:absolute;width:1280px;height:720px;top:50%;left:50%;transform:translate(-50%,-50%) scale(var(--scale,1));overflow:hidden;background:#0b0f19}section{position:absolute;inset:0;padding:60px 72px;display:none;background:radial-gradient(ellipse at 84% 0%,#162d365e,transparent 64%),linear-gradient(#ffffff05 1px,transparent 1px),linear-gradient(90deg,#ffffff05 1px,transparent 1px);background-size:auto,48px 48px,48px 48px}section.on{display:block}small,.tag,footer,nav,aside{font:15px "Microsoft YaHei",sans-serif;letter-spacing:1px;color:var(--muted)}small{color:var(--mint);display:block;border-left:3px solid;padding-left:13px}.center{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;text-align:center;pointer-events:none}.center>*{pointer-events:auto}h1,h2,h3,p{margin:0}h1{font-size:76px;letter-spacing:-4px}h2{font-size:44px;letter-spacing:-2px;margin:24px 0 46px}h3{font-size:30px}.subtitle{margin-top:24px;font-size:28px;color:#b4c1cd}.tag,button,.pill{border:1px solid #ffffff2b;border-radius:30px;padding:9px 17px;background:#171e28;color:#dee6ed}button{cursor:pointer;font:inherit}button:hover,button:focus-visible{border-color:var(--mint)}.pulse{position:absolute;bottom:96px;left:0;width:100%;text-align:center;color:#a3b4bc;font-size:17px}.pulse:before,.dot{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mint);margin-right:12px;animation:breathe 2s infinite alternate}@keyframes breathe{to{box-shadow:0 0 20px var(--mint)}}footer{position:absolute;bottom:20px;left:72px;right:72px;border-top:1px solid #ffffff22;padding-top:13px;display:flex;align-items:center;justify-content:space-between}footer button,nav button{font-size:14px;padding:4px 11px}nav{position:absolute;right:65px;top:22px;display:flex;gap:6px;opacity:.6}nav:hover{opacity:1}aside{position:absolute;z-index:4;left:0;top:22%;background:#141c27;padding:15px;display:grid;gap:7px;transform:translateX(calc(-100% + 6px));transition:.2s}aside:hover,aside:focus-within,aside.open{transform:none}body.play nav,body.play aside,body.play footer button{display:none}.grid{display:flex;gap:12px}.auditCard,.panel,.step{background:linear-gradient(145deg,#263340aa,#111824dd);border:1px solid #71889a4d;border-radius:20px}.auditCard{width:20%;height:306px;padding:24px 17px;transition:.24s;display:flex;flex-direction:column;gap:19px}.num{font:600 54px/1.1 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}.meter{height:4px;background:#ffffff15}.meter i{display:block;background:#96b8b9;height:100%}.auditCard strong{font-size:21px}.loss{opacity:0;color:var(--gold);font-size:19px}.focus .auditCard:not(.target){opacity:.2;filter:blur(4px)}.focus .target{transform:scale(1.04);border-color:#f29d68;box-shadow:0 0 40px #ff804423}.focus .loss{opacity:1}.row{display:flex;gap:28px;align-items:center}.quote{width:280px;font-size:32px;line-height:1.6}.steps{display:flex;gap:10px;flex:1}.step{flex:0 0 68px;overflow:hidden;height:264px;padding:26px 15px;opacity:.45;transition:flex .65s cubic-bezier(.22,1.25,.4,1),opacity .4s}.step b{font:16px monospace;color:var(--mint)}.step p{margin-top:22px;color:#b9c5cf;line-height:1.65}.step.active{flex:1 1 0;opacity:1}.step h3{margin-top:37px;font-size:25px}.step:not(.active) :is(p,h3){visibility:hidden}.flowline{margin:24px 0 0 308px;height:3px;background:linear-gradient(90deg,#355d57,#95f5d6,#355d57);background-size:200%;animation:flow 2s linear infinite}@keyframes flow{to{background-position:200%}}.flip{position:relative;margin:36px auto;width:940px;height:440px;perspective:1500px;cursor:pointer}.inner{width:100%;height:100%;transform-style:preserve-3d;transition:transform .6s}.turned .inner{transform:rotateY(180deg)}.face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid #576975;border-radius:26px;display:grid;align-content:center;justify-items:center;text-align:center;gap:20px;background:linear-gradient(130deg,#253745,#101823);padding:30px}.face b{font:700 84px/1 "Segoe UI";color:var(--mint)}.face h3{line-height:1.5}.back{transform:rotateY(180deg);background:#1b2028}.back b{color:#ff9682}.badge{display:inline-block;border:1px solid #698a83;background:#152b29;border-radius:16px;padding:12px 20px;color:var(--mint)}.bridge{margin:88px auto 0;text-align:center}.bridge h2{font-size:58px;margin-bottom:24px}.bridge .badge{font-size:29px}.cols{display:grid;grid-template-columns:42% 1fr;gap:20px}.panel{padding:23px 28px}.panel label{display:block;margin:16px 0 5px}.panel output{float:right;color:var(--mint)}input{width:100%;accent-color:var(--mint);cursor:pointer}.panel button{font-size:17px;margin-right:5px}.selected{background:var(--mint);color:#0c2420}.value{font:650 65px/1.2 "Segoe UI";color:var(--mint)}.stats{display:flex;gap:44px;margin:12px 0}.stats b{font:600 31px "Segoe UI"}.stats label{margin:0;font-size:16px;color:#afbbc8}.bar{height:11px;background:#66778b;transition:width .15s}.bar.new{background:var(--mint)}.chart{display:grid;grid-template-columns:100px 1fr;align-items:center;gap:9px;font-size:14px}.fine{color:#a8b4c0;font-size:15px;margin-top:14px}.switch{display:flex;justify-content:center;gap:5px}.switch button{font-size:19px}.map{position:relative;height:283px;margin:24px auto;width:1000px}.node{position:absolute;top:var(--y);left:var(--x);transform:translate(-50%,-50%);border:1px solid #617083;background:#202936;padding:14px 18px;border-radius:12px;transition:.4s;white-space:nowrap}.map svg{position:absolute;width:100%;height:100%}.fresh{background-color:#0c2629}.fresh .node{border-color:#5aad92;background:#153830}.status{text-align:center;font-size:24px}.endbtn{display:block;margin:18px auto}.ending{background:#0b101a;z-index:2}.ending h2{color:#ffd492;font-size:53px;animation:gold 2s infinite alternate}@keyframes gold{to{text-shadow:0 0 28px #f8bd6044}}[hidden]{display:none!important}::view-transition-group(cost){animation-duration:.85s}::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}@media print{@page{size:1280px 720px;margin:0}html,body,main{position:static;overflow:visible;height:auto;transform:none}section,section.on{position:relative;display:block;width:1280px;height:720px;break-after:page;print-color-adjust:exact}aside,nav,footer{display:none}}
+
+#cover{isolation:isolate;background:radial-gradient(ellipse at 78% 46%,#263b40 0%,#101d26 32%,#0a121b 68%)}
+.cover-copy{position:absolute;left:76px;top:126px;z-index:2}
+.cover-copy small{color:#a7d9c6;letter-spacing:.12em}
+.cover-copy h1{margin:27px 0 20px;font-size:86px;font-weight:800;line-height:1.13;letter-spacing:-5px}
+.cover-copy h1 em{font:italic 700 104px/.9 Georgia,serif;color:#9ef6cb;margin:0 8px 0 3px}
+.cover-copy p{font-size:24px;color:#c4d1d8}
+.cover-copy .assumption{margin-top:50px;display:inline-flex;align-items:center;gap:12px;color:#a7b8c0;font-size:16px}
+.assumption:before{content:"";width:34px;height:2px;background:#f4b275}
+.dial{position:absolute;right:25px;top:65px;width:610px;height:575px}
+.dial svg{width:100%;height:100%;overflow:visible}
+.dial figcaption{position:absolute;bottom:13px;width:100%;text-align:center;font-size:17px;color:#b6d7cc;letter-spacing:.08em}
+.dial{margin:0}.dial .hand{transform-origin:300px 266px;transform:rotate(115.2deg)}
+#cover.on .hand{animation:measure 2.4s cubic-bezier(.18,.8,.25,1) both}
+#cover.on .arc{animation:drawArc 2.4s cubic-bezier(.18,.8,.25,1) both}
+#cover.on .cover-copy{animation:arrive .85s ease-out both}
+@keyframes measure{from{transform:rotate(0deg)}to{transform:rotate(115.2deg)}}
+@keyframes drawArc{from{stroke-dasharray:0 100}to{stroke-dasharray:32 100}}
+@keyframes arrive{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media screen{section.on:not(#cover)>small{letter-spacing:.13em}section.on:not(#cover) h2{animation:arrive .45s ease-out both}
+.auditCard.target,.back,.panel:has(.value){background:radial-gradient(ellipse at 95% 0%,#26403f 0%,#15252d 52%,#121923 100%)}
+.step.active{border-top:2px solid #79f1c1}.flip.turned .back b{color:#ffc08a}.value{font-variant-numeric:tabular-nums}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+@media print{#cover{-webkit-print-color-adjust:exact;print-color-adjust:exact}.cover-copy,.arc,.hand{animation:none!important}}
+</style><main>
+<section id="cover" data-title="提案定调" data-sec="12" data-note="先问观众，上周花了多少时间整理演示材料。"><div class="cover-copy"><small>团队效能提案</small><h1>一个 <em>5</em> 人团队的<br>算账提案</h1><p>每周 40 小时，花在了哪里？</p><span class="assumption">按案例假设测算</span></div>
+<figure class="dial"><svg viewBox="0 0 600 550" aria-label="40 小时中，排版与对齐占 32%，折合 12.8 小时" role="img">
+<defs><radialGradient id="face"><stop stop-color="#20343b"/><stop offset=".76" stop-color="#182831"/><stop offset="1" stop-color="#0b151f"/></radialGradient></defs>
+<circle cx="300" cy="266" r="237" fill="url(#face)" stroke="#547078"/><circle cx="300" cy="266" r="230" fill="none" stroke="#334c52"/>
+<path d="M300.00 69.00L300.00 48.00" stroke="#f6bd87" stroke-width="2.5"/>
+<path d="M311.04 55.29L311.41 48.30" stroke="#f6bd87" stroke-width="1"/>
+<path d="M322.06 56.16L322.79 49.19" stroke="#f6bd87" stroke-width="1"/>
+<path d="M333.01 57.60L334.10 50.68" stroke="#f6bd87" stroke-width="1"/>
+<path d="M343.87 59.61L345.32 52.76" stroke="#f6bd87" stroke-width="1"/>
+<path d="M353.06 67.99L356.42 55.43" stroke="#f6bd87" stroke-width="2.5"/>
+<path d="M365.20 65.33L367.37 58.67" stroke="#f6bd87" stroke-width="1"/>
+<path d="M375.62 69.01L378.12 62.48" stroke="#f6bd87" stroke-width="1"/>
+<path d="M385.82 73.24L388.67 66.85" stroke="#f6bd87" stroke-width="1"/>
+<path d="M395.79 78.00L398.97 71.76" stroke="#f6bd87" stroke-width="1"/>
+<path d="M398.50 95.39L409.00 77.21" stroke="#f6bd87" stroke-width="2.5"/>
+<path d="M414.92 89.04L418.73 83.17" stroke="#f6bd87" stroke-width="1"/>
+<path d="M424.02 95.30L428.14 89.63" stroke="#f6bd87" stroke-width="1"/>
+<path d="M432.79 102.02L437.19 96.58" stroke="#f6bd87" stroke-width="1"/>
+<path d="M441.19 109.20L445.87 103.99" stroke="#f6bd87" stroke-width="1"/>
+<path d="M444.96 121.04L454.15 111.85" stroke="#f6bd87" stroke-width="2.5"/>
+<path d="M456.80 124.81L462.01 120.13" stroke="#f6bd87" stroke-width="1"/>
+<path d="M463.98 133.21L469.42 128.81" stroke="#f6bd87" stroke-width="1"/>
+<path d="M470.70 141.98L476.37 137.86" stroke="#f6bd87" stroke-width="1"/>
+<path d="M476.96 151.08L482.83 147.27" stroke="#f6bd87" stroke-width="1"/>
+<path d="M470.61 167.50L488.79 157.00" stroke="#f6bd87" stroke-width="2.5"/>
+<path d="M488.00 170.21L494.24 167.03" stroke="#f6bd87" stroke-width="1"/>
+<path d="M492.76 180.18L499.15 177.33" stroke="#f6bd87" stroke-width="1"/>
+<path d="M496.99 190.38L503.52 187.88" stroke="#f6bd87" stroke-width="1"/>
+<path d="M500.67 200.80L507.33 198.63" stroke="#f6bd87" stroke-width="1"/>
+<path d="M498.01 212.94L510.57 209.58" stroke="#f6bd87" stroke-width="2.5"/>
+<path d="M506.39 222.13L513.24 220.68" stroke="#f6bd87" stroke-width="1"/>
+<path d="M508.40 232.99L515.32 231.90" stroke="#f6bd87" stroke-width="1"/>
+<path d="M509.84 243.94L516.81 243.21" stroke="#f6bd87" stroke-width="1"/>
+<path d="M510.71 254.96L517.70 254.59" stroke="#f6bd87" stroke-width="1"/>
+<path d="M497.00 266.00L518.00 266.00" stroke="#f6bd87" stroke-width="2.5"/>
+<path d="M510.71 277.04L517.70 277.41" stroke="#f6bd87" stroke-width="1"/>
+<path d="M509.84 288.06L516.81 288.79" stroke="#f6bd87" stroke-width="1"/>
+<path d="M508.40 299.01L515.32 300.10" stroke="#f6bd87" stroke-width="1"/>
+<path d="M506.39 309.87L513.24 311.32" stroke="#f6bd87" stroke-width="1"/>
+<path d="M498.01 319.06L510.57 322.42" stroke="#f6bd87" stroke-width="2.5"/>
+<path d="M500.67 331.20L507.33 333.37" stroke="#f6bd87" stroke-width="1"/>
+<path d="M496.99 341.62L503.52 344.12" stroke="#f6bd87" stroke-width="1"/>
+<path d="M492.76 351.82L499.15 354.67" stroke="#f6bd87" stroke-width="1"/>
+<path d="M488.00 361.79L494.24 364.97" stroke="#7b949b" stroke-width="1"/>
+<path d="M470.61 364.50L488.79 375.00" stroke="#7b949b" stroke-width="2.5"/>
+<path d="M476.96 380.92L482.83 384.73" stroke="#7b949b" stroke-width="1"/>
+<path d="M470.70 390.02L476.37 394.14" stroke="#7b949b" stroke-width="1"/>
+<path d="M463.98 398.79L469.42 403.19" stroke="#7b949b" stroke-width="1"/>
+<path d="M456.80 407.19L462.01 411.87" stroke="#7b949b" stroke-width="1"/>
+<path d="M444.96 410.96L454.15 420.15" stroke="#7b949b" stroke-width="2.5"/>
+<path d="M441.19 422.80L445.87 428.01" stroke="#7b949b" stroke-width="1"/>
+<path d="M432.79 429.98L437.19 435.42" stroke="#7b949b" stroke-width="1"/>
+<path d="M424.02 436.70L428.14 442.37" stroke="#7b949b" stroke-width="1"/>
+<path d="M414.92 442.96L418.73 448.83" stroke="#7b949b" stroke-width="1"/>
+<path d="M398.50 436.61L409.00 454.79" stroke="#7b949b" stroke-width="2.5"/>
+<path d="M395.79 454.00L398.97 460.24" stroke="#7b949b" stroke-width="1"/>
+<path d="M385.82 458.76L388.67 465.15" stroke="#7b949b" stroke-width="1"/>
+<path d="M375.62 462.99L378.12 469.52" stroke="#7b949b" stroke-width="1"/>
+<path d="M365.20 466.67L367.37 473.33" stroke="#7b949b" stroke-width="1"/>
+<path d="M353.06 464.01L356.42 476.57" stroke="#7b949b" stroke-width="2.5"/>
+<path d="M343.87 472.39L345.32 479.24" stroke="#7b949b" stroke-width="1"/>
+<path d="M333.01 474.40L334.10 481.32" stroke="#7b949b" stroke-width="1"/>
+<path d="M322.06 475.84L322.79 482.81" stroke="#7b949b" stroke-width="1"/>
+<path d="M311.04 476.71L311.41 483.70" stroke="#7b949b" stroke-width="1"/>
+<path d="M300.00 463.00L300.00 484.00" stroke="#7b949b" stroke-width="2.5"/>
+<path d="M288.96 476.71L288.59 483.70" stroke="#7b949b" stroke-width="1"/>
+<path d="M277.94 475.84L277.21 482.81" stroke="#7b949b" stroke-width="1"/>
+<path d="M266.99 474.40L265.90 481.32" stroke="#7b949b" stroke-width="1"/>
+<path d="M256.13 472.39L254.68 479.24" stroke="#7b949b" stroke-width="1"/>
+<path d="M246.94 464.01L243.58 476.57" stroke="#7b949b" stroke-width="2.5"/>
+<path d="M234.80 466.67L232.63 473.33" stroke="#7b949b" stroke-width="1"/>
+<path d="M224.38 462.99L221.88 469.52" stroke="#7b949b" stroke-width="1"/>
+<path d="M214.18 458.76L211.33 465.15" stroke="#7b949b" stroke-width="1"/>
+<path d="M204.21 454.00L201.03 460.24" stroke="#7b949b" stroke-width="1"/>
+<path d="M201.50 436.61L191.00 454.79" stroke="#7b949b" stroke-width="2.5"/>
+<path d="M185.08 442.96L181.27 448.83" stroke="#7b949b" stroke-width="1"/>
+<path d="M175.98 436.70L171.86 442.37" stroke="#7b949b" stroke-width="1"/>
+<path d="M167.21 429.98L162.81 435.42" stroke="#7b949b" stroke-width="1"/>
+<path d="M158.81 422.80L154.13 428.01" stroke="#7b949b" stroke-width="1"/>
+<path d="M155.04 410.96L145.85 420.15" stroke="#7b949b" stroke-width="2.5"/>
+<path d="M143.20 407.19L137.99 411.87" stroke="#7b949b" stroke-width="1"/>
+<path d="M136.02 398.79L130.58 403.19" stroke="#7b949b" stroke-width="1"/>
+<path d="M129.30 390.02L123.63 394.14" stroke="#7b949b" stroke-width="1"/>
+<path d="M123.04 380.92L117.17 384.73" stroke="#7b949b" stroke-width="1"/>
+<path d="M129.39 364.50L111.21 375.00" stroke="#7b949b" stroke-width="2.5"/>
+<path d="M112.00 361.79L105.76 364.97" stroke="#7b949b" stroke-width="1"/>
+<path d="M107.24 351.82L100.85 354.67" stroke="#7b949b" stroke-width="1"/>
+<path d="M103.01 341.62L96.48 344.12" stroke="#7b949b" stroke-width="1"/>
+<path d="M99.33 331.20L92.67 333.37" stroke="#7b949b" stroke-width="1"/>
+<path d="M101.99 319.06L89.43 322.42" stroke="#7b949b" stroke-width="2.5"/>
+<path d="M93.61 309.87L86.76 311.32" stroke="#7b949b" stroke-width="1"/>
+<path d="M91.60 299.01L84.68 300.10" stroke="#7b949b" stroke-width="1"/>
+<path d="M90.16 288.06L83.19 288.79" stroke="#7b949b" stroke-width="1"/>
+<path d="M89.29 277.04L82.30 277.41" stroke="#7b949b" stroke-width="1"/>
+<path d="M103.00 266.00L82.00 266.00" stroke="#7b949b" stroke-width="2.5"/>
+<path d="M89.29 254.96L82.30 254.59" stroke="#7b949b" stroke-width="1"/>
+<path d="M90.16 243.94L83.19 243.21" stroke="#7b949b" stroke-width="1"/>
+<path d="M91.60 232.99L84.68 231.90" stroke="#7b949b" stroke-width="1"/>
+<path d="M93.61 222.13L86.76 220.68" stroke="#7b949b" stroke-width="1"/>
+<path d="M101.99 212.94L89.43 209.58" stroke="#7b949b" stroke-width="2.5"/>
+<path d="M99.33 200.80L92.67 198.63" stroke="#7b949b" stroke-width="1"/>
+<path d="M103.01 190.38L96.48 187.88" stroke="#7b949b" stroke-width="1"/>
+<path d="M107.24 180.18L100.85 177.33" stroke="#7b949b" stroke-width="1"/>
+<path d="M112.00 170.21L105.76 167.03" stroke="#7b949b" stroke-width="1"/>
+<path d="M129.39 167.50L111.21 157.00" stroke="#7b949b" stroke-width="2.5"/>
+<path d="M123.04 151.08L117.17 147.27" stroke="#7b949b" stroke-width="1"/>
+<path d="M129.30 141.98L123.63 137.86" stroke="#7b949b" stroke-width="1"/>
+<path d="M136.02 133.21L130.58 128.81" stroke="#7b949b" stroke-width="1"/>
+<path d="M143.20 124.81L137.99 120.13" stroke="#7b949b" stroke-width="1"/>
+<path d="M155.04 121.04L145.85 111.85" stroke="#7b949b" stroke-width="2.5"/>
+<path d="M158.81 109.20L154.13 103.99" stroke="#7b949b" stroke-width="1"/>
+<path d="M167.21 102.02L162.81 96.58" stroke="#7b949b" stroke-width="1"/>
+<path d="M175.98 95.30L171.86 89.63" stroke="#7b949b" stroke-width="1"/>
+<path d="M185.08 89.04L181.27 83.17" stroke="#7b949b" stroke-width="1"/>
+<path d="M201.50 95.39L191.00 77.21" stroke="#7b949b" stroke-width="2.5"/>
+<path d="M204.21 78.00L201.03 71.76" stroke="#7b949b" stroke-width="1"/>
+<path d="M214.18 73.24L211.33 66.85" stroke="#7b949b" stroke-width="1"/>
+<path d="M224.38 69.01L221.88 62.48" stroke="#7b949b" stroke-width="1"/>
+<path d="M234.80 65.33L232.63 58.67" stroke="#7b949b" stroke-width="1"/>
+<path d="M246.94 67.99L243.58 55.43" stroke="#7b949b" stroke-width="2.5"/>
+<path d="M256.13 59.61L254.68 52.76" stroke="#7b949b" stroke-width="1"/>
+<path d="M266.99 57.60L265.90 50.68" stroke="#7b949b" stroke-width="1"/>
+<path d="M277.94 56.16L277.21 49.19" stroke="#7b949b" stroke-width="1"/>
+<path d="M288.96 55.29L288.59 48.30" stroke="#7b949b" stroke-width="1"/>
+<circle cx="300" cy="266" r="181" fill="none" stroke="#30484a" stroke-width="12"/>
+<circle class="arc" cx="300" cy="266" r="181" fill="none" stroke="#90eabe" stroke-width="12" transform="rotate(-90 300 266)" pathLength="100" stroke-dasharray="32 100"/>
+<g class="hand"><path d="M300 65l-6 19h12z" fill="#ffd0a2"/></g>
+<g fill="#9fb5b9" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="15"><text x="300" y="20">0 / 40 h</text><text x="559" y="272">10</text><text x="300" y="525">20</text><text x="41" y="272">30</text></g>
+<g text-anchor="middle"><text x="300" y="219" fill="#c0d5d1" font-size="19">排版与对齐</text><text x="300" y="302" fill="#effaf5" font-size="90" font-weight="650" font-family="Segoe UI, sans-serif">32<tspan font-size="37">%</tspan></text><text x="300" y="345" fill="#a4c8bc" font-size="19">12.8 / 40 小时</text></g>
+</svg></figure></section>
+<section id="audit" data-title="工时去向审计" data-sec="19" data-note="把鼠标移到排版栏，再移开查看整体。"><small>工时去向审计</small><h2>看似忙碌的 40 小时，究竟几小时在做业务？</h2><div class="grid"></div></section>
+<section id="friction" data-title="损耗拆解" data-sec="20" data-note="按空格逐项展开三个步骤。"><small>损耗拆解</small><h2>三次致命的“格式摩擦”</h2><div class="row"><div class="quote">“不是人不努力，是死排版拖垮了协作流”</div><div class="steps"></div></div><div class="flowline" hidden></div></section>
+<section id="bill" data-title="人才成本账单" data-sec="18" data-note="先请观众猜测，再点击卡片。"><small>人才成本账单</small><div class="flip" role="button" tabindex="0"><div class="inner"><div class="face"><b>?</b><h3>时薪 300 元的资深工程师 / 专家，<br>每周五下午在忙什么？</h3><span class="pill">点击揭晓真实工时追踪</span></div><div class="face back"><b>43.8%</b><h3>的时间在对齐文本框、找免费矢量图标、等上级批注格式</h3><p>“我们在用最贵的认知成本，做最廉价的像素搬运工。”</p><span class="badge">43.8% 隐形成本</span></div></div></div></section>
+<section id="bridge" data-title="从个人到团队" data-sec="8" data-note="观察同一个百分比怎样进入下一页。"><small>团队成本推演</small><div class="bridge"><span class="badge">43.8% 隐形成本</span><h2>一个人的周五，<br>放到整个团队呢？</h2></div></section>
+<section id="roi" data-title="ROI 实时测算模型" data-sec="34" data-note="调节人数，观察同一组假设下估算值的变化。"><small>ROI 实时测算模型</small><h2 style="margin-bottom:25px">引入新工具，我们一年究竟能省多少真金白银？</h2><div class="cols"><div class="panel"><div class="badge">43.8% 隐形成本 <span style="font-size:14px">／个人追踪基准</span></div><label for="people">团队规模 <output id="n"></output></label><input id="people" type="range" min="3" max="50" value="5"><label for="papers">周均材料/汇报篇数 <output id="q"></output></label><input id="papers" type="range" min="1" max="8" value="2"><label>团队平均时薪</label><div id="rates"></div></div><div class="panel"><div>折合释放价值</div><div class="value" id="money"></div><div class="stats"><div><label>年化节省工时</label><b id="hours"></b> hrs</div><div><label>交付提速率</label><b id="speed"></b></div></div><div class="chart">传统模式<div class="bar"></div>HTML 自动化<div class="bar new"></div></div><p class="fine" id="loads"></p></div></div><p class="fine">测算假设　每人每篇 4 小时 × 每年 48 周 · 材料工时减少 65% · 提速率按同等工时可交付篇数计算</p></section>
+<section id="replay" data-title="双场景回放" data-sec="20" data-note="切换两种流程，再点击定案收尾。"><small>双场景回放</small><div class="switch"><button>传统流程 · 周五 22:30</button><button>新协作流 · 周五 17:30</button></div><div class="map"><svg viewBox="0 0 1000 283"><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="#a8b7bb"/></marker></defs><g fill="none" stroke="#889eaa" stroke-width="2" marker-end="url(#arrow)"></g></svg></div><p class="status"></p><button class="endbtn" hidden>定案收尾 →</button><div class="center ending" hidden><del>格式对齐 · 颜色微调 · 截图粘贴 · 字体修复</del><h2>把时间，留给真正重要的表达和业务。</h2></div></section>
+<nav><button id="menu">目录</button><button id="play">播放</button><button id="speaker">演讲者</button><button onclick="print()">打印</button></nav><aside></aside><footer><span id="hint"></span><span><button id="prev">←</button>　<span id="page"></span>　<button id="next">→</button></span></footer></main>
+<script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],slides=all('section'),state={},caps={audit:1,friction:2,bill:1,replay:2};let index=0,rate=250,frame,shown=[0,0,0],presenter,arrival,tour,start=Date.now();
+const current=()=>slides[index],step=()=>state[current().id]||0;
+function resize(){document.documentElement.style.setProperty('--scale',Math.min(innerWidth/1280,innerHeight/720))}onresize=resize;resize();
+['需求对齐','核心研发/业务','汇报排版与胶片对齐','例会同步','上线交付'].forEach((name,i)=>{let v=[15,30,32,13,10][i];$('.grid').insertAdjacentHTML('beforeend','<div class="auditCard '+(i===2?'target':'')+'"><div class="num">'+v+'%</div><div class="meter"><i style="width:'+v+'%"></i></div><strong>'+name+'</strong>'+(i===2?'<span class="loss">每年累计吞噬 1,240 个高薪工时</span>':'')+'</div>')});
+[['初稿套版','把业务草稿逐段搬进模板，对齐标题与图表。'],['跨端走样','字体脱落、行距爆炸、二次微调'],['数据更新','Excel 改了一个数，全套 20 页重新截图']].forEach(([title,body],i)=>$('.steps').insertAdjacentHTML('beforeend','<div class="step"><b>0'+(i+1)+'</b><h3>'+title+'</h3><p>'+body+'</p></div>'));
+function set(v){state[current().id]=v;render()}
+$('.target').onmouseenter=()=>set(1);$('.target').onmouseleave=()=>{if(current().id==='audit')set(0)};$('#friction').onclick=()=>advance(1);$('.flip').onclick=()=>set(1-step());$('.flip').onkeydown=e=>{if(e.key==='Enter')set(1-step())};
+const fmt=x=>Math.round(x).toLocaleString('en-US');
+function calc(animated=true){let a=+people.value,b=+papers.value,total=a*b*192,h=total*.65,target=[h*rate,h,(1/.35-1)*100],from=shown.slice(),t=performance.now();n.value=a+' 人';q.value=b+' 篇/人';all('#rates button').forEach(x=>x.classList.toggle('selected',+x.dataset.rate===rate));cancelAnimationFrame(frame);function tick(now){let f=animated?1-(1-Math.min(1,(now-t)/230))**3:1;shown=target.map((v,i)=>from[i]+(v-from[i])*f);money.textContent='¥'+fmt(shown[0]);hours.textContent=fmt(shown[1]);speed.textContent='+'+shown[2].toFixed(1)+'%';if(f<1)frame=requestAnimationFrame(tick)}tick(t);let width=100*Math.sqrt(total/(50*8*192));all('.bar').forEach((x,i)=>x.style.width=width*(i?.35:1)+'%');loads.textContent='年度投入　'+fmt(total)+' → '+fmt(total*.35)+' 小时（柱长按比例缩放）'}
+;[150,250,350].forEach(v=>{let b=document.createElement('button');b.dataset.rate=v;b.textContent='¥'+v;b.onclick=()=>{rate=v;calc()};rates.append(b)});people.oninput=papers.oninput=()=>calc();calc(false);
+const oldNodes=[['写初稿',10,52],['格式报错',32,23],['领导批注改字号',55,61],['重新截图',76,24],['版本冲突',89,73]],newNodes=[['提示词定逻辑',16,50],['一键生成交互页',50,50],['在线投屏定案',84,50]];
+oldNodes.forEach(()=>$('.map').insertAdjacentHTML('beforeend','<div class="node"></div>'));
+function replay(){let s=state.replay||0,f=s>0,nodes=f?newNodes:oldNodes;$('#replay').classList.toggle('fresh',f);all('.node').forEach((x,i)=>{x.hidden=!nodes[i];if(nodes[i]){let [v,a,b]=nodes[i];x.textContent=v;x.style.setProperty('--x',a+'%');x.style.setProperty('--y',b+'%')}});$('.map g').innerHTML=(f?['M235 142H407','M596 142H758']:['M152 138L252 78','M382 75L460 148','M639 154L697 86','M805 91L870 175','M855 232Q664 308 554 208','M483 188Q277 248 151 169']).map(d=>'<path d="'+d+'"/>').join('');$('.status').textContent=f?'✓ 一次成型，直接演示，准时下班':'依然在微调像素，离准时下班还有 3 小时';all('.switch button').forEach((x,i)=>x.classList.toggle('selected',i===+f));$('.endbtn').hidden=s!==1;$('.ending').hidden=s!==2}
+all('.switch button').forEach((x,i)=>x.onclick=()=>set(i));$('.endbtn').onclick=()=>set(2);
+function render(){slides.forEach((s,i)=>s.classList.toggle('on',i===index));$('.grid').classList.toggle('focus',!!state.audit);all('.step').forEach((x,i)=>x.classList.toggle('active',i<=(state.friction||0)));$('.flowline').hidden=state.friction!==2;$('.flip').classList.toggle('turned',!!state.bill);replay();all('.badge').forEach(x=>x.style.viewTransitionName=current().contains(x)?'cost':'none');page.textContent=String(index+1).padStart(2,'0')+' / 07';hint.textContent=({cover:'空格或 → 翻页',audit:'移入第三栏聚焦 · → 继续',friction:'单击或按空格展开',bill:'点击卡片揭晓 · → 继续',bridge:'个人工时追踪 → 团队成本模型',roi:'拖动滑块推演 · → 继续',replay:step()===2?'提案完':'点击切换场景 · 空格推进'})[current().id];sync()}
+function go(i,auto=false){i=Math.max(0,Math.min(6,i));if(i===index)return;clearTimeout(tour);let old=current().id;let paint=()=>{index=i;render();$('aside').classList.remove('open')};if(document.startViewTransition&&(['bill','bridge'].includes(old))&&i===index+1)document.startViewTransition(paint);else paint();if(auto&&i===4)tour=setTimeout(()=>go(5),1500)}
+function advance(d){let s=step(),limit=caps[current().id]||0;if(s+d>=0&&s+d<=limit)set(s+d);else go(index+d,d>0)}
+prev.onclick=()=>go(index-1);next.onclick=()=>go(index+1,true);menu.onclick=()=>$('aside').classList.toggle('open');slides.forEach((s,i)=>{let b=document.createElement('button');b.textContent=(i+1)+'　'+s.dataset.title;b.onclick=()=>go(i);$('aside').append(b)});
+play.onclick=()=>document.documentElement.requestFullscreen();document.onfullscreenchange=()=>document.body.classList.toggle('play',!!document.fullscreenElement);
+onkeydown=e=>{if(e.target.matches('input'))return;if([' ','ArrowDown','ArrowUp','ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();if(e.key==='ArrowRight'||e.key==='ArrowLeft')go(index+(e.key==='ArrowRight'?1:-1),true);else advance(e.key==='ArrowUp'?-1:1)}};
+function sync(){if(!presenter||presenter.closed)return;const d=presenter.document,s=current();d.querySelector('h1').textContent=s.dataset.title;d.querySelector('p').textContent=s.dataset.note;d.querySelector('small').textContent='已同步 · '+page.textContent+' · 建议 '+s.dataset.sec+' 秒';d.querySelector('h3').textContent='下一页　'+(slides[index+1]?.dataset.title||'结束');d.querySelector('time').textContent='已用 '+Math.floor((Date.now()-start)/1000)+' 秒'}
+speaker.onclick=async()=>{presenter=open('','speaker','width=720,height=520');if(!presenter){alert('请允许演讲者弹窗');return}presenter.document.body.innerHTML='<style>body{background:#111a23;color:white;padding:35px;font:21px/1.8 Microsoft YaHei,sans-serif}small,time{color:#87ddbb}button{padding:8px 16px}</style><small></small><h1></h1><p></p><h3></h3><time></time>　<button>上一步</button> <button>下一步</button><div>可将此窗口移至第二屏</div>';presenter.document.querySelectorAll('button').forEach((x,i)=>x.onclick=()=>advance(i?1:-1));sync();try{let screens=await getScreenDetails(),other=screens.screens.find(s=>s!==screens.currentScreen);if(other)presenter.moveTo(other.availLeft,other.availTop)}catch{}};
+let saved;onbeforeprint=()=>{saved={...state};Object.assign(state,{audit:1,friction:2,bill:1,replay:2});render()};onafterprint=()=>{for(const k of Object.keys(state))delete state[k];Object.assign(state,saved);render()};setInterval(sync,1000);render();
+</script></html>
+
