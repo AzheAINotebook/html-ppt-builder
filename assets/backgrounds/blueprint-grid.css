@@ -1,0 +1,33 @@
+article[data-background="blueprint-grid"] > .slide-background {
+  overflow: hidden;
+  background: radial-gradient(ellipse at 93% 52%, #174558, #102c42 47%, #0b1c31 84%);
+}
+article[data-background="blueprint-grid"] > .slide-background::before {
+  content: "";
+  position: absolute;
+  inset: -84px;
+  background-image:
+    linear-gradient(#95e8eb42 1px, transparent 1px), linear-gradient(90deg, #95e8eb42 1px, transparent 1px),
+    linear-gradient(#87d6d91e 1px, transparent 1px), linear-gradient(90deg, #87d6d91e 1px, transparent 1px);
+  background-size: 84px 84px, 84px 84px, 21px 21px, 21px 21px;
+  mask-image: linear-gradient(90deg, #0001, #0004 40%, #000 79%);
+}
+article[data-background="blueprint-grid"] > .slide-background::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 16%;
+  width: 12%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, #96e3de10 84%, #b7f9ef46 99%, transparent);
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  body:not(.speaker-mode) #stage > article[data-background="blueprint-grid"][data-bg-motion="auto"]:not([hidden]) > .slide-background::before {
+    animation: ppt-blueprint-pan 34s linear infinite;
+  }
+  body:not(.speaker-mode) #stage > article[data-background="blueprint-grid"][data-bg-motion="auto"]:not([hidden]) > .slide-background::after {
+    animation: ppt-blueprint-sweep 12s ease-in-out infinite alternate;
+  }
+}
+@keyframes ppt-blueprint-pan { to { background-position: 84px 84px, 84px 84px, 21px 21px, 21px 21px; } }
+@keyframes ppt-blueprint-sweep { from { right: -5%; opacity: .15; } to { right: 42%; opacity: .8; } }

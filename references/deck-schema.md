@@ -28,10 +28,12 @@
 - `title`：浏览器标题、页脚和演讲者窗口标题。
 - `theme`：`blue-gold`、`slate`、`warm`；也可用 `tokens` 覆盖色彩变量，具体见设计约定。
 - `slides`：按展示顺序排列的页面。位置只决定显示顺序，不作为页面身份。
+- `backgroundPolicy` 可指定整套背景的选择方式、风格与动态偏好。启用方式和逐页覆盖见[背景素材与选择](backgrounds.md)。
 
 ## 单页
 
 - `id`：唯一且稳定，建议小写字母、数字、短横线；改顺序时不要改 ID。
+- `background` 可直接填写背景预设 ID，例如 `"cloudy-knoxville"`，也可指定本地图片或让本页沿用主题底。选择随页面 ID 保存在作者稿中。
 - `chapter`：章节名。目录按首次出现顺序生成；同章页面最好连续。
 - `layout`：`cover`、`content`、`comparison`、`question`、`process`、`demo`。版式决定内容呈现方式，不决定业务文字。
 - `title`、`subtitle`：学员可见标题与导语；`subtitle` 可省略。

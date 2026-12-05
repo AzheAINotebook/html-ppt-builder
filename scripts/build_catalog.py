@@ -8,6 +8,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 from build_deck import embed_images
+from backgrounds import rebase_photos
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets"
@@ -35,6 +36,7 @@ def build_catalog(deck_path, catalog_path, output):
         raise ValueError("样板引用了不存在的课件页")
     # Pack relative image paths before copying the merged input outside references/.
     embed_images(deck, deck_path.resolve().parent)
+    rebase_photos(deck, deck_path.resolve().parent)
     with TemporaryDirectory() as tmp:
         source, dest = Path(tmp) / "deck.json", Path(tmp) / "deck.html"
         source.write_text(json.dumps(deck,ensure_ascii=False),encoding="utf-8")

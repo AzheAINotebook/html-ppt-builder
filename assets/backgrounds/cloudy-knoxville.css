@@ -1,0 +1,3 @@
+article[data-background="cloudy-knoxville"] > .slide-background {
+  background: linear-gradient(120deg, #fdfbfb 0%, #ebedee 100%);
+}

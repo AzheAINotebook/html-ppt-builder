@@ -41,7 +41,8 @@
 .static-question p{margin:0;white-space:pre-wrap}.static-question p+p{margin-top:12px}.static-question mark{color:inherit;background:transparent;text-decoration:underline var(--accent) 3px;text-underline-offset:4px}
 .scene-slide.question,.scene-slide.cover{justify-content:flex-start}.scene-slide.question h1,.scene-slide.cover h1{color:var(--ink);font-size:42px}.scene-slide.question .eyebrow,.scene-slide.cover .eyebrow,.scene-slide.question .subtitle,.scene-slide.cover .subtitle{color:var(--muted);background:transparent}.scene-slide.question .slide-body{flex:1}
 @media print{.scene-live,.scene-controls{display:none!important}.scene-summary{display:block!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
-</style><style>/*__CONTINUITY_STYLE__*/</style><style>/*__ENTRANCES_STYLE__*/</style></head>
+</style><style>/*__CONTINUITY_STYLE__*/</style><style>/*__ENTRANCES_STYLE__*/</style>
+<style>/*__BACKGROUND_STYLE__*/</style></head>
 <body>
 <header class="topbar"><div class="brand" id="brand"></div><div class="tools"><button id="outline-open">课程目录</button><button id="speaker-open">演讲者视图</button><button id="play-open">播放模式</button><button id="print-open">打印讲义</button></div></header>
 <main class="layout"><nav class="chapters" id="chapters" tabindex="0" aria-label="课程章节"><div class="chapters-label">课程章节</div><div class="chapters-list" id="chapter-list"></div></nav><div class="workspace"><div class="stage-slot" id="stage-slot"><div class="stage" id="stage"></div></div></div></main>
@@ -112,7 +113,10 @@ function renderSlide(s,index){
   blocks.splice(position,0,sceneMarkup(position));
   blocks.push(sceneControls(s));
  }else if(s.motion)blocks.push(motionMarkup());
- return '<article class="slide '+esc(s.layout||"content")+(s.scene?' scene-slide':'')+'" data-slide-id="'+esc(s.id)+'" '+(chapter?'data-entrance="chapter" ':'')+(index?'hidden':'')+'><div class="eyebrow">'+esc(s.chapter)+' / '+String(index+1).padStart(2,"0")+(chapter?'<span aria-hidden="true" class="entrance-rule"></span>':'')+'</div><h1 tabindex="-1"'+(chapter?' class="entrance-title"':'')+'>'+esc(s.title)+'</h1>'+(s.subtitle?'<p class="subtitle">'+esc(s.subtitle)+'</p>':'')+'<div class="slide-body">'+blocks.join('')+(steps.length?'<div class="step-list">'+steps.map((step,i)=>'<section class="step" data-step="'+i+'"><strong>'+String(i+1).padStart(2,"0")+' · '+esc(step.title)+'</strong><p>'+esc(step.body||"")+'</p></section>').join('')+'</div><div class="step-actions"><button data-step-action="-1">← 上一步</button><button data-step-action="1">下一步 →</button></div>':'')+'</div><div class="slide-footer">'+esc(deck.title)+' · '+String(index+1).padStart(2,"0")+' / '+slides.length+'</div></article>';
+ const bg=s.bgResolved;
+ const backgroundAttrs=bg?' data-background="'+esc(bg.id)+'" data-bg-skin="'+esc(bg.skin)+'" data-bg-motion="'+esc(bg.motion)+'"':'';
+ const backdrop=bg?'<div class="slide-background" aria-hidden="true"></div>':'';
+ return '<article class="slide '+esc(s.layout||"content")+(s.scene?' scene-slide':'')+'"'+backgroundAttrs+' data-slide-id="'+esc(s.id)+'" '+(chapter?'data-entrance="chapter" ':'')+(index?'hidden':'')+'>'+backdrop+'<div class="eyebrow">'+esc(s.chapter)+' / '+String(index+1).padStart(2,"0")+(chapter?'<span aria-hidden="true" class="entrance-rule"></span>':'')+'</div><h1 tabindex="-1"'+(chapter?' class="entrance-title"':'')+'>'+esc(s.title)+'</h1>'+(s.subtitle?'<p class="subtitle">'+esc(s.subtitle)+'</p>':'')+'<div class="slide-body">'+blocks.join('')+(steps.length?'<div class="step-list">'+steps.map((step,i)=>'<section class="step" data-step="'+i+'"><strong>'+String(i+1).padStart(2,"0")+' · '+esc(step.title)+'</strong><p>'+esc(step.body||"")+'</p></section>').join('')+'</div><div class="step-actions"><button data-step-action="-1">← 上一步</button><button data-step-action="1">下一步 →</button></div>':'')+'</div><div class="slide-footer">'+esc(deck.title)+' · '+String(index+1).padStart(2,"0")+' / '+slides.length+'</div></article>';
 }
 $("stage").innerHTML=slides.map(renderSlide).join("");
 const elements=new Map([...$("stage").children].map(el=>[el.dataset.slideId,el]));
@@ -265,6 +269,15 @@ document.addEventListener('scene-action',event=>{
  if(event.target.closest('#speaker-next,.scene-summary'))return;
  handleSceneAction(event.detail);
 });
+if(deck.bgCredits?.length){
+ const creditLink=(url,label)=>/^https?:\/\//i.test(url||'')?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>':esc(label);
+ const items=deck.bgCredits.map(asset=>{
+   const pages=slides.flatMap((slide,index)=>slide.bgResolved?.id===asset.id?[index+1]:[]);
+   const notice=asset.licenseText?'<details><summary>许可全文</summary><pre>'+esc(asset.licenseText)+'</pre></details>':'';
+   return '<li><strong>'+esc(asset.label)+'</strong> <span>第 '+pages.join('、')+' 页</span><p>'+esc(asset.author)+' · '+creditLink(asset.source,'原作')+' · '+creditLink(asset.licenseUrl,asset.license)+'</p>'+(asset.changes?'<p>'+esc(asset.changes)+'</p>':'')+notice+'</li>';
+ });
+ $('outline').insertAdjacentHTML('beforeend','<details class="background-credits"><summary>背景素材署名</summary><ul>'+items.join('')+'</ul></details>');
+}
 function nav(){
  const groups=[...new Set(slides.map(s=>s.chapter))];
  $("chapter-list").innerHTML=groups.map((group,gi)=>'<div class="chapter-group"><button class="chapter-button '+(activeSlide().chapter===group?'active':'')+'" data-go="'+esc(slides.find(s=>s.chapter===group).id)+'">'+String(gi+1).padStart(2,"0")+' · '+esc(group)+'</button>'+slides.filter(s=>s.chapter===group).map(s=>'<button class="page-button" data-go="'+esc(s.id)+'" '+(s.id===activeSlide().id?'aria-current="page"':'')+'>'+esc(s.title)+'</button>').join('')+'</div>').join('');

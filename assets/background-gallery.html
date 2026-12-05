@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>幻灯片背景选型</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#192d32;background:#f5f5ef;font:16px/1.5 "Microsoft YaHei","PingFang SC",sans-serif}
+main{max-width:1360px;margin:auto;padding:clamp(18px,4vw,62px)}
+h1{font-size:clamp(28px,4vw,50px);line-height:1.2;letter-spacing:-.045em;margin:0 0 24px}
+.body{display:grid;grid-template-columns:minmax(154px,210px) 1fr;gap:clamp(16px,3vw,42px);align-items:start}
+nav{display:grid;border-top:1px solid #b7c4be}
+button{font:inherit;text-align:left;color:inherit;background:none;border:0;border-bottom:1px solid #cbd5ce;padding:11px 10px;cursor:pointer}
+button:hover{background:#e6eee7}button[aria-pressed=true]{background:#17382e;color:#f8fff8}
+:focus-visible{outline:3px solid #b45520;outline-offset:2px}
+.preview{min-width:0}iframe{width:100%;aspect-ratio:16/9;display:block;background:#1c2b32;border:0;pointer-events:none}
+.controls{display:flex;flex-wrap:wrap;align-items:end;gap:14px;margin-top:18px}
+.edit{flex:1 1 220px}.edit input{display:block;width:100%;padding:8px 12px;font:inherit;color:inherit;background:#fff;border:1px solid #97a89e;border-radius:3px}
+label{font-size:14px}.toggle{display:flex;align-items:center;gap:5px;padding-bottom:9px}.toggle input{accent-color:#17533c}
+.placement{font-size:15px;margin:17px 0 0}.byline{font-size:13px;color:#455a52;margin:6px 0 0}a{color:#205a48;text-underline-offset:3px}
+@media(max-width:760px){.body{display:flex;flex-direction:column;gap:14px}nav{width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}button{padding:7px;font-size:14px}.preview{width:100%}}
+</style>
+<main><h1>幻灯片背景选型</h1>
+<div class="body"><nav aria-label="选择背景"></nav><div class="preview">
+<iframe tabindex="-1" title="16:9 幻灯片预览"></iframe>
+<div class="controls"><label class="edit">用自己的标题试排<input id="title-input" maxlength="100"></label>
+<label class="toggle"><input id="show-title" type="checkbox" checked>显示文字</label></div>
+<p class="placement" aria-live="polite"></p><p class="byline"></p>
+</div></div></main>
+<script>
+const gallery=/*__GALLERY__*/null;
+const frame=document.querySelector('iframe'), nav=document.querySelector('nav');
+const title=document.getElementById('title-input'), showTitle=document.getElementById('show-title');
+const byline=document.querySelector('.byline');
+title.value=gallery.title;
+let selected=gallery.presets[0];
+function paint(){
+  frame.contentWindow.postMessage({type:'background-sample',id:selected.id,title:title.value,showTitle:showTitle.checked},'*');
+}
+function sourceLink(text,url){
+  const link=document.createElement('a');link.textContent=text;link.href=url;link.target='_blank';link.rel='noreferrer';return link;
+}
+function select(item){
+  selected=item;
+  for(const button of nav.children)button.setAttribute('aria-pressed',String(button.dataset.id===item.id));
+  document.querySelector('.placement').textContent=item.placement;
+  byline.replaceChildren(item.author+'　',sourceLink('原作',item.source),' · ',sourceLink(item.license,item.licenseUrl),'　'+item.changes);
+  paint();
+}
+for(const item of gallery.presets){
+  const button=document.createElement('button');button.type='button';button.textContent=item.label;button.dataset.id=item.id;
+  button.onclick=()=>select(item);nav.append(button);
+}
+title.addEventListener('input',paint);showTitle.addEventListener('change',paint);
+frame.addEventListener('load',()=>select(selected));
+frame.srcdoc=gallery.deck;
+</script></html>

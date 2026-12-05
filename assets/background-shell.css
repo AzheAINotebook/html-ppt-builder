@@ -1,0 +1,77 @@
+.slide[data-background] {
+  isolation: isolate;
+  --bg-heading: color-mix(in srgb, var(--ink) 70%, #14273b);
+  --bg-secondary: #41566a;
+  --bg-rule: #8395a8;
+  --bg-label-fill: #f7fafcec;
+  color: var(--bg-heading);
+}
+.slide[data-bg-skin="dark"] {
+  --bg-heading: #f5f9fb;
+  --bg-secondary: #d4e3e9;
+  --bg-rule: #8caaae;
+  --bg-label-fill: #0d263ce6;
+}
+.slide-background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+.slide[data-background^="user-"] > .slide-background {
+  background: linear-gradient(90deg, #09151dcf, #09151d87), var(--bg-image) center / cover no-repeat, #0b1f2d;
+}
+/* Scene and chapter styles also set these direct children. Keep their layout,
+   but always use the foreground that belongs to the chosen background. */
+.slide[data-background] > h1,
+.slide[data-background] > .slide-body > :is(.block-text, .bullets) {
+  color: var(--bg-heading) !important;
+}
+.slide[data-background] > :is(.subtitle, .slide-footer),
+.slide[data-background] .block-image figcaption,
+.slide[data-background] .scene-stage-label {
+  color: var(--bg-secondary) !important;
+}
+.slide[data-background] > .slide-footer {
+  border-color: var(--bg-rule);
+}
+.slide[data-background] > .eyebrow {
+  color: var(--bg-heading) !important;
+  background-color: var(--bg-label-fill);
+  border-color: var(--bg-rule);
+}
+.slide[data-background] :is(.callout, .flow-node, .step, .static-question, .table-wrap) {
+  color: var(--ink);
+}
+.slide[data-background] .table-wrap {
+  background-color: var(--paper);
+}
+.slide[data-background] .card {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--line);
+  border-top-color: var(--accent);
+}
+.slide[data-background] .card h2 { color: var(--ink); }
+.slide[data-bg-skin="dark"] .slide-body > :is(.scene-live, .scene-summary, .motion-host, .story-static-decision, .story-static-checklist) {
+  color: var(--ink);
+  background: var(--paper);
+  border-radius: 6px;
+}
+.slide[data-background] .slide-body > .story-static-metric { color: var(--bg-secondary); }
+.slide[data-background] .slide-body > .story-static-metric strong { color: var(--bg-heading); }
+.background-credits { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--line); }
+.background-credits summary { cursor: pointer; font-weight: 600; }
+.background-credits ul { margin: 10px 0 0; padding: 0; list-style: none; }
+.background-credits li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.background-credits li:last-child { border: 0; }
+.background-credits li > span, .background-credits p { color: var(--muted); font-size: 14px; }
+.background-credits p { margin: 4px 0; }
+.background-credits a { color: var(--ink); text-underline-offset: 3px; }
+.background-credits li details { margin-top: 6px; font-size: 13px; }
+.background-credits pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+@media print {
+  .slide[data-background] { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}

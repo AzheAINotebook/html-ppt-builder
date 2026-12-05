@@ -1,0 +1,9 @@
+article[data-background="fractal-mountains"] > .slide-background {
+  background-color: #102024;
+  background-image:
+    linear-gradient(94deg, #0a1a22a6, transparent 70%),
+    linear-gradient(0deg, #08131e70, transparent 42%),
+    var(--bg-image);
+  background-size: cover;
+  background-position: center;
+}

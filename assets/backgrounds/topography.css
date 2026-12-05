@@ -1,0 +1,13 @@
+article[data-background="topography"] > .slide-background {
+  background: linear-gradient(102deg, #f8f7f1 8%, #f0f1e8 69%, #dbe6dc 100%);
+}
+article[data-background="topography"] > .slide-background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--bg-image);
+  background-size: 475px 475px;
+  background-position: right -40px bottom -80px;
+  opacity: .20;
+  mask-image: linear-gradient(90deg, transparent 31%, #0005 59%, #000 88%);
+}

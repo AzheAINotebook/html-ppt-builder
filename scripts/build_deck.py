@@ -12,6 +12,7 @@ from pathlib import Path
 from everyday import KINDS as EVERYDAY_KINDS, STORY_KINDS, chapter_entrance, plan as plan_everyday
 from continuity import split_cues, compile_carry
 import cinema
+import backgrounds
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -362,6 +363,7 @@ def validate(deck):
             require(isinstance(step, dict), f"{label}.steps[{j}] 需要对象")
             check_text(step.get("title"), f"{label}.steps[{j}].title")
             check_text(step.get("body", ""), f"{label}.steps[{j}].body", True)
+    backgrounds.validate(deck)
 
 
 def embed_images(deck, source_dir):
@@ -416,6 +418,8 @@ def main():
         if scene is not None:
             slide["blocks"].pop(index)
             slide["scene"] = scene
+    background_plans, background_css = backgrounds.compile_backgrounds(
+        deck, args.input.resolve().parent, outline=args.outline)
     for i, (decision, requested) in enumerate(plans):
         slide = slides[i]
         neighbor = slides[i + 1] if i + 1 < len(slides) else None
@@ -425,13 +429,23 @@ def main():
         else:
             slide.pop("carry", None)
         if args.outline:
-            print(f"{i + 1:02d}  {slide['title']} ｜ {decision}" + (f" {transition}" if transition else ""))
+            detail = background_plans.get(slide["id"])
+            teaching = f"内容呈现：{decision}" if detail else decision
+            print(f"{i + 1:02d}  {slide['title']} ｜ {teaching}" + (f" {transition}" if transition else "")
+                  + (f" ｜ 背景：{detail}" if detail else ""))
     if args.outline:
         return
     validate(deck)
     embed_images(deck, args.input.resolve().parent)
+    # The published file carries resolved assets, never private local source paths.
+    deck.pop("backgroundPolicy", None)
+    for slide in slides:
+        slide.pop("background", None)
     payload = json.dumps(deck, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     template = (ROOT / "assets" / "deck-shell.html").read_text(encoding="utf-8")
+    marker = "/*__BACKGROUND_STYLE__*/"
+    require(template.count(marker) == 1, f"模板缺少背景占位符 {marker}")
+    template = template.replace(marker, background_css)
     scenes = {s["scene"]["type"] for s in slides if "scene" in s}
     # Optional controller hooks are compiled out of older decks, including their lines.
     if scenes & cinema.NAMES.keys():

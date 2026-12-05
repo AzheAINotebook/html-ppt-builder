@@ -1,0 +1,30 @@
+article[data-background="aurora-mesh"] > .slide-background {
+  overflow: hidden;
+  background: linear-gradient(110deg, #091727 12%, #102a38 68%, #152b37);
+}
+article[data-background="aurora-mesh"] > .slide-background::before,
+article[data-background="aurora-mesh"] > .slide-background::after {
+  content: "";
+  position: absolute;
+  inset: -14%;
+  filter: blur(24px);
+}
+article[data-background="aurora-mesh"] > .slide-background::before {
+  background: radial-gradient(ellipse 40% 31% at 77% 13%, #66cdbc, #266867 43%, transparent 79%),
+              radial-gradient(ellipse 38% 22% at 98% 84%, #bc9369, #714e3e 38%, transparent 75%);
+  transform: rotate(-12deg);
+}
+article[data-background="aurora-mesh"] > .slide-background::after {
+  background: radial-gradient(ellipse 32% 13% at 54% 91%, #458387, #194650 51%, transparent 90%);
+  transform: rotate(-18deg);
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  body:not(.speaker-mode) #stage > article[data-background="aurora-mesh"][data-bg-motion="auto"]:not([hidden]) > .slide-background::before {
+    animation: ppt-aurora-sky 23s ease-in-out infinite alternate;
+  }
+  body:not(.speaker-mode) #stage > article[data-background="aurora-mesh"][data-bg-motion="auto"]:not([hidden]) > .slide-background::after {
+    animation: ppt-aurora-tide 29s ease-in-out infinite alternate;
+  }
+}
+@keyframes ppt-aurora-sky { to { transform: translate(-5%, 4%) rotate(-7deg); } }
+@keyframes ppt-aurora-tide { to { transform: translate(5%, -3%) rotate(-12deg); } }

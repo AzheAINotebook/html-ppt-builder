@@ -1,0 +1,9 @@
+article[data-background="granite-ridges"] > .slide-background {
+  background-color: #10202b;
+  background-image:
+    linear-gradient(90deg, #07101ce8 0%, #0b1a29ad 40%, #09142138 76%),
+    linear-gradient(0deg, #08132080, transparent 33%),
+    var(--bg-image);
+  background-size: cover;
+  background-position: center, center, 52% 52%;
+}
