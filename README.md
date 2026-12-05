@@ -4,9 +4,9 @@
 
 把周报、培训材料或业务提案交给 **HTML PPT Builder**，就能制作一套 16:9 交互幻灯片。成品是一个可离线打开的 HTML 文件，支持双屏演讲，也能通过浏览器打印成 PDF。
 
-[![循环预览：工时表盘开场、成本卡翻面、团队人数变化时实时测算](examples/previews/team-overview.gif)](examples/previews/team-overview.mp4)
+[![七页现场实录：工时审计、三次格式摩擦、翻卡揭晓、团队测算和新旧流程回放](examples/previews/team-overview.gif)](examples/previews/team-overview.mp4)
 
-🎬 [观看高清演示（MP4）](examples/previews/team-overview.mp4) · [视频原版 HTML（含逐页讲稿）](examples/team-proposal-original.html) · [新版 HTML（现场互动版）](examples/team-proposal.html)
+🎬 [观看七页完整演示（约 26 秒，MP4）](examples/previews/team-overview.mp4) · [本次录制用的互动 HTML](examples/team-proposal.html) · [最初的视频原稿（含逐页讲稿）](examples/team-proposal-original.html)
 
 ---
 
@@ -21,7 +21,7 @@
 - **大屏幕 / 投影仪**：播放幻灯片，观众可以跟着你的操作看每一步变化；
 - **个人笔记本屏幕**：显示实时口播提示词、下一页预告、会议计时器及控制面板。
 
-右侧是讲师窗口，左侧是观众看到的投影。在第 4 页点「下一步」，成本卡翻面，两边同时显示 43.8%。继续推进，可以停在「从个人到团队」提问；进入测算页后，在讲师屏把人数从 5 调到 20，两边的年度估算一起更新。讲稿可逐页编辑、保存，也可点「恢复原稿」还原当前页。
+两段视频来自同一次操作。第 3 页可以同时看观众屏上的排版差异和讲师屏上的步骤提示。到第 4 页，在讲师屏点「下一步」，两边的卡片一起翻到 43.8%。进入测算页，把人数从 5 调到 20，两边的年度估算一起更新。讲稿可以逐页编辑、保存，也可以点「恢复原稿」还原当前页。
 
 | 观众屏 · 投影画面 | 讲师屏 · 演讲者窗口 |
 | :---: | :---: |
