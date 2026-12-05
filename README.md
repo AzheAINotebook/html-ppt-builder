@@ -4,9 +4,9 @@
 
 把周报、培训材料或业务提案交给 **HTML PPT Builder**，就能制作一套 16:9 交互幻灯片。成品是一个可离线打开的 HTML 文件，支持双屏演讲，也能通过浏览器打印成 PDF。
 
-[![七页现场实录：工时审计、三次格式摩擦、翻卡揭晓、团队测算和新旧流程回放](examples/previews/team-overview.gif)](examples/previews/team-overview.mp4)
+[![七页现场实录：工时审计、周报的三次返工、翻卡揭晓、团队测算和新旧流程回放](examples/previews/team-overview.gif)](examples/previews/team-overview.mp4)
 
-🎬 [观看七页完整演示（约 28 秒，MP4）](examples/previews/team-overview.mp4) · [本次录制用的互动 HTML](examples/team-proposal.html) · [最初的视频原稿（含逐页讲稿）](examples/team-proposal-original.html)
+🎬 [观看七页完整演示（约 31 秒，MP4）](examples/previews/team-overview.mp4) · [本次录制用的互动 HTML](examples/team-proposal.html) · [最初的视频原稿（含逐页讲稿）](examples/team-proposal-original.html)
 
 ---
 
@@ -36,7 +36,7 @@
 | 效果实录 | 适用场景与提示词模板 |
 | :--- | :--- |
 | **第 2 页 · 悬停聚焦 (Hover Focus)**<br>[![悬停聚焦](examples/team-motion/audit.gif)](examples/team-motion/audit.mp4) | **适用场景**：多项数据罗列，突出核心矛盾。<br>**提示词参考**：<br>`在「工时去向审计」页，横向排列 5 张工时卡片。进入这页时，五个百分比从 0 错峰增长，横条同步伸长。停稳后，把鼠标移到 32% 的「汇报排版」卡片上，其余卡片压暗并虚化，放大高亮该卡片并展开年度损耗数据。` |
-| **第 3 页 · 分步递进 (Step Reveal)**<br>[![分步递进](examples/team-motion/friction.gif)](examples/team-motion/friction.mp4) | **适用场景**：拆解多阶段原因，引导听众注意力。<br>**提示词参考**：<br>`在「损耗拆解」页，左侧列出初稿套版、跨端走样、数据更新。第一步用山脊封面演示标题越界。按一次空格，切到两张等宽的文字校样，用底色标出「交付」从第二行落到第三行的位置。再按一次，把源表的 6 人和旧截图的 5 人并排放大。` |
+| **第 3 页 · 分步递进 (Step Reveal)**<br>[![分步递进](examples/team-motion/friction.gif)](examples/team-motion/friction.mp4) | **适用场景**：拆解多阶段原因，引导听众注意力。<br>**提示词参考**：<br>`用同一份周报讲三次返工。先把标题排在一条宽度标记上，让「交付」两个字越过右边界。按空格，让观众看到换台电脑后这两个字掉到第三行。再按一次，让 Excel 源表的人数从 5 变成 6，旁边周报截图里的 5 停在原地。三个步骤都可以点回去看。` |
 | **第 4 页 · 翻卡揭晓 (3D Reveal)**<br>[![翻卡揭晓](examples/team-motion/bill.gif)](examples/team-motion/bill.mp4) | **适用场景**：制造悬念、反常识竞猜、调动全场参与感。<br>**提示词参考**：<br>`在「人才成本账单」页做一张 3D 悬念卡。正面左侧放一张工作人员对着双屏编辑画面的实拍，右侧写「时薪 300 元的专家，周五下午在忙什么？」等观众猜过之后，点击卡片或按空格翻到背面，揭晓 43.8%，写出这段工时花在了哪里。` |
 | **第 5 页 · 跨页飞渡 (View Transition)**<br>[![跨页飞渡](examples/team-motion/bridge.gif)](examples/team-motion/bridge.mp4) | **适用场景**：逻辑承上启下，从个人个案过渡到团队大盘。<br>**提示词参考**：<br>`在「从个人到团队」页铺一幅几何山脊插画，给左侧的提问留白。翻页时让「43.8% 隐形成本」标签从个人账单平滑移到提问旁，再移到团队测算区，始终标明这是个人追踪的比例。` |
 | **第 6 页 · 实时参数推演 (ROI Calculator)**<br>[![滑块推演](examples/team-motion/roi.gif)](examples/team-motion/roi.mp4) | **适用场景**：现场算账、成本与收益博弈、管理层汇报。<br>**提示词参考**：<br>`在「ROI 测算」页用固定的雾蓝底衬托铜色和青绿色工时柱。把团队人数滑块（3–50 人，默认 5 人）放进磨砂面板。右侧按 12、24、36、48 周绘制成对的浅侧视柱，两种流程共用零线，每组依次升起。拖动人数时，同步更新传统排版与 HTML 流程的工时、全年差额及折合价值；更改时薪只影响价值。` |
@@ -44,7 +44,7 @@
 
 ---
 
-要让听众在第 5 页多想一会儿，点「目录」选择「从个人到团队」，画面会停在几何山脊和提问上。讲完再按右方向键，进入雾蓝底的工时测算页。封面光场、排版示例里的山脊摄影、双屏工位实拍、山脊插画和渐变的署名可在「目录」里的「背景与图片署名」查看。[素材原作与许可](examples/PHOTO-CREDITS.md)
+要让听众在第 5 页多想一会儿，点「目录」选择「从个人到团队」，画面会停在几何山脊和提问上。讲完再按右方向键，进入雾蓝底的工时测算页。封面光场、双屏工位实拍、山脊插画和渐变的署名可在「目录」里的「背景与图片署名」查看。[素材原作与许可](examples/PHOTO-CREDITS.md)
 
 ## 📦 安装与配置
 
