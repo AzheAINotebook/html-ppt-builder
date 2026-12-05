@@ -75,9 +75,3 @@
 | 跳过演示直接翻页 | **→ / ←** 切换整页，用目录跳到指定章节 |
 | 自己看备注，观众看幻灯片 | 点「演讲者视图」，允许弹窗，把讲师窗口留在自己的屏幕；在投影屏播放课件。开讲前推进一步核对同步 |
 | 会后分发静态讲义 | 点「打印」，在预览里检查最后状态和分页，选择「另存为 PDF」。要让读者自己拖动或回放，发 HTML |
-
-## 自己改一页
-
-下载 [纸片分类作者稿](references/everyday-examples.json)。这是为公开教程编写的虚构练习。可以直接告诉 Skill：「把第一页第二盒的三角形从 6 张改成 9 张，保留按键聚焦，再生成 HTML。」
-
-习惯用命令行的读者，可在仓库根目录运行 `python scripts/build_deck.py references/everyday-examples.json demo.html`，然后在浏览器打开本地的 `demo.html`。[作者稿字段说明](references/deck-schema.md)
