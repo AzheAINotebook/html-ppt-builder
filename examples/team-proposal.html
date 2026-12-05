@@ -39,7 +39,6 @@
 .roi-kpis label,.roi-chart-head span,.roi-foot{font-size:16px;color:#b3c4c9}.roi-kpis strong{display:block;font:650 43px/1.25 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
 .roi-kpis #money{font-size:52px;color:#9af1ce}.roi-kpis i{font:18px "Microsoft YaHei",sans-serif}
 .roi-chart-head{display:flex;align-items:center;justify-content:space-between;margin:17px 0 0}.roi-chart-head b{font-size:22px}
-.key{width:12px;height:12px;display:inline-block;margin-right:5px;border-radius:2px}.key.old{background:#ecb784}.key.new{background:#83d8bc}
 #roiPlot{width:100%;height:auto;display:block;overflow:visible}#roiPlot text{font:15px "Segoe UI","Microsoft YaHei",sans-serif;fill:#bbcbd1}
 #roiPlot .number{font-size:17px;font-weight:600;fill:#fff}.roi-foot{margin-top:5px;text-align:right}.roi-foot b{color:#a7efd5}
 #roiPlot .roi-column{transform-box:fill-box;transform-origin:center bottom}
@@ -289,19 +288,29 @@ main:has(>#friction.on)>nav button,main:has(>#friction.on)>footer button{color:#
 #roi .roi-kpis { border-color: var(--hairline); }
 #roi .roi-kpis label, #roi .roi-chart-head span, #roi .roi-foot { color: var(--muted-ink); }
 #roi .roi-kpis #money { color: #105f55; }
-#roi .roi-chart-head .key.old { background: #a56635; }
-#roi .roi-chart-head .key.new { background: #268c76; }
-#roiPlot > path { stroke: #899aac; }
-#roiPlot text { fill: #354d61; }
-#roiPlot .number { fill: #1a3447; }
-#roiTraditionalFront stop:first-child { stop-color: #a66636; }
-#roiTraditionalFront stop:last-child { stop-color: #c18550; }
-#roiHtmlFront stop:first-child { stop-color: #218374; }
-#roiHtmlFront stop:last-child { stop-color: #349c85; }
-#roiPlot rect[fill="url(#roiTraditionalFront)"] + path { fill: #825030; }
-#roiPlot rect[fill="url(#roiTraditionalFront)"] + path + path { fill: #d8a574; }
-#roiPlot rect[fill="url(#roiHtmlFront)"] + path { fill: #185d55; }
-#roiPlot rect[fill="url(#roiHtmlFront)"] + path + path { fill: #79bfa8; }
+#roi .old {
+  --surface-light: #b4c4d0; --surface-mid: #94a9ba; --surface-dark: #869cae;
+  --rim: #d9e3ea; --edge: #7f95a8;
+}
+#roi .new {
+  --surface-light: #588996; --surface-mid: #387180; --surface-dark: #285b69;
+  --rim: #8eafb8; --edge: #285564;
+}
+#roi .key {
+  display: inline-block; width: 15px; height: 10px; margin-right: 6px;
+  border: 1px solid var(--edge); border-top-color: var(--rim); border-radius: 2px;
+  background: linear-gradient(105deg, var(--surface-light), var(--surface-dark));
+}
+#roiPlot .gridline { stroke: #abb9c5; stroke-width: .75; stroke-dasharray: 2 5; }
+#roiPlot .baseline { stroke: #879bad; stroke-width: 1; }
+#roiPlot text { fill: #42596b; font-variant-numeric: tabular-nums; }
+#roiPlot .number { fill: #243e51; font-weight: 650; }
+#roiPlot .rim { fill: var(--rim); }
+#roiPlot .side { fill: var(--edge); }
+#roiPlot .sheen { fill: none; stroke: #fff; stroke-opacity: .36; stroke-width: 1; }
+#roiPlot .saving-guide { fill: none; stroke: #788e9c; stroke-width: 1; }
+#roiPlot .saving-label { fill: #344e60; font-size: 14px; }
+#roiPlot .saving-value { fill: #224e5b; font-size: 22px; font-weight: 650; }
 #roi.on ~ footer { color: #395469; border-color: #97a9b9; }
 #roi.on ~ nav { opacity: 1; }
 #roi.on ~ aside:not(:hover):not(:focus-within):not(.open) {
@@ -575,14 +584,14 @@ const fmt=x=>Math.round(x).toLocaleString('en-US');
 // Both series share a zero baseline and the same hours scale.
 let workloadEntrance = null;
 function revealWorkload(slide) {
-  if (workloadEntrance === null || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (workloadEntrance === null || matchMedia('print, (prefers-reduced-motion: reduce)').matches) return;
   const elapsed = performance.now() - workloadEntrance;
   slide.querySelectorAll('#roiPlot [data-delay]').forEach(node => {
-    const label = node.matches('text');
-    const duration = label ? 360 : 1250;
+    const column = node.classList.contains('roi-column');
+    const duration = column ? 1250 : 360;
     const delay = Number(node.dataset.delay) - elapsed;
     if (delay + duration <= 0) return;
-    node.animate(label ? [{opacity:0},{opacity:1}] : [{transform:'scaleY(0)'},{transform:'scaleY(1)'}],
+    node.animate(column ? [{transform:'scaleY(0)'},{transform:'scaleY(1)'}] : [{opacity:0},{opacity:1}],
       {duration, delay, easing:'cubic-bezier(.25,.65,.25,1)', fill:'backwards'});
   });
 }
@@ -593,37 +602,44 @@ function drawWorkload(total, remaining) {
   const ceiling = Math.ceil(total / (magnitude / 2)) * magnitude / 2;
   const bottom = 175, height = 142;
   const y = hours => bottom - height * hours / ceiling;
-  const parts = [`<defs>
-    <linearGradient id="roiTraditionalFront"><stop stop-color="#e4a66c"/><stop offset="1" stop-color="#edbc8c"/></linearGradient>
-    <linearGradient id="roiHtmlFront"><stop stop-color="#6ec7a9"/><stop offset="1" stop-color="#a0e6c9"/></linearGradient>
-  </defs>`];
+  const series = [
+    {hours: total, offset: -35, tone: 'old', face: 'roiTraditionalFront', name: '传统排版'},
+    {hours: remaining, offset: 4, tone: 'new', face: 'roiHtmlFront', name: 'HTML 流程'}
+  ];
+  const gradients = series.map(bar => `<linearGradient id="${bar.face}" class="${bar.tone}" x2="100%" y2="12%">
+    <stop stop-color="var(--surface-light)"/><stop offset=".42" stop-color="var(--surface-mid)"/>
+    <stop offset="1" stop-color="var(--surface-dark)"/></linearGradient>`);
+  const parts = [`<defs>${gradients.join('')}</defs>`];
   for (const fraction of [0, .5, 1]) {
     const hours = ceiling * fraction;
-    parts.push(`<path d="M58 ${y(hours)}H716" stroke="#384852" stroke-dasharray="3 5"/><text x="48" y="${y(hours)+5}" text-anchor="end">${fmt(hours)}</text>`);
+    parts.push(`<path class="${fraction ? 'gridline' : 'baseline'}" d="M58 ${y(hours)}H716"/><text x="48" y="${y(hours)+5}" text-anchor="end">${fmt(hours)}</text>`);
   }
   for (let quarter = 1; quarter <= 4; quarter++) {
-    const center = 117 + (quarter - 1) * 161;
-    const series = [
-      {hours:total, offset:-32, face:'roiTraditionalFront', side:'#a46f49', cap:'#ffdbad', name:'传统排版'},
-      {hours:remaining, offset:7, face:'roiHtmlFront', side:'#448c77', cap:'#c5f7df', name:'HTML 流程'}
-    ];
+    const center = 116 + (quarter - 1) * 149;
     for (const bar of series) {
       const value = bar.hours * quarter / 4;
-      const x = center + bar.offset, right = x + 27, top = y(value);
-      // Only the front face encodes hours. Side and cap share the same fixed offset in every pair.
-      const dx = 7, dy = 4;
-      parts.push(`<g class="roi-column" data-delay="${(quarter-1)*300}">
+      const x = center + bar.offset, right = x + 31, top = y(value);
+      const dx = 3, dy = 1.8;
+      parts.push(`<g class="roi-column ${bar.tone}" data-delay="${(quarter-1)*300}">
         <title>${bar.name}，第 ${quarter*12} 周：${fmt(value)} 小时</title>
         <rect x="${x}" y="${top}" width="${right-x}" height="${bottom-top}" fill="url(#${bar.face})"/>
-        <path class="roi-depth" fill="${bar.side}" d="M${right} ${top}l${dx} ${-dy}V${bottom-dy}l${-dx} ${dy}Z"/>
-        <path class="roi-depth" fill="${bar.cap}" d="M${x} ${top}l${dx} ${-dy}H${right+dx}l${-dx} ${dy}Z"/>
+        <path class="roi-depth side" d="M${right} ${top}l${dx} ${-dy}V${bottom-dy}l${-dx} ${dy}Z"/>
+        <path class="roi-depth rim" d="M${x} ${top}l${dx} ${-dy}H${right+dx}l${-dx} ${dy}Z"/>
+        <path class="roi-depth sheen" d="M${x+.7} ${bottom}V${top+.5}H${right}"/>
       </g>`);
-      if (quarter === 4) parts.push(`<text class="number" data-delay="1880" x="${x+15}" y="${top-dy-8}" text-anchor="middle">${fmt(value)}</text>`);
+      if (quarter === 4) parts.push(`<text class="number" data-delay="1880" x="${x+15.5}" y="${top-dy-8}" text-anchor="middle">${fmt(value)}</text>`);
     }
     parts.push(`<text x="${center}" y="202" text-anchor="middle">第 ${quarter*12} 周</text>`);
   }
+  const high = y(total), low = y(remaining), mid = (high + low) / 2;
+  const saving = fmt((1 - remaining / total) * 100) + '%';
+  parts.push(`<g data-delay="2120">
+    <path class="saving-guide" d="M615 ${high}h9V${low}h-9"/>
+    <text class="saving-label" x="636" y="${mid-3}">少用工时</text>
+    <text class="saving-value" x="636" y="${mid+21}">${saving}</text>
+  </g>`);
   plot.innerHTML = parts.join('');
-  plot.setAttribute('aria-label', `48 周累计工时：传统排版 ${fmt(total)} 小时，HTML 流程 ${fmt(remaining)} 小时。`);
+  plot.setAttribute('aria-label', `48 周累计工时：传统排版 ${fmt(total)} 小时，HTML 流程 ${fmt(remaining)} 小时，少用 ${saving}。`);
 }
 function calc(animated=true){let a=+people.value,b=+papers.value,total=a*b*192,h=total*.65,target=[h*rate,h,(1/.35-1)*100],from=shown.slice(),t=performance.now();n.value=a+' 人';q.value=b+' 篇/人';all('#rates button').forEach(x=>x.classList.toggle('selected',+x.dataset.rate===rate));cancelAnimationFrame(frame);function tick(now){let f=animated?1-(1-Math.min(1,(now-t)/230))**3:1;shown=target.map((v,i)=>from[i]+(v-from[i])*f);money.textContent='¥'+fmt(shown[0]);hours.textContent=fmt(shown[1]);speed.textContent='+'+shown[2].toFixed(1)+'%';if(f<1)frame=requestAnimationFrame(tick);else if(presenter && !presenter.closed)sync()}tick(t);drawWorkload(total,total*.35)}
 ;[150,250,350].forEach(v=>{let b=document.createElement('button');b.dataset.rate=v;b.textContent='¥'+v;b.onclick=()=>{rate=v;calc()};rates.append(b)});people.oninput=papers.oninput=()=>calc();calc(false);

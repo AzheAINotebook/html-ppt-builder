@@ -6,7 +6,7 @@
 
 [![七页现场实录：工时审计、周报的三次返工、翻卡揭晓、团队测算和新旧流程回放](examples/previews/team-overview.gif)](examples/previews/team-overview.mp4)
 
-🎬 [观看七页完整演示（约 31 秒，MP4）](examples/previews/team-overview.mp4) · [本次录制用的互动 HTML](examples/team-proposal.html) · [最初的视频原稿（含逐页讲稿）](examples/team-proposal-original.html)
+🎬 [观看七页完整演示（约 32 秒，MP4）](examples/previews/team-overview.mp4) · [本次录制用的互动 HTML](examples/team-proposal.html) · [最初的视频原稿（含逐页讲稿）](examples/team-proposal-original.html)
 
 ---
 
@@ -39,7 +39,7 @@
 | **第 3 页 · 分步递进 (Step Reveal)**<br>[![分步递进](examples/team-motion/friction.gif)](examples/team-motion/friction.mp4) | **适用场景**：拆解多阶段原因，引导听众注意力。<br>**提示词参考**：<br>`用同一份周报讲三次返工。先把标题排在一条宽度标记上，让「交付」两个字越过右边界。按空格，让观众看到换台电脑后这两个字掉到第三行。再按一次，让 Excel 源表的人数从 5 变成 6，旁边周报截图里的 5 停在原地。三个步骤都可以点回去看。` |
 | **第 4 页 · 翻卡揭晓 (3D Reveal)**<br>[![翻卡揭晓](examples/team-motion/bill.gif)](examples/team-motion/bill.mp4) | **适用场景**：制造悬念、反常识竞猜、调动全场参与感。<br>**提示词参考**：<br>`在「人才成本账单」页做一张 3D 悬念卡。正面左侧放一张工作人员对着双屏编辑画面的实拍，右侧写「时薪 300 元的专家，周五下午在忙什么？」等观众猜过之后，点击卡片或按空格翻到背面，揭晓 43.8%，写出这段工时花在了哪里。` |
 | **第 5 页 · 跨页飞渡 (View Transition)**<br>[![跨页飞渡](examples/team-motion/bridge.gif)](examples/team-motion/bridge.mp4) | **适用场景**：逻辑承上启下，从个人个案过渡到团队大盘。<br>**提示词参考**：<br>`在「从个人到团队」页铺一幅几何山脊插画，给左侧的提问留白。翻页时让「43.8% 隐形成本」标签从个人账单平滑移到提问旁，再移到团队测算区，始终标明这是个人追踪的比例。` |
-| **第 6 页 · 实时参数推演 (ROI Calculator)**<br>[![滑块推演](examples/team-motion/roi.gif)](examples/team-motion/roi.mp4) | **适用场景**：现场算账、成本与收益博弈、管理层汇报。<br>**提示词参考**：<br>`在「ROI 测算」页用固定的雾蓝底衬托铜色和青绿色工时柱。把团队人数滑块（3–50 人，默认 5 人）放进磨砂面板。右侧按 12、24、36、48 周绘制成对的浅侧视柱，两种流程共用零线，每组依次升起。拖动人数时，同步更新传统排版与 HTML 流程的工时、全年差额及折合价值；更改时薪只影响价值。` |
+| **第 6 页 · 实时参数推演 (ROI Calculator)**<br>[![滑块推演](examples/team-motion/roi.gif)](examples/team-motion/roi.mp4) | **适用场景**：现场算账、成本与收益博弈、管理层汇报。<br>**提示词参考**：<br>`用雾银蓝表示传统排版，用深青蓝表示 HTML 流程。两组柱共用零线，柱顶只留一条细亮边。按第 12、24、36、48 周依次升起，最后在两根柱子之间的高度差旁标出「少用工时 65%」。拖动团队人数或周均篇数，让柱高、全年节省的工时和折合价值一起更新。调整时薪时只更新金额。` |
 | **第 7 页 · 双状态对比 (Toggle Playback)**<br>[![双场景回放](examples/team-motion/replay.gif)](examples/team-motion/replay.mp4) | **适用场景**：新旧方案对照、改造前后体验流转。<br>**提示词参考**：<br>`在「双场景回放」页提供双态开关。默认展示冷灰色的旧流程（满屏返工与回路）；点击切换到「新协作流」后，让节点重新排成定逻辑、生成交互页、投屏定案三个步骤。` |
 
 ---
