@@ -26,7 +26,7 @@
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001ms!important;transition-duration:.001ms!important}}
 @media print{#cover{-webkit-print-color-adjust:exact;print-color-adjust:exact}.cover-copy,.arc,.hand{animation:none!important}}
 </style><main>
-<section id="cover" data-title="提案定调" data-sec="12" data-note="先问观众，上周花了多少时间整理演示材料。"><div class="cover-copy"><small>团队效能提案</small><h1>一个 <em>5</em> 人团队的<br>算账提案</h1><p>每周 40 小时，花在了哪里？</p><span class="assumption">按案例假设测算</span></div>
+<section id="cover" data-title="提案定调" data-sec="12" data-note="封面停两秒。一个五人团队，每到周五都要留时间做汇报。今天我们算一笔账，这些时间到底花在哪里，换工具又能拿回多少？"><div class="cover-copy"><small>团队效能提案</small><h1>一个 <em>5</em> 人团队的<br>算账提案</h1><p>每周 40 小时，花在了哪里？</p><span class="assumption">按案例假设测算</span></div>
 <figure class="dial"><svg viewBox="0 0 600 550" aria-label="40 小时中，排版与对齐占 32%，折合 12.8 小时" role="img">
 <defs><radialGradient id="face"><stop stop-color="#20343b"/><stop offset=".76" stop-color="#182831"/><stop offset="1" stop-color="#0b151f"/></radialGradient></defs>
 <circle cx="300" cy="266" r="237" fill="url(#face)" stroke="#547078"/><circle cx="300" cy="266" r="230" fill="none" stroke="#334c52"/>
@@ -156,12 +156,12 @@
 <g fill="#9fb5b9" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="15"><text x="300" y="20">0 / 40 h</text><text x="559" y="272">10</text><text x="300" y="525">20</text><text x="41" y="272">30</text></g>
 <g text-anchor="middle"><text x="300" y="219" fill="#c0d5d1" font-size="19">排版与对齐</text><text x="300" y="302" fill="#effaf5" font-size="90" font-weight="650" font-family="Segoe UI, sans-serif">32<tspan font-size="37">%</tspan></text><text x="300" y="345" fill="#a4c8bc" font-size="19">12.8 / 40 小时</text></g>
 </svg></figure></section>
-<section id="audit" data-title="工时去向审计" data-sec="19" data-note="把鼠标移到排版栏，再移开查看整体。"><small>工时去向审计</small><h2>看似忙碌的 40 小时，究竟几小时在做业务？</h2><div class="grid"></div></section>
-<section id="friction" data-title="损耗拆解" data-sec="20" data-note="按空格逐项展开三个步骤。"><small>损耗拆解</small><h2>三次致命的“格式摩擦”</h2><div class="row"><div class="quote">“不是人不努力，是死排版拖垮了协作流”</div><div class="steps"></div></div><div class="flowline" hidden></div></section>
-<section id="bill" data-title="人才成本账单" data-sec="18" data-note="先请观众猜测，再点击卡片。"><small>人才成本账单</small><div class="flip" role="button" tabindex="0"><div class="inner"><div class="face"><b>?</b><h3>时薪 300 元的资深工程师 / 专家，<br>每周五下午在忙什么？</h3><span class="pill">点击揭晓真实工时追踪</span></div><div class="face back"><b>43.8%</b><h3>的时间在对齐文本框、找免费矢量图标、等上级批注格式</h3><p>“我们在用最贵的认知成本，做最廉价的像素搬运工。”</p><span class="badge">43.8% 隐形成本</span></div></div></div></section>
-<section id="bridge" data-title="从个人到团队" data-sec="8" data-note="观察同一个百分比怎样进入下一页。"><small>团队成本推演</small><div class="bridge"><span class="badge">43.8% 隐形成本</span><h2>一个人的周五，<br>放到整个团队呢？</h2></div></section>
-<section id="roi" data-title="ROI 实时测算模型" data-sec="34" data-note="调节人数，观察同一组假设下估算值的变化。"><small>ROI 实时测算模型</small><h2 style="margin-bottom:25px">引入新工具，我们一年究竟能省多少真金白银？</h2><div class="cols"><div class="panel"><div class="badge">43.8% 隐形成本 <span style="font-size:14px">／个人追踪基准</span></div><label for="people">团队规模 <output id="n"></output></label><input id="people" type="range" min="3" max="50" value="5"><label for="papers">周均材料/汇报篇数 <output id="q"></output></label><input id="papers" type="range" min="1" max="8" value="2"><label>团队平均时薪</label><div id="rates"></div></div><div class="panel"><div>折合释放价值</div><div class="value" id="money"></div><div class="stats"><div><label>年化节省工时</label><b id="hours"></b> hrs</div><div><label>交付提速率</label><b id="speed"></b></div></div><div class="chart">传统模式<div class="bar"></div>HTML 自动化<div class="bar new"></div></div><p class="fine" id="loads"></p></div></div><p class="fine">测算假设　每人每篇 4 小时 × 每年 48 周 · 材料工时减少 65% · 提速率按同等工时可交付篇数计算</p></section>
-<section id="replay" data-title="双场景回放" data-sec="20" data-note="切换两种流程，再点击定案收尾。"><small>双场景回放</small><div class="switch"><button>传统流程 · 周五 22:30</button><button>新协作流 · 周五 17:30</button></div><div class="map"><svg viewBox="0 0 1000 283"><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="#a8b7bb"/></marker></defs><g fill="none" stroke="#889eaa" stroke-width="2" marker-end="url(#arrow)"></g></svg></div><p class="status"></p><button class="endbtn" hidden>定案收尾 →</button><div class="center ending" hidden><del>格式对齐 · 颜色微调 · 截图粘贴 · 字体修复</del><h2>把时间，留给真正重要的表达和业务。</h2></div></section>
+<section id="audit" data-title="工时去向审计" data-sec="19" data-note="先看一周四十小时。核心业务占三成，排版和对齐竟然占了百分之三十二。把鼠标移到第三栏，看看这个案例里单独记录的排版损耗，一年累计一千二百四十小时。"><small>工时去向审计</small><h2>看似忙碌的 40 小时，究竟几小时在做业务？</h2><div class="grid"></div></section>
+<section id="friction" data-title="损耗拆解" data-sec="20" data-note="工时是怎样被拆碎的？先是把草稿塞进模板。点一下，换电脑又要修字体、调行距。再点一下，表格只改了一个数，二十页截图都要跟着换。"><small>损耗拆解</small><h2>三次致命的“格式摩擦”</h2><div class="row"><div class="quote">“不是人不努力，是死排版拖垮了协作流”</div><div class="steps"></div></div><div class="flowline" hidden></div></section>
+<section id="bill" data-title="人才成本账单" data-sec="18" data-note="时薪三百元的专家，每周五下午在忙什么？先让问题停一拍，再翻面。示例追踪里，百分之四十三点八的时间花在了文本框、图标和格式批注上。"><small>人才成本账单</small><div class="flip" role="button" tabindex="0"><div class="inner"><div class="face"><b>?</b><h3>时薪 300 元的资深工程师 / 专家，<br>每周五下午在忙什么？</h3><span class="pill">点击揭晓真实工时追踪</span></div><div class="face back"><b>43.8%</b><h3>的时间在对齐文本框、找免费矢量图标、等上级批注格式</h3><p>“我们在用最贵的认知成本，做最廉价的像素搬运工。”</p><span class="badge">43.8% 隐形成本</span></div></div></div></section>
+<section id="bridge" data-title="从个人到团队" data-sec="8" data-note="把这个数字带到团队层面。个人追踪给了我们线索，团队能释放多少价值，还要看人数、材料篇数和时薪。"><small>团队成本推演</small><div class="bridge"><span class="badge">43.8% 隐形成本</span><h2>一个人的周五，<br>放到整个团队呢？</h2></div></section>
+<section id="roi" data-title="ROI 实时测算模型" data-sec="34" data-note="这里按每人每周两篇、每篇四小时、一年四十八周估算。假设新流程节省六成五的材料工时，五个人一年能释放三十一万二千元的工时价值。把人数慢慢拖到二十，同一模型下，数字增长到一百二十四万八千元。"><small>ROI 实时测算模型</small><h2 style="margin-bottom:25px">引入新工具，我们一年究竟能省多少真金白银？</h2><div class="cols"><div class="panel"><div class="badge">43.8% 隐形成本 <span style="font-size:14px">／个人追踪基准</span></div><label for="people">团队规模 <output id="n"></output></label><input id="people" type="range" min="3" max="50" value="5"><label for="papers">周均材料/汇报篇数 <output id="q"></output></label><input id="papers" type="range" min="1" max="8" value="2"><label>团队平均时薪</label><div id="rates"></div></div><div class="panel"><div>折合释放价值</div><div class="value" id="money"></div><div class="stats"><div><label>年化节省工时</label><b id="hours"></b> hrs</div><div><label>交付提速率</label><b id="speed"></b></div></div><div class="chart">传统模式<div class="bar"></div>HTML 自动化<div class="bar new"></div></div><p class="fine" id="loads"></p></div></div><p class="fine">测算假设　每人每篇 4 小时 × 每年 48 周 · 材料工时减少 65% · 提速率按同等工时可交付篇数计算</p></section>
+<section id="replay" data-title="双场景回放" data-sec="20" data-note="最后看两个周五。传统流程里，改字号、补截图、解版本冲突，一轮接一轮。切到新流程，从定逻辑到在线定案，三步走完。停一秒，再点击定案收尾，把时间，留给真正重要的表达和业务。"><small>双场景回放</small><div class="switch"><button>传统流程 · 周五 22:30</button><button>新协作流 · 周五 17:30</button></div><div class="map"><svg viewBox="0 0 1000 283"><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="#a8b7bb"/></marker></defs><g fill="none" stroke="#889eaa" stroke-width="2" marker-end="url(#arrow)"></g></svg></div><p class="status"></p><button class="endbtn" hidden>定案收尾 →</button><div class="center ending" hidden><del>格式对齐 · 颜色微调 · 截图粘贴 · 字体修复</del><h2>把时间，留给真正重要的表达和业务。</h2></div></section>
 <nav><button id="menu">目录</button><button id="play">播放</button><button id="speaker">演讲者</button><button onclick="print()">打印</button></nav><aside></aside><footer><span id="hint"></span><span><button id="prev">←</button>　<span id="page"></span>　<button id="next">→</button></span></footer></main>
 <script>
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],slides=all('section'),state={},caps={audit:1,friction:2,bill:1,replay:2};let index=0,rate=250,frame,shown=[0,0,0],presenter,arrival,tour,start=Date.now();
@@ -172,7 +172,7 @@ function resize(){document.documentElement.style.setProperty('--scale',Math.min(
 function set(v){state[current().id]=v;render()}
 $('.target').onmouseenter=()=>set(1);$('.target').onmouseleave=()=>{if(current().id==='audit')set(0)};$('#friction').onclick=()=>advance(1);$('.flip').onclick=()=>set(1-step());$('.flip').onkeydown=e=>{if(e.key==='Enter')set(1-step())};
 const fmt=x=>Math.round(x).toLocaleString('en-US');
-function calc(animated=true){let a=+people.value,b=+papers.value,total=a*b*192,h=total*.65,target=[h*rate,h,(1/.35-1)*100],from=shown.slice(),t=performance.now();n.value=a+' 人';q.value=b+' 篇/人';all('#rates button').forEach(x=>x.classList.toggle('selected',+x.dataset.rate===rate));cancelAnimationFrame(frame);function tick(now){let f=animated?1-(1-Math.min(1,(now-t)/230))**3:1;shown=target.map((v,i)=>from[i]+(v-from[i])*f);money.textContent='¥'+fmt(shown[0]);hours.textContent=fmt(shown[1]);speed.textContent='+'+shown[2].toFixed(1)+'%';if(f<1)frame=requestAnimationFrame(tick)}tick(t);let width=100*Math.sqrt(total/(50*8*192));all('.bar').forEach((x,i)=>x.style.width=width*(i?.35:1)+'%');loads.textContent='年度投入　'+fmt(total)+' → '+fmt(total*.35)+' 小时（柱长按比例缩放）'}
+function calc(animated=true){let a=+people.value,b=+papers.value,total=a*b*192,h=total*.65,target=[h*rate,h,(1/.35-1)*100],from=shown.slice(),t=performance.now();n.value=a+' 人';q.value=b+' 篇/人';all('#rates button').forEach(x=>x.classList.toggle('selected',+x.dataset.rate===rate));cancelAnimationFrame(frame);function tick(now){let f=animated?1-(1-Math.min(1,(now-t)/230))**3:1;shown=target.map((v,i)=>from[i]+(v-from[i])*f);money.textContent='¥'+fmt(shown[0]);hours.textContent=fmt(shown[1]);speed.textContent='+'+shown[2].toFixed(1)+'%';if(f<1)frame=requestAnimationFrame(tick);else if(presenter && !presenter.closed)sync()}tick(t);let width=100*Math.sqrt(total/(50*8*192));all('.bar').forEach((x,i)=>x.style.width=width*(i?.35:1)+'%');loads.textContent='年度投入　'+fmt(total)+' → '+fmt(total*.35)+' 小时（柱长按比例缩放）'}
 ;[150,250,350].forEach(v=>{let b=document.createElement('button');b.dataset.rate=v;b.textContent='¥'+v;b.onclick=()=>{rate=v;calc()};rates.append(b)});people.oninput=papers.oninput=()=>calc();calc(false);
 const oldNodes=[['写初稿',10,52],['格式报错',32,23],['领导批注改字号',55,61],['重新截图',76,24],['版本冲突',89,73]],newNodes=[['提示词定逻辑',16,50],['一键生成交互页',50,50],['在线投屏定案',84,50]];
 oldNodes.forEach(()=>$('.map').insertAdjacentHTML('beforeend','<div class="node"></div>'));
@@ -184,8 +184,125 @@ function advance(d){let s=step(),limit=caps[current().id]||0;if(s+d>=0&&s+d<=lim
 prev.onclick=()=>go(index-1);next.onclick=()=>go(index+1,true);menu.onclick=()=>$('aside').classList.toggle('open');slides.forEach((s,i)=>{let b=document.createElement('button');b.textContent=(i+1)+'　'+s.dataset.title;b.onclick=()=>go(i);$('aside').append(b)});
 play.onclick=()=>document.documentElement.requestFullscreen();document.onfullscreenchange=()=>document.body.classList.toggle('play',!!document.fullscreenElement);
 onkeydown=e=>{if(e.target.matches('input'))return;if([' ','ArrowDown','ArrowUp','ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();if(e.key==='ArrowRight'||e.key==='ArrowLeft')go(index+(e.key==='ArrowRight'?1:-1),true);else advance(e.key==='ArrowUp'?-1:1)}};
-function sync(){if(!presenter||presenter.closed)return;const d=presenter.document,s=current();d.querySelector('h1').textContent=s.dataset.title;d.querySelector('p').textContent=s.dataset.note;d.querySelector('small').textContent='已同步 · '+page.textContent+' · 建议 '+s.dataset.sec+' 秒';d.querySelector('h3').textContent='下一页　'+(slides[index+1]?.dataset.title||'结束');d.querySelector('time').textContent='已用 '+Math.floor((Date.now()-start)/1000)+' 秒'}
-speaker.onclick=async()=>{presenter=open('','speaker','width=720,height=520');if(!presenter){alert('请允许演讲者弹窗');return}presenter.document.body.innerHTML='<style>body{background:#111a23;color:white;padding:35px;font:21px/1.8 Microsoft YaHei,sans-serif}small,time{color:#87ddbb}button{padding:8px 16px}</style><small></small><h1></h1><p></p><h3></h3><time></time>　<button>上一步</button> <button>下一步</button><div>可将此窗口移至第二屏</div>';presenter.document.querySelectorAll('button').forEach((x,i)=>x.onclick=()=>advance(i?1:-1));sync();try{let screens=await getScreenDetails(),other=screens.screens.find(s=>s!==screens.currentScreen);if(other)presenter.moveTo(other.availLeft,other.availTop)}catch{}};
-let saved;onbeforeprint=()=>{saved={...state};Object.assign(state,{audit:1,friction:2,bill:1,replay:2});render()};onafterprint=()=>{for(const k of Object.keys(state))delete state[k];Object.assign(state,saved);render()};setInterval(sync,1000);render();
+const noteCache = new Map();
+const prompts = {
+  audit:['先读整周分布','聚焦排版损耗'],
+  friction:['初稿套版','跨端走样','数据更新'],
+  bill:['请观众猜一猜','揭晓工时追踪结果'],
+  replay:['传统流程','新协作流','定案收尾']
+};
+let reader, previews = [];
+function noteKey(id){ return 'team-proposal.notes.v1:' + location.pathname + ':' + id; }
+function readNote(slide){
+  if(noteCache.has(slide.id)) return noteCache.get(slide.id);
+  try { return localStorage.getItem(noteKey(slide.id)) ?? slide.dataset.note; }
+  catch { return slide.dataset.note; }
+}
+function updateClock(){
+  if(!presenter || presenter.closed || !reader) return;
+  const seconds=Math.floor((Date.now()-start)/1000);
+  reader.querySelector('time').textContent=[Math.floor(seconds/60),seconds%60].map(v=>String(v).padStart(2,'0')).join(':');
+}
+function updatePreview(frame, slide){
+  const doc=frame.contentDocument;
+  if(!doc || !doc.body || !slide) return;
+  if(!doc.getElementById('base-style')){
+    const style=doc.createElement('style');
+    style.id='base-style';
+    style.textContent=document.querySelector('style').textContent+
+      'main{position:absolute;left:0;top:0;transform:scale(var(--thumb));transform-origin:0 0}*{animation:none!important;transition:none!important}';
+    doc.head.append(style);
+    doc.body.append(doc.createElement('main'));
+  }
+  const clone=slide.cloneNode(true);
+  clone.classList.add('on');
+  clone.querySelectorAll('input').forEach((x,i)=>x.value=slide.querySelectorAll('input')[i].value);
+  doc.querySelector('main').replaceChildren(clone);
+  doc.documentElement.style.setProperty('--thumb',frame.clientWidth/1280);
+}
+function sync(){
+  if(!presenter || presenter.closed || !reader) return;
+  const slide=current(),next=slides[index+1],get=id=>reader.getElementById(id);
+  get('title').textContent=slide.dataset.title;
+  get('meta').textContent='已同步　·　第 '+(index+1)+' / '+slides.length+' 页　·　建议 '+slide.dataset.sec+' 秒';
+  get('cue').textContent=prompts[slide.id]?.[step()] || hint.textContent;
+  get('upcoming').textContent=next ? next.dataset.title : '演示结束';
+  get('next-preview').hidden=!next;
+  updatePreview(previews[0],slide);
+  if(next) updatePreview(previews[1],next);
+  if(get('notes').dataset.page!==slide.id){
+    get('notes').dataset.page=slide.id;
+    get('notes').value=readNote(slide);
+    get('save-status').textContent='';
+  }
+  get('prev-page').disabled=index===0;
+  get('next-page').disabled=index===slides.length-1;
+  get('prev-step').disabled=index===0 && step()===0;
+  get('next-step').disabled=index===slides.length-1 && step()===(caps[slide.id]||0);
+  get('model').hidden=slide.id!=='roi';
+  get('size').value=people.value;
+  get('size-label').textContent=people.value+' 人';
+  updateClock();
+}
+speaker.onclick=async()=>{
+  if(presenter && !presenter.closed){ presenter.focus();return; }
+  presenter=open('','team-proposal-speaker','width=1200,height=780');
+  if(!presenter){alert('请允许此页面打开演讲者窗口。');return;}
+  reader=presenter.document;
+  reader.title='演讲者视图 · 一个 5 人团队的算账提案';
+  reader.documentElement.lang='zh-CN';
+  reader.body.innerHTML=`
+  <style>
+  *{box-sizing:border-box}body{margin:0;color:#f0f5f4;background:#0d171e;font:16px/1.5 "Microsoft YaHei",sans-serif}
+  header,.controls,.note-head,.clock,.next{display:flex;align-items:center;gap:12px}header{justify-content:space-between;padding:18px 24px;border-bottom:1px solid #34464f}
+  h1,h2,h3,p{margin:0}h1{font-size:22px}h2{font-size:19px}h3,label{font-size:16px}small,.sub{color:#aec0c7;font-size:14px}
+  time{font:600 26px monospace;color:#97efc6}button{cursor:pointer;border:1px solid #526674;border-radius:7px;padding:8px 12px;color:inherit;background:#213039;font:inherit}
+  button:hover,button:focus-visible{border-color:#96efc6}button:disabled{opacity:.35;cursor:default}#next-step{background:#96efc6;color:#0c2920}
+  .layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,1fr);gap:16px;padding:18px 24px}
+  article{min-width:0;background:#15242c;border:1px solid #33464e;border-radius:12px;padding:16px}
+  iframe{width:100%;aspect-ratio:16/9;display:block;border:0;pointer-events:none;background:#091119;border-radius:5px;margin:10px 0}
+  iframe[hidden],[hidden]{display:none!important}.next{margin-top:12px;border-top:1px solid #33464e;padding-top:8px}.next iframe{width:min(28%,140px);flex:none}article>iframe{width:min(100%,max(200px,calc((100vh - 335px) * 1.7778)));margin:10px auto}
+  .controls{flex-wrap:wrap;margin-top:12px;gap:8px}.controls button{font-size:14px}.note-head{justify-content:space-between;margin:24px 0 8px}
+  textarea{width:100%;min-height:155px;height:28vh;resize:vertical;border:1px solid #46606a;border-radius:7px;padding:12px;background:#0c1920;color:#f1f5f3;font-family:inherit;font-size:17px;line-height:1.75}
+  #cue{color:#a5edcd;margin-top:6px}#model{margin-top:14px}input[type=range]{width:100%;accent-color:#96efc6}
+  @media(max-width:700px){header{padding:10px 12px}.layout{padding:10px;grid-template-columns:1fr}.clock button{font-size:13px}textarea{height:140px}}
+  </style>
+  <header><div><h1>演讲者视图</h1><small id="meta"></small></div><div class="clock"><time></time><button id="reset">重置计时</button></div></header>
+  <div class="layout"><article><small>观众正在看</small><h2 id="title"></h2>
+  <iframe tabindex="-1" title="当前页实时预览"></iframe>
+  <div class="controls"><button id="prev-page">← 上一页</button><button id="prev-step">↑ 上一步</button><button id="next-step">下一步</button><button id="next-page">下一页 →</button></div>
+  <div class="next"><iframe id="next-preview" tabindex="-1" title="下一页预览"></iframe><div><small>下一页</small><h3 id="upcoming"></h3></div></div></article>
+  <article><small>当前讲解</small><h2 id="cue"></h2><div id="model"><label for="size">团队规模　<span id="size-label"></span></label><input id="size" type="range" min="3" max="50"></div>
+  <div class="note-head"><label for="notes">本页讲稿</label><small id="save-status"></small></div><textarea id="notes"></textarea>
+  <p class="sub" id="placement">把此窗口留在讲师屏，在投影屏播放主窗口。</p></article></div>`;
+  const get=id=>reader.getElementById(id);
+  previews=[...reader.querySelectorAll('iframe')];
+  get('prev-page').onclick=()=>go(index-1);
+  get('next-page').onclick=()=>go(index+1);
+  get('prev-step').onclick=()=>advance(-1);
+  get('next-step').onclick=()=>advance(1);
+  get('reset').onclick=()=>{start=Date.now();updateClock()};
+  get('notes').oninput=e=>{
+    const id=e.target.dataset.page,value=e.target.value;
+    noteCache.set(id,value);
+    try{localStorage.setItem(noteKey(id),value);get('save-status').textContent='已保存到本机'}
+    catch{get('save-status').textContent='已保存在本次会话'}
+  };
+  get('size').oninput=e=>{people.value=e.target.value;get('size-label').textContent=people.value+' 人';calc()};
+  presenter.onresize=sync;
+  presenter.onkeydown=e=>{
+    if(e.target.matches('input,textarea') || (e.key===' ' && e.target.matches('button'))) return;
+    const actions={ArrowLeft:'prev-page',ArrowRight:'next-page',ArrowUp:'prev-step',ArrowDown:'next-step',' ':'next-step'};
+    if(actions[e.key]){e.preventDefault();get(actions[e.key]).click()}
+  };
+  sync();
+  try{
+    const screens=await getScreenDetails(),other=screens.screens.find(s=>s!==screens.currentScreen);
+    if(other && !presenter.closed) presenter.moveTo(other.availLeft,other.availTop);
+  }catch{/* Manual placement is available in the presenter window. */}
+};
+window.addEventListener('pagehide',()=>{if(presenter && !presenter.closed)presenter.close()});
+
+let saved;onbeforeprint=()=>{saved={...state};Object.assign(state,{audit:1,friction:2,bill:1,replay:2});render()};onafterprint=()=>{for(const k of Object.keys(state))delete state[k];Object.assign(state,saved);render()};setInterval(updateClock,500);render();
 </script></html>
 
