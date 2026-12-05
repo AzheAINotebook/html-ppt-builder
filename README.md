@@ -23,10 +23,10 @@
 
 ## 先试一页
 
-下载 [客服周会示例](examples/weekly.html)（在 GitHub 文件页点 **Download raw file**），用浏览器打开，停在第一页：
+下载 [纸片分类示例](examples/weekly.html)（在 GitHub 文件页点 **Download raw file**），用浏览器打开，停在第一页：
 
-1. 看表里的四个指标，按 **↓**，把注意力移到退款率。上周 2.4%，本周 3.1%，讲师可以停下来问「增加了几个百分点？」
-2. 按 **↑** 撤回一步，再按 **→** 直接翻到审批流程页。试着讲一次，看哪种节奏适合你。
+1. 看两盒纸片的数量，按 **↓** 聚焦三角形。第一盒 3 张，第二盒 6 张，可以停下来问「多了几张？」
+2. 按 **↑** 撤回一步，再按 **→** 直接翻到纸片摆放对照页。试着讲一次，看哪种节奏适合你。
 3. 想试更多效果，下载 [日常动效样板](examples/catalog.html) 逐项重播。想看镜头拉远、分界拖动和可调增长率，打开 [科学馆试展示例](examples/cinema.html)。
 
 ## 安装到 Codex
@@ -68,14 +68,8 @@
 | 自己看备注，观众看幻灯片 | 点「演讲者视图」，允许弹窗，把讲师窗口留在自己的屏幕；在投影屏播放课件。开讲前推进一步核对同步 |
 | 会后分发静态讲义 | 点「打印」，在预览里检查最后状态和分页，选择「另存为 PDF」。要让读者自己拖动或回放，发 HTML |
 
-## 从作者稿重新生成
+## 自己改一页
 
-在解压后的仓库根目录运行以下命令。第一条预览逐页讲法，第二条生成周会课件，第三条生成可离线浏览的动效目录。
+下载 [纸片分类作者稿](references/everyday-examples.json)。这是为公开教程编写的虚构练习。可以直接告诉 Skill：「把第一页第二盒的三角形从 6 张改成 9 张，保留按键聚焦，再生成 HTML。」
 
-```sh
-python scripts/build_deck.py references/everyday-examples.json --outline
-python scripts/build_deck.py references/everyday-examples.json weekly.html
-python scripts/build_catalog.py catalog.html
-```
-
-要改成自己的周报，把 [周会作者稿](references/everyday-examples.json) 复制到同一目录，换掉 `blocks` 里的数字、`say` 里的讲法和 `notes` 里的口播，再用新文件名运行第二条命令。保留现有页面的 `id`，重排后讲稿仍会跟着对应页面。[作者稿字段说明](references/deck-schema.md)
+习惯用命令行的读者，可在仓库根目录运行 `python scripts/build_deck.py references/everyday-examples.json demo.html`，然后在浏览器打开本地的 `demo.html`。[作者稿字段说明](references/deck-schema.md)
