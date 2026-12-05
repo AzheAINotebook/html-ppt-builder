@@ -23,6 +23,9 @@
 .auditCard.target,.back,.panel:has(.value){background:radial-gradient(ellipse at 95% 0%,#26403f 0%,#15252d 52%,#121923 100%)}
 .step.active{border-top:2px solid #79f1c1}.flip.turned .back b{color:#ffc08a}.value{font-variant-numeric:tabular-nums}
 }
+@media print {
+  #audit .focus .auditCard {opacity:1;filter:none;transform:none;transition:none}
+}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001ms!important;transition-duration:.001ms!important}}
 @media print{#cover{-webkit-print-color-adjust:exact;print-color-adjust:exact}.cover-copy,.arc,.hand{animation:none!important}}
 
@@ -516,7 +519,56 @@
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],slides=all('section'),state={},caps={audit:1,friction:2,bill:1,replay:2};let index=0,rate=250,frame,shown=[0,0,0],presenter,arrival,tour,start=Date.now();
 const current=()=>slides[index],step=()=>state[current().id]||0;
 function resize(){document.documentElement.style.setProperty('--scale',Math.min(innerWidth/1280,innerHeight/720))}onresize=resize;resize();
-['需求对齐','核心研发/业务','汇报排版与胶片对齐','例会同步','上线交付'].forEach((name,i)=>{let v=[15,30,32,13,10][i];$('.grid').insertAdjacentHTML('beforeend','<div class="auditCard '+(i===2?'target':'')+'"><div class="num">'+v+'%</div><div class="meter"><i style="width:'+v+'%"></i></div><strong>'+name+'</strong>'+(i===2?'<span class="loss">每年累计吞噬 1,240 个高薪工时</span>':'')+'</div>')});
+const auditShares = [
+  ['需求对齐', 15], ['核心研发/业务', 30], ['汇报排版与胶片对齐', 32],
+  ['例会同步', 13], ['上线交付', 10]
+];
+for (const [name, share] of auditShares) {
+  const focused = name === '汇报排版与胶片对齐';
+  $('.grid').insertAdjacentHTML('beforeend',
+    `<div class="auditCard${focused ? ' target' : ''}">
+      <div class="num">${share}%</div><div class="meter"><i style="width:${share}%"></i></div>
+      <strong>${name}</strong>${focused ? '<span class="loss">每年累计吞噬 1,240 个高薪工时</span>' : ''}
+    </div>`);
+}
+const auditCards = all('#audit .auditCard');
+const staticAudit = matchMedia('print, (prefers-reduced-motion: reduce)');
+const auditDuration = 1100, auditStagger = 80, auditLead = 90;
+let auditFrame = 0;
+
+function drawAuditCounts(elapsed) {
+  const preview = presenter && !presenter.closed ? previews[0]?.contentDocument : null;
+  const previewCards = preview?.querySelectorAll('#audit .auditCard');
+  auditCards.forEach((card, i) => {
+    const progress = Math.min(1, Math.max(0, (elapsed - auditLead - i * auditStagger) / auditDuration));
+    const value = auditShares[i][1] * (1 - (1 - progress) ** 2);
+    for (const copy of [card, previewCards?.[i]]) {
+      if (!copy) continue;
+      copy.querySelector('.num').textContent = Math.floor(value) + '%';
+      copy.querySelector('.meter i').style.width = value.toFixed(2) + '%';
+    }
+  });
+}
+function finishAuditCount() {
+  if (!auditFrame) return;
+  cancelAnimationFrame(auditFrame);
+  auditFrame = 0;
+  drawAuditCounts(Infinity);
+}
+function startAuditCount() {
+  if (staticAudit.matches || document.hidden) return;
+  const started = performance.now();
+  const end = auditLead + (auditCards.length - 1) * auditStagger + auditDuration;
+  drawAuditCounts(0);
+  function tick(now) {
+    const elapsed = now - started;
+    drawAuditCounts(elapsed);
+    auditFrame = elapsed < end ? requestAnimationFrame(tick) : 0;
+  }
+  auditFrame = requestAnimationFrame(tick);
+}
+staticAudit.addEventListener('change', e => { if (e.matches) finishAuditCount(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) finishAuditCount(); });
 function set(v){state[current().id]=v;render()}
 $('.target').onmouseenter=()=>set(1);$('.target').onmouseleave=()=>{if(current().id==='audit')set(0)};$('#friction').onclick=()=>advance(1);$('.flip').onclick=()=>set(1-step());$('.flip').onkeydown=e=>{if(e.key==='Enter')set(1-step())};
 const fmt=x=>Math.round(x).toLocaleString('en-US');
@@ -580,7 +632,24 @@ oldNodes.forEach(()=>$('.map').insertAdjacentHTML('beforeend','<div class="node"
 function replay(){let s=state.replay||0,f=s>0,nodes=f?newNodes:oldNodes;$('#replay').classList.toggle('fresh',f);all('.node').forEach((x,i)=>{x.hidden=!nodes[i];if(nodes[i]){let [v,a,b]=nodes[i];x.textContent=v;x.style.setProperty('--x',a+'%');x.style.setProperty('--y',b+'%')}});$('.map g').innerHTML=(f?['M235 142H407','M596 142H758']:['M152 138L252 78','M382 75L460 148','M639 154L697 86','M805 91L870 175','M855 232Q664 308 554 208','M483 188Q277 248 151 169']).map(d=>'<path d="'+d+'"/>').join('');$('.status').textContent=f?'✓ 一次成型，直接演示，准时下班':'依然在微调像素，离准时下班还有 3 小时';all('.switch button').forEach((x,i)=>x.classList.toggle('selected',i===+f));$('.endbtn').hidden=s!==1;$('.ending').hidden=s!==2}
 all('.switch button').forEach((x,i)=>x.onclick=()=>set(i));$('.endbtn').onclick=()=>set(2);
 function render(){slides.forEach((s,i)=>s.classList.toggle('on',i===index));$('.grid').classList.toggle('focus',!!state.audit);all('.step').forEach((x,i)=>x.classList.toggle('active',i<=(state.friction||0)));$('.flowline').hidden=state.friction!==2;$('.flip').classList.toggle('turned',!!state.bill);replay();all('.badge').forEach(x=>x.style.viewTransitionName=current().contains(x)?'cost':'none');page.textContent=String(index+1).padStart(2,'0')+' / 07';hint.textContent=({cover:'空格或 → 翻页',audit:'移入第三栏聚焦 · → 继续',friction:'单击或按空格展开',bill:'点击卡片揭晓 · → 继续',bridge:'个人工时追踪 → 团队成本模型',roi:'拖动滑块推演 · → 继续',replay:step()===2?'提案完':'点击切换场景 · 空格推进'})[current().id];sync()}
-function go(i,auto=false){i=Math.max(0,Math.min(6,i));if(i===index)return;clearTimeout(tour);let old=current().id;let paint=()=>{index=i;workloadEntrance=current().id==='roi'?performance.now():null;render();if(current().id==='roi')revealWorkload(current());$('aside').classList.remove('open')};if(document.startViewTransition&&(['bill','bridge'].includes(old))&&i===index+1)document.startViewTransition(paint);else paint();if(auto&&i===4)tour=setTimeout(()=>go(5),1500)}
+function go(i,auto=false) {
+  i=Math.max(0,Math.min(6,i));
+  if(i===index)return;
+  clearTimeout(tour);
+  const old=current().id;
+  const paint=()=>{
+    finishAuditCount();
+    index=i;
+    if(current().id==='audit')startAuditCount();
+    workloadEntrance=current().id==='roi'?performance.now():null;
+    render();
+    if(current().id==='roi')revealWorkload(current());
+    $('aside').classList.remove('open');
+  };
+  if(document.startViewTransition && ['bill','bridge'].includes(old) && i===index+1)document.startViewTransition(paint);
+  else paint();
+  if(auto&&i===4)tour=setTimeout(()=>go(5),1500);
+}
 function advance(d,autoBridge=true){let s=step(),limit=caps[current().id]||0;if(s+d>=0&&s+d<=limit)set(s+d);else go(index+d,d>0 && autoBridge)}
 prev.onclick=()=>go(index-1);next.onclick=()=>go(index+1,true);menu.onclick=()=>$('aside').classList.toggle('open');slides.forEach((s,i)=>{let b=document.createElement('button');b.textContent=(i+1)+'　'+s.dataset.title;b.onclick=()=>{go(i);$('aside').classList.remove('open');menu.focus()};$('aside').append(b)});
 play.onclick=()=>document.documentElement.requestFullscreen();document.onfullscreenchange=()=>document.body.classList.toggle('play',!!document.fullscreenElement);
@@ -717,7 +786,7 @@ speaker.onclick=async()=>{
 };
 window.addEventListener('pagehide',()=>{if(presenter && !presenter.closed)presenter.close()});
 
-let saved;onbeforeprint=()=>{saved={...state};Object.assign(state,{audit:1,friction:2,bill:1,replay:2});render()};onafterprint=()=>{for(const k of Object.keys(state))delete state[k];Object.assign(state,saved);render()};setInterval(updateClock,500);render();
+let saved;onbeforeprint=()=>{finishAuditCount();saved={...state};Object.assign(state,{audit:1,friction:2,bill:1,replay:2});render()};onafterprint=()=>{for(const k of Object.keys(state))delete state[k];Object.assign(state,saved);render()};setInterval(updateClock,500);render();
 </script><template id="gradient-license"><pre>MIT License
 
 Copyright (c) 2017 itmeo
