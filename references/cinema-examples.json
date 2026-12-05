@@ -1,0 +1,49 @@
+{
+  "edition": "2.0",
+  "title": "科学馆夜场 · 试展彩排",
+  "theme": "warm",
+  "tokens": {"navy":"#18343b","ink":"#18343b","accent":"#bd6046","paper":"#fbf8f0","canvas":"#eeeae0","line":"#d4d7ca","muted":"#53676b"},
+  "slides": [
+    {
+      "id":"exhibit-route","chapter":"展厅动线","title":"从一张入场券，看完整个夜场",
+      "subtitle":"先带大家进门，再拉远看四站怎样连成一条参观路线。","minutes":1,
+      "notes":"停在入场券上，问大家进门后往哪走。拉远以后，沿四站指出集合地点。",
+      "scene":{"type":"curve-ribbon","cards":[
+        {"title":"领取入场券","body":"入口领票，选好场次。","color":"#276a6b"},
+        {"title":"字的重力场","body":"抓住一个字，试试它怎样落下。","color":"#ac5d44"},
+        {"title":"观察曲面","body":"转动线框，看清圆环与结。","color":"#665a85"},
+        {"title":"出口集合","body":"交回体验卡，记录一次观察。","color":"#65774f"}],
+        "stages":[{"label":"入口特写","cue":"领取一张票，从哪里进入展厅？","value":0},{"label":"展项出现","cue":"看入口之后的体验如何连接。","value":49},{"label":"整条路线","cue":"沿整条路线指出出口。","value":100}]}
+    },
+    {
+      "id":"letter-gravity","chapter":"展项试玩","title":"把一个字抛出去，它会落在哪里？",
+      "subtitle":"观察字离开手指后的方向，以及触地后的反弹。","minutes":1,
+      "notes":"先让观众预测。按下一步看下落，再抓一个字甩出。回到上一步可以重讲。",
+      "scene":{"type":"kinetic-type","text":"字也有重量",
+        "stages":[{"label":"举起","cue":"松手之前，猜一猜字会在哪儿停住。","value":0},{"label":"下落","cue":"观察下落方向与运动尾迹。","value":20},{"label":"触地后","cue":"哪几个字发生了反弹？现在抛一个试试。","value":70}]}
+    },
+    {
+      "id":"curved-objects","chapter":"展项试玩","title":"从哪个角度能看清这个环？",
+      "subtitle":"先看穿过圆环的空隙，再观察环面结如何绕过自身。","minutes":1,
+      "notes":"先转动圆环。换成环面结后请观众沿着线框走一圈。",
+      "scene":{"type":"wire-shape","stages":[
+        {"label":"圆环","cue":"绕着圆环转，找出中间的空隙。","value":12,"shape":"torus","color":"#206765"},
+        {"label":"观察侧面","cue":"从另一面能看清管子有多厚吗？","value":64,"shape":"torus","color":"#206765"},
+        {"label":"环面结","cue":"换成结以后，还有哪些部分互相遮挡？","value":28,"shape":"knot","color":"#a5523c"}]}
+    },
+    {
+      "id":"queue-compare","chapter":"夜场筹备","title":"改了入场动线，哪一晚少排了队？",
+      "subtitle":"模拟试展记录 · 同一时段的平均等候时间","minutes":1,
+      "notes":"这些数据是彩排用的假设记录。先读旧动线，再拖动查看新动线；周六仍然最需要引导。",
+      "scene":{"type":"split-reveal","categories":["周三","周四","周五","周六","周日"],"before":[8,9,16,22,14],"after":[7,7,11,15,9],"beforeLabel":"旧动线","afterLabel":"新动线","unit":"分钟",
+        "stages":[{"label":"旧动线","cue":"看原先等候最久的是哪一晚。","value":0},{"label":"拖动对照","cue":"把把手拖过周六，比较同一晚。","value":50},{"label":"新动线","cue":"用了新动线后，周六还要等多久？","value":100}]}
+    },
+    {
+      "id":"visitor-growth","chapter":"夜场筹备","title":"如果预约逐周增长，第六周要留多少名额？",
+      "subtitle":"假设首周 80 人，以同一增长率连续推算五次。","minutes":1,
+      "notes":"取整展示人数。这是用于安排容量的假设推演。问观众为什么增长率升高时，靠前的柱子相对变矮。",
+      "scene":{"type":"growth-series","start":80,"periods":6,"unit":"人","rateMin":0,"rateMax":20,
+        "stages":[{"label":"维持首周人数","cue":"如果每周持平，第六周仍是 80 人。","value":0},{"label":"每周增长 10%","cue":"请先估算，再看末期人数。","value":50},{"label":"每周增长 20%","cue":"约 199 人时，现有名额够吗？","value":100}]}
+    }
+  ]
+}

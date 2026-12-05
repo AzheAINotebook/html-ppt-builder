@@ -1,0 +1,154 @@
+.story-scene {
+  --story-ink:var(--ink);
+  --story-accent:color-mix(in srgb,var(--accent) 76%,var(--ink));
+  --story-tint:color-mix(in srgb,var(--accent) 5%,var(--paper));
+  --story-serif:"STIX Two Text",Georgia,"Source Han Serif SC","Noto Serif CJK SC","Songti SC",serif;
+  color:var(--story-ink);
+}
+.slide.scene-slide:has(.story-scene) { color:var(--ink); background:var(--paper); }
+.slide.scene-slide:has(.story-scene) h1 { color:var(--ink); }
+.slide.scene-slide:has(.story-scene) .subtitle { color:var(--muted); }
+.slide.scene-slide:has(.story-scene) .eyebrow { color:var(--muted);background:transparent; }
+.story-scene h2,.story-scene p,.story-scene ol,.story-scene ul { margin:0; }
+.story-decision { border-top:2px solid var(--ink); }
+.story-analysis {
+  display:flex;
+  gap:54px;
+  align-items:center;
+  padding:18px 0 22px;
+  border-bottom:1px solid var(--line);
+}
+.story-figure {
+  flex:0 1 29%;
+  min-width:0;
+  align-self:stretch;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:6px;
+  padding:8px 18px 8px 0;
+  border-right:1px solid var(--line);
+}
+.story-figure-label { color:var(--muted); font:650 21px/1.4 var(--sans); }
+.story-figure-value {
+  display:block;
+  width:fit-content;
+  max-width:100%;
+  font:500 clamp(58px,6.5vw,84px)/1.08 var(--story-serif);
+  font-variant-numeric:lining-nums tabular-nums;
+  overflow-wrap:anywhere;
+  letter-spacing:-.045em;
+}
+.story-reasons { flex:1; min-width:0; list-style:none; padding:0; }
+.story-reason { padding:12px 4px 14px 0; }
+.story-reason + .story-reason { border-top:1px solid var(--line); }
+.story-reason h2,.story-row-title { color:var(--ink); font:650 26px/1.35 var(--sans); }
+.story-reason p,.story-row-copy > p { color:var(--muted); margin-top:7px; font:400 20px/1.55 var(--sans); }
+.story-takeaway { padding:24px 0 16px; }
+.story-takeaway-label,.story-next-caption {
+  margin:0 0 9px;
+  color:var(--story-accent);
+  font:650 18px/1.4 var(--sans);
+}
+.story-takeaway .story-takeaway-text {
+  color:var(--ink);
+  font:700 39px/1.43 var(--story-serif);
+  letter-spacing:-.03em;
+}
+.story-checklist {
+  display:grid;
+  grid-template-columns:minmax(240px,.8fr) minmax(0,1.65fr);
+  gap:48px;
+  border-top:2px solid var(--ink);
+  padding-top:17px;
+}
+.story-file-panel {
+  display:grid;
+  place-items:center;
+  align-self:stretch;
+  min-height:288px;
+  position:relative;
+  isolation:isolate;
+  background:var(--story-tint);
+  border-block:1px solid var(--line);
+}
+.story-hero-slot { grid-area:1/1; display:grid;place-items:center; width:100%; height:100%; padding-bottom:24px; }
+.story-document {
+  display:block;
+  width:126px;
+  height:144px;
+  overflow:visible;
+  transform-origin:top left;
+  fill:none;
+  stroke:var(--story-accent);
+  stroke-width:2.9;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.story-document path { stroke-dasharray:1;stroke-dashoffset:0; }
+.story-ink { opacity:.48; stroke-width:2; }
+.story-checkmark { stroke-width:5.2; }
+.story-checklist[data-checked="false"] .story-checkmark { stroke-dashoffset:1;opacity:0; }
+.story-file-status {
+  position:absolute;
+  bottom:24px;
+  color:var(--story-accent);
+  font:600 18px/1.5 var(--sans);
+}
+.story-next-detail {
+  grid-area:1/1;
+  align-self:center;
+  justify-self:stretch;
+  margin:25px;
+  padding-left:18px;
+  border-left:3px solid var(--story-accent);
+  visibility:hidden;
+  opacity:0;
+}
+.story-next-detail h2 { font:700 31px/1.4 var(--story-serif); color:var(--ink); }
+.story-next-detail .story-next-body { margin-top:12px; font:400 19px/1.55 var(--sans); color:var(--muted); }
+.story-checklist[data-phase="2"] .story-file-status { visibility:hidden; }
+.story-checklist[data-phase="2"] .story-next-detail { visibility:visible;opacity:1; }
+.story-check-list { padding:0; list-style:none; }
+.story-check-item {
+  display:grid;
+  grid-template-columns:36px minmax(0,1fr);
+  gap:15px;
+  padding:18px 12px 17px 0;
+  align-items:baseline;
+  border-block-end:1px solid var(--line);
+}
+.story-row-index { color:var(--muted);font:500 22px/1.4 var(--story-serif);font-variant-numeric:lining-nums tabular-nums; }
+.story-row-title { display:flex;align-items:center;gap:14px; }
+.story-check-item[aria-current="step"] .story-row-index,
+.story-check-item[aria-current="step"] .story-row-title { color:var(--story-accent); }
+.story-dock { width:25px;height:28px;flex:none;position:relative; }
+.story-dock .story-document { position:relative;z-index:2;width:24.5px;height:28px; }
+.story-dock .story-outline,.story-dock .story-fold {stroke-width:4.5;}
+.story-dock .story-checkmark {stroke-width:8;}
+.story-checklist[data-phase="2"]:not(.story-summary) .story-check-item[aria-current="step"] .story-row-copy > p {visibility:hidden;}
+.story-checklist.story-summary {grid-template-columns:1fr;gap:0;}
+.story-checklist.story-summary .story-file-panel {display:none;}
+.story-checklist.story-summary .story-check-item {padding-block:14px;}
+@media screen {
+  .slide:has(.scene-live .story-decision[data-phase="1"]) :is(.story-analysis,.subtitle,.eyebrow),
+  .slide:has(.scene-live .story-decision[data-phase="1"]) > h1,
+  .slide:has(.scene-live .story-decision[data-phase="1"]) .slide-body > :not(.scene-live,.scene-controls,.scene-summary) {
+    opacity:0;visibility:hidden;
+  }
+  .slide:has(.scene-live .story-decision[data-phase="1"]) .story-decision {border-color:transparent;}
+  .playback #stage .slide:has(.scene-live .story-decision[data-phase="1"])::before,
+  .playback #stage .slide:has(.scene-live .story-decision[data-phase="1"]) .slide-footer {opacity:0;}
+  .slide:has(.scene-live .story-decision):not(:has(.scene-live .story-instant)) :is(.story-analysis,.subtitle,.eyebrow),
+  .slide:has(.scene-live .story-decision):not(:has(.scene-live .story-instant)) > h1 {
+    transition:opacity 230ms ease-out,visibility 230ms;
+  }
+  .story-checklist:not(.story-instant) .story-next-detail {transition:opacity 170ms ease-in 60ms;}
+}
+@media screen and (hover:hover) {
+  .playback #stage .slide:has(.story-scene) .scene-controls {opacity:0;}
+  .playback #stage .slide:has(.story-scene) .scene-controls:is(:hover,:focus-within) {opacity:1;}
+}
+@media (prefers-reduced-motion:reduce) {
+  .slide:has(.story-scene) * {transition-duration:0ms!important;transition-delay:0ms!important;}
+}

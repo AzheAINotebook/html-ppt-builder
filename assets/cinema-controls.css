@@ -1,0 +1,25 @@
+.cinema-adjust {
+  display: inline-flex;
+  align-items: center;
+  gap: .55em;
+  font: inherit;
+}
+.cinema-adjust input {
+  accent-color: var(--accent);
+  width: 132px;
+  margin: 0;
+  vertical-align: middle;
+}
+.cinema-adjust output {
+  display: inline-block;
+  min-width: 4em;
+  font-variant-numeric: tabular-nums;
+}
+#scene-speaker-tools .cinema-adjust {
+  display: flex;
+  gap: .5em;
+  flex-wrap: wrap;
+}
+#scene-speaker-tools .cinema-adjust + button {
+  justify-self: start;
+}

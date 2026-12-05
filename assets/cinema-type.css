@@ -1,0 +1,7 @@
+.cine-kinetic{margin:0;color:var(--ink)}
+.cine-kinetic svg{display:block;width:100%;height:248px;background:linear-gradient(160deg,var(--paper),color-mix(in srgb,var(--accent) 9%,var(--paper)));touch-action:none;user-select:none}
+.cine-kinetic text{font:700 50px var(--sans,sans-serif);fill:var(--ink);cursor:grab}
+.cine-kinetic .kinetic-accent{fill:color-mix(in srgb,var(--accent) 75%,var(--ink))}
+.cine-kinetic .kinetic-tail{fill:none;stroke:var(--accent);opacity:.33;stroke-width:6;stroke-linecap:round;pointer-events:none}
+.cine-kinetic .kinetic-floor{stroke:var(--muted);stroke-width:1.2}
+.cine-kinetic figcaption{margin:.45em 0 0;font-size:17px;color:var(--muted)}

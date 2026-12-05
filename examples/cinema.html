@@ -1,0 +1,1429 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HTML 演示文稿</title>
+<style>
+:root{--navy:#102b4c;--accent:#c9a248;--paper:#fff;--canvas:#e9eff7;--ink:#15365e;--muted:#637994;--line:#d9e5f3;--sans:"Microsoft YaHei","PingFang SC",Arial,sans-serif}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--canvas);color:var(--ink);font:16px/1.55 var(--sans)}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}[hidden]{display:none!important}
+.topbar{height:60px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 26px;gap:16px}.brand{font-size:18px;font-weight:700;border-left:4px solid var(--accent);padding-left:12px}.tools{display:flex;gap:8px;flex-wrap:wrap}.tools button,.bottom button,.play-controls button,.speaker button{border:1px solid #7993af;background:#ffffff12;color:#fff;border-radius:4px;padding:6px 12px}.tools button:hover,.bottom button:hover,.play-controls button:hover,.speaker button:hover{border-color:var(--accent);color:#ffe2a0}
+.layout{display:grid;grid-template-columns:56px minmax(0,1fr);min-height:calc(100vh - 108px)}.chapters{position:sticky;top:0;z-index:5;align-self:start;height:calc(100vh - 60px);width:56px;overflow:hidden;background:#f6f9fd;border-right:1px solid var(--line);padding:18px 8px;transition:width .2s;box-shadow:2px 0 9px #0b244010}.chapters:hover,.chapters:focus-within{width:230px;padding:18px 12px;overflow:auto;box-shadow:9px 0 24px #0b244026}.chapters-label{writing-mode:vertical-rl;white-space:nowrap;color:#9d7c2b;font-size:13px;letter-spacing:.2em;margin:auto}.chapters:hover .chapters-label,.chapters:focus-within .chapters-label{writing-mode:horizontal-tb;letter-spacing:.05em;border-bottom:1px solid var(--line);padding-bottom:10px;margin:0 0 12px}.chapters-list{visibility:hidden;opacity:0}.chapters:hover .chapters-list,.chapters:focus-within .chapters-list{visibility:visible;opacity:1}.chapter-group{margin:10px 0}.chapter-button,.page-button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--ink);padding:7px 9px;border-radius:4px}.chapter-button{font-weight:700}.page-button{font-size:13px;color:var(--muted);padding-left:20px}.page-button[aria-current="page"],.chapter-button.active{background:#e5eef9;color:var(--ink);border-left:3px solid var(--accent)}
+.workspace{min-width:0;display:flex;align-items:center;justify-content:center;padding:20px}.stage-slot{flex:none;position:relative}.stage{width:1280px;height:720px;transform-origin:top left;position:absolute;left:0;top:0}.slide{position:absolute;inset:0;width:1280px;height:720px;background:var(--paper);overflow:hidden;padding:58px 80px 54px;display:flex;flex-direction:column;box-shadow:0 14px 34px #0b24401d}.slide:before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--navy),var(--accent))}.slide-footer{position:absolute;left:80px;right:80px;bottom:22px;border-top:1px solid var(--line);padding-top:8px;color:#8ea0b8;font-size:11px}.eyebrow{align-self:flex-start;border:1px solid var(--accent);color:#9b7626;background:#fffaf0;border-radius:20px;padding:3px 13px;font-size:12px;font-weight:700;margin:0 0 18px}.slide h1{font-size:38px;line-height:1.25;margin:0;color:var(--ink)}.subtitle{font-size:19px;color:var(--muted);margin:12px 0 0}.slide-body{margin-top:30px;flex:1;min-height:0;display:flex;flex-direction:column;gap:17px}.block-text{font-size:21px;margin:0}.bullets{margin:0;padding-left:28px;font-size:20px}.bullets li+li{margin-top:12px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:15px}.card{border:1px solid var(--line);border-top:3px solid var(--accent);background:#f6f9fd;padding:20px;min-width:0}.card h2,.flow-node h2{font-size:22px;margin:0 0 9px}.card p,.flow-node p{font-size:18px;margin:0}.table-wrap{width:100%;overflow:hidden}table{border-collapse:collapse;width:100%;font-size:18px}th{background:var(--navy);color:#fff;text-align:left}th,td{padding:9px 14px;border:1px solid var(--line)}tr:nth-child(odd) td{background:#f4f8fd}.flow{display:flex;gap:14px}.flow-node{flex:1;border:1px solid var(--line);background:#f6f9fd;padding:17px;min-width:0}.flow-node:not(:last-child):after{content:"→";color:var(--accent);font-size:22px;position:relative;left:calc(100% + 12px);top:-20px}.callout{background:#e6effa;border-left:4px solid var(--accent);padding:15px 18px;font-size:19px;font-weight:600}.callout.warning{background:#fff8e7}.block-image{margin:0;display:flex;flex-direction:column;align-items:center;min-height:0}.block-image img{display:block;max-width:100%;max-height:370px;object-fit:contain}.block-image figcaption{font-size:13px;color:var(--muted);margin-top:5px}
+.slide.cover,.slide.question{background:linear-gradient(120deg,#0b2340,var(--navy) 66%,#183e68);color:#fff}.slide.cover h1,.slide.question h1{color:#fff}.slide.cover .subtitle,.slide.question .subtitle{color:#c6d7ea}.slide.cover .eyebrow,.slide.question .eyebrow{background:#ffffff10;color:#f5d98e}.slide.cover .slide-footer,.slide.question .slide-footer{border-color:#ffffff36;color:#adbed3}.slide.cover .card,.slide.question .card{background:#ffffff10;border-color:#ffffff55;color:#fff}.slide.cover .card h2,.slide.question .card h2{color:#f6da91}.slide.question{justify-content:center}.slide.question h1{font-size:54px;max-width:1040px}.slide.question .slide-body{flex:0 1 auto}.slide.question .block-text{font-size:25px}.slide.comparison .cards{grid-template-columns:repeat(2,1fr)}.slide.process .flow{margin-top:20px}.slide.demo .slide-body{gap:12px}
+.step-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:10px;margin-top:auto}.step{border:1px solid var(--line);padding:12px;background:#f7f9fc;opacity:.45}.step.active,.step.done{opacity:1}.step.active{border-color:var(--accent);background:#fff8e7}.step strong{display:block;font-size:16px}.step p{display:none;margin:6px 0 0;font-size:13px}.step.active p{display:block}.step-actions{display:flex;gap:8px;justify-content:flex-end}.step-actions button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:4px;padding:5px 12px}.step-actions button:disabled{opacity:.4;cursor:default}
+.bottom{height:48px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;gap:22px;position:relative}.progress{position:absolute;top:0;left:0;height:3px;background:var(--accent);width:0}.bottom button{padding:3px 12px}.bottom-status{font-size:13px;min-width:80px}.bottom-title{font-size:13px;color:#c8d8e8;min-width:160px}.outline{border:1px solid var(--line);border-radius:8px;width:min(900px,94vw);max-height:88vh;padding:24px;color:var(--ink)}.outline::backdrop{background:#071b30aa}.outline-head{display:flex;justify-content:space-between;align-items:center}.outline-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}.outline-grid h3{margin-bottom:4px}.outline-grid button{display:block;text-align:left;border:0;background:none;color:var(--ink);padding:5px;width:100%}.outline-grid button[aria-current="page"]{color:#a8842f;font-weight:700}
+.play-controls{display:none}.playback{background:#0a1b31}.playback .topbar,.playback .chapters,.playback .bottom{display:none}.playback .layout{display:block;min-height:100vh}.playback .workspace{height:100vh;padding:0}.playback .slide{box-shadow:none}.playback .play-controls{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:9px;background:#0a1b31e8;border-radius:7px;padding:6px 9px;color:#fff;opacity:.12;transition:opacity .2s}.playback .play-controls:hover,.playback .play-controls:focus-within{opacity:1}.play-status{font-size:12px;color:#f4d78d;max-width:290px}
+.speaker-mode{background:#0b2039;color:#e9f1fb}.speaker-mode .topbar,.speaker-mode .layout,.speaker-mode .bottom,.speaker-mode .play-controls{display:none}.speaker-shell{padding:18px 24px;min-height:100vh}.speaker-head{display:flex;justify-content:space-between;gap:14px;align-items:center;border-bottom:1px solid #ffffff30;padding-bottom:12px}.speaker-head h1{font-size:22px;margin:0}.speaker-meta{font-size:13px;color:#b7c9de}.speaker-actions{display:flex;align-items:center;gap:8px}.speaker-clock{font-size:24px;color:#f6d789;margin-right:8px}.speaker-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(360px,.8fr);gap:18px;margin-top:18px}.speaker-panel{border:1px solid #ffffff2f;border-radius:7px;background:#ffffff0a;padding:14px;min-width:0}.speaker-panel h2{font-size:15px;color:#f6d789;margin:0 0 9px}.speaker-preview{width:100%;aspect-ratio:16/9;overflow:hidden;background:#dce6f0;position:relative;border-radius:4px}.speaker-preview .slide{position:absolute;left:0;top:0;transform-origin:top left;pointer-events:none}.speaker-side{display:grid;gap:18px;align-content:start}.speaker-notes{width:100%;height:min(55vh,530px);min-height:260px;resize:vertical;background:#0b2039;color:#fff;border:1px solid #67809d;border-radius:4px;padding:14px;font:16px/1.75 var(--sans)}.speaker-hint{font-size:12px;color:#b7c9de;margin-top:8px}
+@media(max-width:820px){.layout{display:block}.chapters{display:none}.topbar{height:auto;min-height:60px;padding:9px 14px}.brand{font-size:15px}.tools button{font-size:12px;padding:4px 7px}.workspace{padding:10px}.bottom-title{display:none}.speaker-grid{grid-template-columns:1fr}.speaker-side{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.speaker-side{grid-template-columns:1fr}.speaker-head{display:block}.speaker-actions{margin-top:10px;flex-wrap:wrap}}
+@media print{@page{size:1280px 720px;margin:0}html,body{width:1280px;background:#fff}.topbar,.chapters,.bottom,.play-controls,.outline,.speaker-shell{display:none!important}.layout,.workspace,.stage-slot,.stage{display:block!important;width:1280px!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;transform:none!important;position:relative!important}.slide,.slide[hidden]{display:flex!important;position:relative!important;inset:auto!important;width:1280px!important;height:720px!important;box-shadow:none!important;page-break-after:always;break-after:page}.slide:last-child{page-break-after:auto;break-after:auto}}
+</style>
+<style></style>
+<style>
+.motion-live,.motion-summary{position:relative;width:100%;height:390px;flex:none}
+.motion-summary{display:none}.motion-speaker-controls{padding:12px 0;border-bottom:1px solid #ffffff35;margin-bottom:12px}
+.motion-speaker-controls p{margin:2px 0 7px}.motion-speaker-controls input{width:min(240px,62%);vertical-align:middle;accent-color:var(--accent)}.motion-speaker-controls label{display:block;margin-bottom:5px}
+.speaker-shell button:not(.slide button){cursor:pointer;border:1px solid #8b9eb2;border-radius:4px;background:#19394f;color:white;padding:5px 11px}.speaker-shell button:not(.slide button):disabled{opacity:.42;cursor:default}
+.speaker-preview{color:var(--ink)}.speaker-actions{flex-wrap:wrap}.speaker-panel{min-width:0}.speaker-shell{height:100dvh;min-height:0;display:flex;flex-direction:column}.speaker-grid{min-height:0;flex:1}.speaker-reader{display:flex;min-height:0;flex-direction:column}.speaker-shell .speaker-notes{height:0;min-height:62px;flex:1;resize:none}.speaker-note-actions,.speaker-up-next{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px}.speaker-up-next{justify-content:flex-start;border-top:1px solid #ffffff30;padding-top:12px}.speaker-up-next .speaker-preview{flex:none;width:min(21%,145px)}.speaker-up-next small{color:#b7c9de}.speaker-up-next h3{font-size:16px;margin:4px 0}.speaker-monitor #speaker-current{width:min(100%,max(160px,calc((100dvh - 293px) * 16 / 9)));margin:0 auto}.motion-speaker-controls{flex:none;max-height:56%;overflow:auto}.motion-speaker-controls #motion-note{white-space:pre-line;margin-top:8px;color:#e0ebf2;line-height:1.7}
+@media(max-width:820px){.speaker-shell{height:auto;min-height:100dvh}.speaker-reader .speaker-notes{min-height:250px}.speaker-grid{flex:none}.speaker-monitor #speaker-current{width:100%}}
+@media print{.step-actions,.motion-live{display:none!important}.motion-summary{display:block!important}.step p{display:block}.step{opacity:1}}
+</style>
+<style>/* Classroom scene pages. The ordinary course layouts keep their own spacing. */
+.slide.scene-slide {
+  padding: 28px 58px 47px;
+  color: var(--ink);
+  background: var(--paper);
+}
+.slide.scene-slide::before {
+  top: 24px;
+  right: 58px;
+  left: auto;
+  width: 34px;
+  height: 4px;
+  background: var(--accent);
+}
+.scene-slide .eyebrow {
+  display: block;
+  align-self: stretch;
+  margin: 0 0 18px;
+  padding: 0 0 9px;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+  font: 600 14px/1.35 "Microsoft YaHei","PingFang SC",sans-serif;
+  letter-spacing: .065em;
+}
+.scene-slide h1 {
+  color: var(--ink);
+  font-family: "Source Han Serif SC Heavy","Noto Serif CJK SC","Songti SC","Microsoft YaHei",sans-serif;
+  font-size: 42px;
+  line-height: 1.3;
+  letter-spacing: -.035em;
+}
+.scene-slide .subtitle { margin: 7px 0 0; font-size: 20px; line-height: 1.5; }
+.scene-slide .slide-body { margin-top: 17px; gap: 10px; }
+.scene-slide .scene-stage-label { color:var(--muted); font-weight:650; font-size:16px; letter-spacing:.01em }
+.scene-slide .step-actions { margin: auto 0 0; display:flex; align-items:center; gap:8px; }
+.scene-slide .step-actions button {
+  min-height: 34px;
+  padding: 4px 13px;
+  font: 600 16px/1.5 "Microsoft YaHei",sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+.scene-slide .step-actions button:not(:disabled):hover { border-color:var(--accent);color:var(--accent) }
+.scene-slide .step-actions button:disabled { opacity:.45; }
+.scene-slide .slide-footer { right:58px;left:58px;bottom:13px;padding-top:6px;color:var(--muted);font-size:13px; }
+body.scene-deck .topbar { background:var(--navy);height:54px; }
+body.scene-deck .brand { font-size:16px;border-color:var(--accent); }
+body.scene-deck .topbar button { border-color:#ffffff55; }
+body.scene-deck .chapters { background:var(--paper);position:absolute;height:100%; }
+body.scene-deck .chapters-label { color:var(--muted); }
+body.scene-deck .layout { position:relative;height:calc(100dvh - 102px);min-height:0; }
+body.scene-deck .workspace { grid-column:2;min-height:0; }
+body.scene-deck .chapter-button.active,body.scene-deck .page-button[aria-current=page] { background:#e5efea; }
+body.scene-deck .bottom { color:var(--ink);background:var(--paper);border-color:var(--line); }
+body.scene-deck .bottom button { color:var(--ink);border-color:var(--line);background:transparent; }
+body.scene-deck .bottom-title { color:var(--muted); }
+body.scene-deck.playback .layout { height:100dvh; }
+@media(max-width:820px) {
+  body.scene-deck .topbar {height:auto;}
+}
+@media print {
+  .scene-slide .step-actions {display:none!important;}
+  body.scene-deck .layout {height:auto!important;}
+}
+
+.cinema-adjust {
+  display: inline-flex;
+  align-items: center;
+  gap: .55em;
+  font: inherit;
+}
+.cinema-adjust input {
+  accent-color: var(--accent);
+  width: 132px;
+  margin: 0;
+  vertical-align: middle;
+}
+.cinema-adjust output {
+  display: inline-block;
+  min-width: 4em;
+  font-variant-numeric: tabular-nums;
+}
+#scene-speaker-tools .cinema-adjust {
+  display: flex;
+  gap: .5em;
+  flex-wrap: wrap;
+}
+#scene-speaker-tools .cinema-adjust + button {
+  justify-self: start;
+}
+
+.cine-space { width:100%; color:var(--ink); font-family:var(--sans); }
+.cine-space .cine-space-surface {
+  display:block; width:100%; height:285px; border:1px solid var(--line);
+  background:var(--canvas); color:var(--ink); overflow:hidden;
+}
+.cine-space .cine-ribbon-surface {
+  background:linear-gradient(144deg,color-mix(in srgb,var(--navy) 20%,var(--paper)),var(--canvas) 50%,var(--paper));
+}
+.cine-space .cine-wire-surface {
+  background:linear-gradient(115deg,var(--canvas),var(--paper));
+}
+.cine-wire-readout text { fill:currentColor; }
+.cine-wire-readout text + text { fill:var(--muted); }
+.cine-ribbon-key,.cine-ribbon-handout { list-style:none; padding:0; counter-reset:cinecard; margin:0; }
+.cine-ribbon-key {
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px 18px;
+  margin-top:9px; font-size:15px; line-height:1.35;
+}
+.cine-ribbon-key li,.cine-ribbon-handout li { counter-increment:cinecard; min-width:0; }
+.cine-ribbon-key li::before,.cine-ribbon-handout li::before {
+  content:counter(cinecard,decimal-leading-zero); color:var(--muted); font-size:.83em;
+  font-variant-numeric:tabular-nums; margin-right:.65em; font-weight:550;
+}
+.cine-ribbon-key li,.cine-ribbon-handout li { padding-left:9px; border-left:3px solid var(--cine-chip); }
+.cine-ribbon-key strong { font-weight:600; }
+.cine-ribbon-handout { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:17px 38px; }
+.cine-ribbon-handout li { padding:3px 12px; }
+.cine-ribbon-handout strong { font-size:21px; }
+.cine-ribbon-handout p { font-size:17px; line-height:1.45; margin:4px 0 0; overflow-wrap:anywhere; }
+
+.cnd-scene {
+  --cnd-color: color-mix(in srgb, var(--accent) 64%, var(--ink));
+  --cnd-fill: color-mix(in srgb, var(--accent) 67%, var(--paper));
+  --cnd-old: color-mix(in srgb, var(--muted) 56%, var(--paper));
+  color: var(--ink);
+  font-family: var(--sans);
+  font-variant-numeric: tabular-nums;
+  width: 100%;
+  min-width: 0;
+}
+.cnd-reading {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px 12px;
+  margin-bottom: 7px; border-top: 2px solid var(--ink); padding-top: 7px;
+  font-size: 20px; line-height: 1.3;
+}
+.cnd-total {
+  color: var(--cnd-color); font: 500 42px/1.16 Georgia, serif;
+  letter-spacing: -.035em;
+}
+.cnd-rate { margin-left: auto; font-size: 19px; }
+.cnd-unit { color: var(--muted); font-size: 17px; }
+.cnd-grow-name { font-weight: 650; }
+.cnd-chart { display: block; width: 100%; height: auto; }
+.cnd-chart text { font-family: var(--sans); font-variant-numeric: tabular-nums; }
+.cnd-grid { stroke: var(--line); stroke-width: 1.2; }
+.cnd-axis { font-size: 16px; fill: var(--muted); }
+.cnd-grow-bar, .cnd-new .cnd-series-bar { fill: var(--cnd-fill); }
+.cnd-trace, .cnd-series-line { stroke: var(--cnd-color); stroke-width: 2.25; stroke-linejoin: round; stroke-linecap: round; }
+.cnd-tip { fill: var(--paper); stroke: var(--cnd-color); stroke-width: 2; }
+.cnd-legend { align-items: center; gap: 12px 22px; padding: 13px 0 5px; }
+.cnd-legend > span { display: inline-flex; align-items: center; gap: 8px; }
+.cnd-legend .cnd-unit { margin-left: auto; }
+.cnd-new-label::before, .cnd-old-label::before {
+  content: ''; width: 15px; height: 15px; background: var(--cnd-fill); border: 1.5px solid var(--cnd-color);
+}
+.cnd-old-label::before { background: var(--cnd-old); border-color: var(--muted); }
+.cnd-old .cnd-series-bar { fill: var(--cnd-old); }
+.cnd-old .cnd-series-line { stroke: var(--muted); stroke-dasharray: 4 4; }
+.cnd-point-value { font-size: 16px; font-weight: 650; fill: var(--ink); }
+.cnd-handle { touch-action: none; cursor: ew-resize; }
+.cnd-readonly { pointer-events: none; cursor: default; }
+.cnd-hit { fill: transparent; }
+.cnd-divider { stroke: var(--ink); stroke-width: 2; }
+.cnd-knob { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; }
+.cnd-arrows { stroke: var(--ink); stroke-width: 1.8; }
+.cnd-summary {
+  display: grid; grid-template-columns: repeat(var(--cnd-cols), minmax(0, 1fr));
+  margin: 12px 0 0; border-top: 1px solid var(--line);
+}
+.cnd-summary-cell { min-width: 0; padding: 6px 12px 8px 0; border-bottom: 1px solid var(--line); }
+.cnd-summary dt { color: var(--muted); font-size: 17px; overflow-wrap: anywhere; }
+.cnd-summary dd { margin: 0; font-size: 22px; font-weight: 650; }
+
+.cine-kinetic{margin:0;color:var(--ink)}
+.cine-kinetic svg{display:block;width:100%;height:248px;background:linear-gradient(160deg,var(--paper),color-mix(in srgb,var(--accent) 9%,var(--paper)));touch-action:none;user-select:none}
+.cine-kinetic text{font:700 50px var(--sans,sans-serif);fill:var(--ink);cursor:grab}
+.cine-kinetic .kinetic-accent{fill:color-mix(in srgb,var(--accent) 75%,var(--ink))}
+.cine-kinetic .kinetic-tail{fill:none;stroke:var(--accent);opacity:.33;stroke-width:6;stroke-linecap:round;pointer-events:none}
+.cine-kinetic .kinetic-floor{stroke:var(--muted);stroke-width:1.2}
+.cine-kinetic figcaption{margin:.45em 0 0;font-size:17px;color:var(--muted)}
+</style>
+<style>
+.scene-summary{display:none!important}.scene-stage-label{margin-right:auto;align-self:center}
+.speaker-preview .scene-slide .scene-controls{visibility:hidden}
+#speaker-current .scene-slide{pointer-events:auto}
+#scene-speaker-tools{display:grid;gap:6px}#scene-speaker-tools select,#scene-speaker-tools input{max-width:100%}
+#scene-speaker-tools label{display:block}.scene-buttons{display:flex;flex-wrap:wrap;gap:6px}
+.flow-node img{display:block;max-width:100%;max-height:148px;object-fit:contain;margin:10px auto 0}
+.static-question{margin:0;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--accent);padding:18px 22px;font-size:20px}
+.static-question p{margin:0;white-space:pre-wrap}.static-question p+p{margin-top:12px}.static-question mark{color:inherit;background:transparent;text-decoration:underline var(--accent) 3px;text-underline-offset:4px}
+.scene-slide.question,.scene-slide.cover{justify-content:flex-start}.scene-slide.question h1,.scene-slide.cover h1{color:var(--ink);font-size:42px}.scene-slide.question .eyebrow,.scene-slide.cover .eyebrow,.scene-slide.question .subtitle,.scene-slide.cover .subtitle{color:var(--muted);background:transparent}.scene-slide.question .slide-body{flex:1}
+@media print{.scene-live,.scene-controls{display:none!important}.scene-summary{display:block!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style><style></style><style></style></head>
+<body>
+<header class="topbar"><div class="brand" id="brand"></div><div class="tools"><button id="outline-open">课程目录</button><button id="speaker-open">演讲者视图</button><button id="play-open">播放模式</button><button id="print-open">打印讲义</button></div></header>
+<main class="layout"><nav class="chapters" id="chapters" tabindex="0" aria-label="课程章节"><div class="chapters-label">课程章节</div><div class="chapters-list" id="chapter-list"></div></nav><div class="workspace"><div class="stage-slot" id="stage-slot"><div class="stage" id="stage"></div></div></div></main>
+<footer class="bottom"><span class="progress" id="progress"></span><button id="prev">← 上一页</button><span class="bottom-status" id="page-status"></span><span class="bottom-title" id="page-title"></span><button id="next">下一页 →</button></footer>
+<div class="play-controls" id="play-controls"><button id="play-prev">←</button><span id="play-count"></span><span class="play-status" id="play-status"></span><button id="play-next">→</button><button id="play-exit">退出播放</button></div>
+<dialog class="outline" id="outline"><div class="outline-head"><h2>课程目录</h2><button id="outline-close">关闭</button></div><div class="outline-grid" id="outline-grid"></div></dialog>
+<script></script>
+<script>/* Controls for the normalized 0–100 timeline shared by the two windows. */
+const CinemaControls = (() => {
+  'use strict';
+  const labels = new Map([
+    ['curve-ribbon', '镜头距离'],
+    ['wire-shape', '旋转角度'],
+    ['growth-series', '增长率'],
+    ['split-reveal', '对照分界'],
+    ['kinetic-type', '运动进度']
+  ]);
+  const has = model => labels.has(model?.type);
+  const between = (n, a, b) => Number.isFinite(n) && n >= a && n <= b;
+  const positionOK = n => Number.isInteger(n) && between(n, 0, 100);
+
+  function validImpulse(model, impulse) {
+    if (model.type !== 'kinetic-type' || !impulse || typeof impulse !== 'object') return false;
+    const count = [...model.text.replace(/\s/gu, '')].length;
+    return Number.isInteger(impulse.index) && between(impulse.index, -1, count - 1) &&
+      Number.isInteger(impulse.at) && between(impulse.at, 0, 90) &&
+      between(impulse.x, 0, 1) && between(impulse.y, 0, 1) &&
+      between(impulse.vx, -2, 2) && between(impulse.vy, -2, 2);
+  }
+
+  function apply(model, state, action) {
+    if (action.type === 'cinema-position' && positionOK(action.position)) {
+      return {...state, position:action.position};
+    }
+    if (action.type === 'cinema-throw' && validImpulse(model, action.impulse)) {
+      const {index, at, x, y, vx, vy} = action.impulse;
+      return {...state, impulse:{index, at, x, y, vx, vy}, position:at + 10};
+    }
+    return null;
+  }
+
+  function display(model, position) {
+    if (model.type === 'wire-shape') return Math.round(position * 3.6) + '°';
+    if (model.type === 'growth-series') {
+      const rate = model.rateMin + (model.rateMax - model.rateMin) * position / 100;
+      return Number(rate.toFixed(2)) + '%';
+    }
+    return position + '%';
+  }
+
+  function draw(box, slide, state, send, speaker = false) {
+    if (speaker && box.dataset.slide !== slide.id) {
+      box.replaceChildren();
+      box.dataset.slide = slide.id;
+    }
+    box.hidden = false;
+    let label = box.querySelector('.cinema-adjust');
+    if (!label) {
+      label = document.createElement('label');
+      label.className = 'cinema-adjust';
+      const title = document.createElement('span');
+      title.textContent = labels.get(slide.scene.type);
+      const range = document.createElement('input');
+      range.type = 'range';
+      range.min = 0;
+      range.max = 100;
+      range.step = 1;
+      range.setAttribute('aria-label', title.textContent);
+      const output = document.createElement('output');
+      label.append(title, range, output);
+      if (speaker) {
+        const reset = document.createElement('button');
+        reset.type = 'button';
+        reset.textContent = '恢复本步预设';
+        reset.onclick = () => send({type:'reset'});
+        box.append(label, reset);
+      } else {
+        box.querySelector('[data-step-action]').before(label);
+      }
+    }
+    const range = label.querySelector('input');
+    const value = display(slide.scene, state.position);
+    range.value = state.position;
+    range.setAttribute('aria-valuetext', value);
+    label.querySelector('output').textContent = value;
+    range.oninput = () => send({type:'cinema-position', position:range.valueAsNumber});
+  }
+  return {has, positionOK, validImpulse, apply, draw};
+})();
+
+/* Two vector scenes. The deck owns the shared stop and the 0..100 slider. */
+(() => {
+  'use strict';
+  const registry = window.TeachingScenes ||= {};
+  const ns = 'http://www.w3.org/2000/svg';
+  const views = new WeakMap();
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const shapes = {sphere:'球体', torus:'圆环', knot:'环面结'};
+  const width = 1100;
+  const height = 290;
+  const tau = Math.PI * 2;
+
+  function svg(tag, attrs = {}, content) {
+    const el = document.createElementNS(ns, tag);
+    for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, value);
+    if (content !== undefined) el.textContent = content;
+    return el;
+  }
+  function html(tag, className, content) {
+    const el = document.createElement(tag);
+    el.className = className;
+    if (content !== undefined) el.textContent = content;
+    return el;
+  }
+  function drawingSurface(label) {
+    return svg('svg', {viewBox:'0 0 '+width+' '+height, class:'cine-space-surface', role:'img', 'aria-label':label});
+  }
+  function strokePath(points, close = false) {
+    return 'M'+points.map(([x,y]) => x.toFixed(2)+','+y.toFixed(2)).join('L')+(close ? 'Z' : '');
+  }
+  const lerp = (a,b,t) => a + (b-a)*t;
+
+  // All surfaces occupy adjacent intervals on a single curved strip. Lettering
+  // uses the local tangent and cross-axis of its patch, so it travels with it.
+  function ribbonPoint(s, across, count) {
+    const a = (s+.5)/count;
+    const roll = .08 + .73 * Math.sin(a*Math.PI*1.35);
+    const depth = 116*a + 28*Math.sin(a*tau) + across*Math.sin(roll);
+    const f = 860 / (860+depth);
+    const centerX = s*208;
+    const centerY = -86*Math.sin(a*Math.PI*1.55) + 54*Math.sin(a*tau);
+    return [centerX*f + across*Math.sin(a*5)*.22, (centerY+across*Math.cos(roll))*f];
+  }
+  function patch(i, start, end, top, bottom, count) {
+    const points = [];
+    for (let k=0;k<=8;k++) points.push(ribbonPoint(i+lerp(start,end,k/8),top,count));
+    for (let k=8;k>=0;k--) points.push(ribbonPoint(i+lerp(start,end,k/8),bottom,count));
+    return points;
+  }
+  function wrapped(text, fontSize, allowed, maxLines) {
+    const ctx = document.createElement('canvas').getContext('2d');
+    ctx.font = fontSize+'px "Microsoft YaHei",sans-serif';
+    const lines=[''];
+    for (const ch of text) {
+      const last = lines.length-1;
+      if (ctx.measureText(lines[last]+ch).width<=allowed || !lines[last]) lines[last]+=ch;
+      else if (lines.length<maxLines) lines.push(ch);
+      else {lines[last]=lines[last].slice(0,-1)+'…';break;}
+    }
+    return lines;
+  }
+  function drawCard(group, card, index, count) {
+    const color = card.color || 'var(--accent)';
+    group.append(svg('path', {d:strokePath(patch(index,-.5,.5,35,38,count), true), fill:'#bec7bf'}));
+    group.append(svg('path', {d:strokePath(patch(index,-.5,.5,-35,35,count), true), fill:'#fffdf6', stroke:'#c4cec5', 'stroke-width':.55}));
+    group.append(svg('path', {d:strokePath(patch(index,-.465,.465,-31,-28,count), true), fill:color}));
+    const textStart = index-.425;
+    const [ox,oy] = ribbonPoint(textStart,0,count);
+    const [mx,my] = ribbonPoint(textStart+.005,0,count);
+    const [vx,vy] = ribbonPoint(textStart,1,count);
+    const label = svg('g', {transform:'matrix('+[(mx-ox)/1.04,(my-oy)/1.04,vx-ox,vy-oy,ox,oy].join(' ')+')'});
+    label.append(svg('text', {x:0,y:-16,fill:'#516259','font-size':6.2}, String(index+1).padStart(2,'0')+' / '+String(count).padStart(2,'0')));
+    const title = wrapped(card.title,11.4,179,1)[0];
+    label.append(svg('text', {x:0,y:0,fill:'#172c28','font-size':11.4,'font-weight':700},title));
+    wrapped(card.body,7.5,177,2).forEach((line,i) =>
+      label.append(svg('text', {x:0,y:13+9.5*i,fill:'#3a5046','font-size':7.5},line)));
+    group.append(label);
+  }
+  function createRibbon(root, model, summary) {
+    const list = html('ol',summary?'cine-ribbon-handout':'cine-ribbon-key');
+    model.cards.forEach(card => {
+      const row = document.createElement('li');
+      row.style.setProperty('--cine-chip',card.color || 'var(--accent)');
+      row.append(html('strong','',card.title));
+      if (summary) row.append(html('p','',card.body));
+      list.append(row);
+    });
+    if (summary) {
+      root.append(list);
+      return {paint(){}};
+    }
+    const map = drawingSurface('内容卡纸带，共 '+model.cards.length+' 张');
+    map.classList.add('cine-ribbon-surface');
+    const layer = svg('g');
+    map.append(layer);
+    root.append(map,list);
+    const n = model.cards.length;
+    const cards=[];
+    for (let i=n-1;i>=0;i--) {
+      const group=svg('g',{'data-ribbon-card':i});
+      layer.append(group);
+      drawCard(group,model.cards[i],i,n);
+      cards[i]=group;
+    }
+    const bounds = model.cards.flatMap((card,i)=>patch(i,-.5,.5,-38,38,n));
+    const xs=bounds.map(p=>p[0]), ys=bounds.map(p=>p[1]);
+    const xmin=Math.min(...xs),xmax=Math.max(...xs),ymin=Math.min(...ys),ymax=Math.max(...ys);
+    const far=Math.min((width-90)/(xmax-xmin),(height-34)/(ymax-ymin),2.5);
+    const first=patch(0,-.5,.5,-35,38,n);
+    const left=Math.min(...first.map(p=>p[0])),right=Math.max(...first.map(p=>p[0]));
+    const top=Math.min(...first.map(p=>p[1])),bottom=Math.max(...first.map(p=>p[1]));
+    const near=Math.min((width-96)/(right-left),(height-20)/(bottom-top));
+    const startX=(left+right)/2,startY=(top+bottom)/2;
+    return {paint(view) {
+      const t=view.position/100;
+      const zoom=near*Math.pow(far/near,t);
+      const cx=lerp(startX,(xmin+xmax)/2,t), cy=lerp(startY,(ymin+ymax)/2,t);
+      layer.setAttribute('transform','translate('+width/2+' '+height/2+') scale('+zoom+') translate('+(-cx)+' '+(-cy)+')');
+      for (let i=1;i<n;i++) {
+        const opacity=Math.max(0,Math.min(1,(t*(n-1)-(i-1))*1.4));
+        const caption=list.children[i];
+        cards[i].setAttribute('opacity',opacity);
+        cards[i].setAttribute('aria-hidden',String(opacity===0));
+        caption.style.opacity=opacity;
+        caption.style.visibility=opacity===0?'hidden':'visible';
+      }
+    }};
+  }
+
+  // Both line families sample the same parameter grid for all three topologies.
+  // Morphing never changes the path structure, even when a new stop interrupts it.
+  const normalize = v => {const d=Math.hypot(...v);return v.map(n=>n/d);};
+  const cross = (a,b) => [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  function knotCenter(u) {return [(1+.37*Math.cos(3*u))*Math.cos(2*u),(1+.37*Math.cos(3*u))*Math.sin(2*u),.53*Math.sin(3*u)];}
+  function vertex(shape,u,v) {
+    if (shape==='sphere') return [1.2*Math.sin(v/2)*Math.cos(u),1.2*Math.cos(v/2),1.2*Math.sin(v/2)*Math.sin(u)];
+    if (shape==='torus') return [(1+.37*Math.cos(v))*Math.cos(u),(1+.37*Math.cos(v))*Math.sin(u),.37*Math.sin(v)];
+    const c=knotCenter(u), ahead=knotCenter(u+.001);
+    const t=normalize(ahead.map((x,i)=>x-c[i]));
+    const n=normalize(cross(t,[0,0,1])),b=cross(t,n);
+    return c.map((x,i)=>x+.19*(n[i]*Math.cos(v)+b[i]*Math.sin(v)));
+  }
+  const samples=[];
+  for(let i=0;i<40;i++) samples.push(Array.from({length:28},(_,j)=>[i/40*tau,j/27*tau]));
+  for(let j=0;j<16;j++) samples.push(Array.from({length:91},(_,i)=>[i/90*tau,j/16*tau]));
+  const grids = {};
+  function modelGrid(shape) {
+    return grids[shape] ||= samples.map(row=>row.map(([u,v])=>vertex(shape,u,v)));
+  }
+  function createWire(root, model) {
+    const picture=drawingSurface('空间线框模型');
+    picture.classList.add('cine-wire-surface');
+    const lines=svg('path',{class:'cine-wire-lines',fill:'none','stroke-width':1.1});
+    const readout=svg('g',{class:'cine-wire-readout'});
+    const shapeName=svg('text',{x:54,y:115,'font-size':36,'font-weight':650});
+    const angleLabel=svg('text',{x:56,y:154,'font-size':18});
+    readout.append(shapeName,angleLabel);
+    picture.append(lines,readout);
+    root.append(picture);
+    return {paint(view) {
+      const radians=view.position*tau/100,cs=Math.cos(radians+.39),sn=Math.sin(radians+.39);
+      const gridsForView=Object.entries(view.weights).filter(([,weight])=>weight>0).map(([s,w])=>[modelGrid(s),w]);
+      const result=[];
+      for(let row=0;row<samples.length;row++){
+        const points=[];
+        for(let i=0;i<samples[row].length;i++){
+          let x=0,y=0,z=0;
+          for(const [grid,weight] of gridsForView){
+            const p=grid[row][i];x+=p[0]*weight;y+=p[1]*weight;z+=p[2]*weight;
+          }
+          const rx=cs*x+sn*z,rz=-sn*x+cs*z;
+          const ry=y*.85-rz*.527, depth=y*.527+rz*.85;
+          const f=82*5/(5-depth);
+          points.push([725+rx*f,height/2-ry*f]);
+        }
+        result.push(strokePath(points));
+      }
+      lines.setAttribute('d',result.join(''));
+      lines.setAttribute('stroke',view.color);
+      shapeName.textContent=shapes[view.shape];
+      angleLabel.textContent='观察角度　'+Math.round(view.position*3.6)+'°';
+      picture.setAttribute('aria-label',shapeName.textContent+'，'+angleLabel.textContent.trim());
+    }};
+  }
+  function render(host, model, state, opts={}) {
+    const ribbon=model.type==='curve-ribbon', stop=model.stages[state.stage];
+    let v=views.get(host);
+    if (!v || v.model!==model || v.root.parentNode!==host || v.summary!==!!opts.summary) {
+      if (v) cancelAnimationFrame(v.frame);
+      const root=html('div','cine-space');
+      host.replaceChildren(root);
+      v={model,root,summary:!!opts.summary,...(ribbon?createRibbon(root,model,opts.summary):createWire(root,model))};
+      views.set(host,v);
+    }
+    const position=state.position??stop.value;
+    const end={position,shape:stop.shape,color:stop.color||'var(--accent)',weights:ribbon?{}:{[stop.shape]:1}};
+    const snap=opts.instant||opts.summary||reducedMotion.matches||document.hidden||host.closest('[hidden]');
+    if(!snap && v.to===position && v.stage===state.stage)return;
+    cancelAnimationFrame(v.frame);
+    const previous=v.current;
+    const stageChanged=v.stage!==state.stage;
+    v.to=position;v.stage=state.stage;
+    function setView(value){v.current=value;v.paint(value);}
+    if(!previous||snap||!stageChanged) {setView(end);return;}
+    const started=performance.now(), duration=ribbon?750:420;
+    function step(now) {
+      if (!host.isConnected || v.root.parentNode!==host) return;
+      const t=Math.min(1,(now-started)/duration);
+      if (t>=1 || document.hidden || reducedMotion.matches || host.closest('[hidden]')){setView(end);return;}
+      const eased=t*t*(3-2*t);
+      const weights={};
+      if(!ribbon)for(const key of Object.keys(shapes)){
+        weights[key]=lerp(previous.weights[key]||0,end.weights[key]||0,eased);
+      }
+      setView({...end,position:lerp(previous.position,position,eased),weights});
+      v.frame=requestAnimationFrame(step);
+    }
+    v.frame=requestAnimationFrame(step);
+  }
+  registry['curve-ribbon']={render};
+  registry['wire-shape']={render};
+})();
+
+/* Data-driven teaching scenes. The shared player owns stops and live position. */
+(() => {
+  'use strict';
+  const scenes = window.TeachingScenes ||= {};
+  const views = new WeakMap();
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const W = 1080, H = 249;
+  const plot = {left: 78, right: 1036, top: 22, base: 198};
+  const span = plot.right - plot.left;
+  const decimal = new Intl.NumberFormat('zh-CN', {maximumFractionDigits: 2});
+  const low = new Intl.NumberFormat('zh-CN', {maximumSignificantDigits: 3});
+  const integer = new Intl.NumberFormat('zh-CN', {maximumFractionDigits: 0});
+
+  function format(n) {
+    if (Math.abs(n) >= 1e12) return n.toExponential(2);
+    return Math.abs(n) > 0 && Math.abs(n) < 1 ? low.format(n) : decimal.format(n);
+  }
+  function html(tag, cls, text) {
+    const el = document.createElement(tag);
+    el.className = cls;
+    if (text !== undefined) el.textContent = text;
+    return el;
+  }
+  function svg(tag, attributes, text) {
+    const el = document.createElementNS(svgNS, tag);
+    for (const [key, value] of Object.entries(attributes)) el.setAttribute(key, value);
+    if (text !== undefined) el.textContent = text;
+    return el;
+  }
+  function sceneRoot(host, model, summary, initialize) {
+    let view = views.get(host);
+    if (!view || view.model !== model || view.summary !== summary || view.root.parentNode !== host) {
+      const root = html('div', 'cnd-scene');
+      host.replaceChildren(root);
+      view = {root, model, summary, ...initialize(root, model)};
+      views.set(host, view);
+    }
+    return view;
+  }
+  function bindPlot() {
+    return svg('svg', {class:'cnd-chart', viewBox:`0 0 ${W} ${H}`, role:'img'});
+  }
+  function grid(surface) {
+    const labels = [];
+    for (let i = 0; i <= 2; i++) {
+      const y = plot.base - i * (plot.base - plot.top) / 2;
+      const label = svg('text', {x: plot.left - 12, y: y + 5, 'text-anchor':'end', class:'cnd-axis'});
+      surface.append(svg('line', {x1: plot.left, x2: plot.right, y1:y, y2:y, class:'cnd-grid'}), label);
+      labels.push(label);
+    }
+    return labels;
+  }
+  function center(index, count) { return plot.left + span * (index + .5) / count; }
+  function addTextRow(root, text, cls = '') {
+    const el = html('div', 'cnd-reading ' + cls, text);
+    root.append(el);
+    return el;
+  }
+  function fullSummary(root, cells, cols) {
+    const list = html('dl', 'cnd-summary');
+    list.style.setProperty('--cnd-cols', cols);
+    cells.forEach(([name,value]) => {
+      const cell = html('div', 'cnd-summary-cell');
+      cell.append(html('dt', '', name), html('dd', '', value));
+      list.append(cell);
+    });
+    root.append(list);
+  }
+
+  function growthChart(root, model) {
+    const reading = addTextRow(root, '');
+    const label = html('span','cnd-grow-name',`第 ${model.periods} 期`);
+    const total = html('strong', 'cnd-total');
+    const rateCaption = html('span', 'cnd-rate');
+    reading.append(label, total, html('span', 'cnd-unit', model.unit), rateCaption);
+    const chart = bindPlot(), ticks = grid(chart), bars = [], dots = [];
+    const barWidth = Math.min(85, span/model.periods*.57);
+    for (let i = 0; i < model.periods; i++) {
+      const x = center(i,model.periods);
+      const bar = svg('rect', {x:x-barWidth/2, width:barWidth, class:'cnd-grow-bar'});
+      bar.append(svg('title', {}));
+      bars.push(bar);
+      chart.append(bar);
+      if (i === 0 || i === model.periods - 1 || model.periods <= 12) {
+        chart.append(svg('text', {x,y:229,'text-anchor':'middle',class:'cnd-axis'},String(i+1)));
+      }
+      dots.push(svg('circle', {cx:x,r:model.periods>16?2.6:3.7,class:'cnd-tip'}));
+    }
+    const trace = svg('polyline', {fill:'none',class:'cnd-trace'});
+    chart.append(trace, ...dots);
+    root.append(chart);
+    return {total, rateCaption, chart, ticks, bars, dots, trace, value:null, stage:null, animation:0};
+  }
+  function numbers(model, position) {
+    const rate = model.rateMin + (model.rateMax - model.rateMin) * position / 100;
+    const values = Array.from({length:model.periods}, (_,i) => model.start * (1+rate/100)**i);
+    return {rate, values};
+  }
+  function growthValue(value, unit) {
+    // A forecast of people or orders is read in whole units. Monetary units retain decimals.
+    if (/^(人|位|户|个|件|份|单|台|笔|人次|次)$/.test(unit) && Math.abs(value) < 1e12) {
+      return integer.format(value);
+    }
+    return format(value);
+  }
+  function updateGrowth(view, position) {
+    const model = view.model, {rate, values} = numbers(model, position);
+    const last = values[values.length - 1], coords = [];
+    view.value = position;
+    view.total.textContent = growthValue(last,model.unit);
+    view.rateCaption.textContent = `首期 ${format(model.start)} ${model.unit}　·　每期增长 ${format(rate)}%`;
+    view.chart.setAttribute('aria-label', `第 1 期 ${format(model.start)}，第 ${model.periods} 期 ${growthValue(last,model.unit)} ${model.unit}，每期增长 ${format(rate)}%`);
+    view.ticks.forEach((el,i)=>el.textContent = growthValue(last*(i/2),model.unit));
+    values.forEach((v,i) => {
+      const h = (plot.base-plot.top) * (v/last);
+      const y = plot.base - h;
+      coords.push(`${center(i,model.periods)},${y}`);
+      view.bars[i].setAttribute('y',y);
+      view.bars[i].setAttribute('height',h);
+      view.bars[i].firstChild.textContent = `第 ${i+1} 期 · ${growthValue(v,model.unit)} ${model.unit}`;
+      view.dots[i].setAttribute('cy',y);
+    });
+    view.trace.setAttribute('points',coords.join(' '));
+  }
+  scenes['growth-series'] = { render(host, model, state, opts = {}) {
+    const position = state.position, summary = Boolean(opts.summary);
+    if (summary) {
+      const {rate,values} = numbers(model,position);
+      const root = html('div','cnd-scene');
+      addTextRow(root, `每期增长 ${format(rate)}%　·　${model.periods} 期　·　单位 ${model.unit}`);
+      fullSummary(root, values.map((v,i)=>[`第 ${i+1} 期`,growthValue(v,model.unit)]), Math.min(model.periods, 6));
+      host.replaceChildren(root);
+      return;
+    }
+    const view = sceneRoot(host,model,false,growthChart);
+    if (view.target === position && view.stage === state.stage && !opts.instant) return;
+    cancelAnimationFrame(view.animation);
+    const interpolate = view.value !== null && view.stage !== state.stage && !opts.instant && !reduceMotion.matches;
+    view.stage = state.stage;
+    view.target = position;
+    if (!interpolate) {updateGrowth(view,position);return;}
+    const from = view.value, start = performance.now();
+    const advance = now => {
+      const t = Math.min(1,(now-start)/260);
+      updateGrowth(view,from+(position-from)*(1-(1-t)**3));
+      if (t<1 && host.isConnected) view.animation=requestAnimationFrame(advance);
+    };
+    view.animation=requestAnimationFrame(advance);
+  }};
+
+  function shortened(text, length) {
+    const chars = Array.from(text);
+    return chars.length<=length ? text : chars.slice(0,length-1).join('')+'…';
+  }
+  function splitLayer(chart, model, values, cls, limit) {
+    const group = svg('g',{class:'cnd-layer '+cls}), pts = [];
+    const width = Math.min(92,span/model.categories.length*.53);
+    values.forEach((v,i) => {
+      const x = center(i,values.length), h = v/limit*(plot.base-plot.top), y = plot.base-h;
+      const bar = svg('rect',{x:x-width/2,y,width,height:h,class:'cnd-series-bar'});
+      bar.append(svg('title',{},`${model.categories[i]} · ${format(v)} ${model.unit}`));
+      group.append(bar,svg('text',{x,y:y-7,'text-anchor':'middle',class:'cnd-point-value'},format(v)));
+      pts.push(`${x},${y}`);
+    });
+    group.append(svg('polyline',{points:pts.join(' '),fill:'none',class:'cnd-series-line'}));
+    chart.append(group);
+    return group;
+  }
+  function splitChart(root, model) {
+    const legend = addTextRow(root,'','cnd-legend');
+    legend.append(html('span','cnd-old-label',model.beforeLabel),html('span','cnd-new-label',model.afterLabel),html('span','cnd-unit',`单位 ${model.unit}`));
+    const chart = bindPlot(), ticks = grid(chart);
+    chart.setAttribute('aria-label', `${model.beforeLabel}与${model.afterLabel}共用一组类别和纵轴`);
+    const maximum = Math.max(...model.before,...model.after);
+    const limit = maximum || 1;
+    ticks.forEach((el,i)=>el.textContent = maximum>0 ? format(maximum*(i/2)) : (i===0?'0':''));
+    const before = splitLayer(chart,model,model.before,'cnd-old',limit);
+    const after = splitLayer(chart,model,model.after,'cnd-new',limit);
+    model.categories.forEach((s,i)=>{
+      const x = center(i,model.categories.length);
+      const display = svg('text',{x,y:231,'text-anchor':'middle',class:'cnd-axis'},shortened(s,Math.max(4,Math.floor(span/model.categories.length/18))));
+      display.append(svg('title',{},s));
+      chart.append(display);
+    });
+    const handle = svg('g', {class:'cnd-handle','aria-hidden':'true'});
+    handle.append(svg('rect',{x:-18,y:3,width:36,height:plot.base+5,class:'cnd-hit'}),
+      svg('line',{x1:0,x2:0,y1:1,y2:plot.base+7,class:'cnd-divider'}),
+      svg('circle',{cx:0,cy:112,r:15,class:'cnd-knob'}),
+      svg('path',{d:'m-4 108-4 4 4 4m8-8 4 4-4 4',class:'cnd-arrows',fill:'none'}));
+    chart.append(handle);
+    root.append(chart);
+    const view = {root,chart,handle,before,after,dragging:null,interactive:false,position:0};
+    function report(e) {
+      // SVG coordinates remain valid through projection scaling and pointer capture.
+      const transform = chart.getScreenCTM();
+      if (!transform) return;
+      const point = new DOMPoint(e.clientX,e.clientY).matrixTransform(transform.inverse());
+      const position = Math.round(100*Math.max(0,Math.min(1,(plot.right-point.x)/span)));
+      if (position !== view.position) root.dispatchEvent(new CustomEvent('scene-action',{bubbles:true,detail:{type:'cinema-position',position}}));
+    }
+    handle.addEventListener('pointerdown',e=>{
+      if (!view.interactive || !e.isPrimary || e.button!==0) return;
+      e.preventDefault();view.dragging=e.pointerId;handle.setPointerCapture(e.pointerId);report(e);
+    });
+    handle.addEventListener('pointermove',e=>{if(view.dragging===e.pointerId) report(e)});
+    handle.addEventListener('pointerup',e=>{
+      if(view.dragging!==e.pointerId)return;
+      report(e);view.dragging=null;
+    });
+    handle.addEventListener('lostpointercapture',()=>{view.dragging=null});
+    handle.addEventListener('pointercancel',()=>{view.dragging=null});
+    return {split:view};
+  }
+  scenes['split-reveal'] = {render(host, model, state, opts={}) {
+    if (opts.summary) {
+      const root=html('div','cnd-scene');
+      addTextRow(root,`${model.beforeLabel} → ${model.afterLabel}　·　单位 ${model.unit}`);
+      fullSummary(root,model.categories.map((name,i)=>[name,`${format(model.before[i])} → ${format(model.after[i])}`]),Math.min(model.categories.length,4));
+      host.replaceChildren(root);
+      return;
+    }
+    const view = sceneRoot(host,model,false,splitChart).split;
+    view.interactive = opts.interactive!==false;
+    view.position = state.position;
+    const division = plot.right-span*state.position/100;
+    // Clip against the SVG viewport. Neither data layer is rescaled when the divide moves.
+    view.before.style.clipPath = `inset(0 ${100-division/W*100}% 0 0) view-box`;
+    view.after.style.clipPath = `inset(0 0 0 ${division/W*100}%) view-box`;
+    view.handle.setAttribute('transform',`translate(${division},0)`);
+    view.handle.classList.toggle('cnd-readonly',!view.interactive);
+  }};
+})();
+
+/* A fixed simulation gives the audience, presenter, scrubber and print view the same stops. */
+(() => {
+  'use strict';
+  const registry = window.TeachingScenes ||= {};
+  const views = new WeakMap();
+  const glyphArea = {width:1000, height:248, floor:210};
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const limit = (n, low, high) => Math.max(low, Math.min(high, n));
+  const symbols = text => Array.from(text).filter(char => !/\s/u.test(char));
+  function svgNode(tag, attrs, parent) {
+    const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const [key,value] of Object.entries(attrs)) el.setAttribute(key,value);
+    parent.append(el);
+    return el;
+  }
+  function launch(bodies, shot) {
+    const x = shot.x * glyphArea.width, y = shot.y * glyphArea.height;
+    if (shot.index >= 0) {
+      const b = bodies[shot.index];
+      b.x = limit(x, b.r, glyphArea.width-b.r);
+      b.y = limit(y, b.r, glyphArea.floor-b.r);
+      b.vx = shot.vx * glyphArea.width; b.vy = shot.vy * glyphArea.height;
+      b.spin = 2 * shot.vx;
+      return;
+    }
+    for (const b of bodies) {
+      const dx = b.x-x, dy = b.y-y, dist = Math.max(18,Math.hypot(dx,dy));
+      const push = 450 / (1 + dist/175);
+      b.vx += dx/dist*push; b.vy += dy/dist*push-210; b.spin += 2.8*dx/dist;
+    }
+  }
+  function advance(bodies) {
+    const dt = 1/100;
+    for (const b of bodies) {
+      b.vy += 565*dt; b.x += b.vx*dt; b.y += b.vy*dt; b.angle += b.spin*dt;
+      if (b.y >= glyphArea.floor-b.r) {
+        b.y = glyphArea.floor-b.r; b.vy *= -.52; b.vx *= .93; b.spin *= .91;
+      }
+      if (b.y < b.r) { b.y = b.r; b.vy = Math.abs(b.vy)*.72; }
+      if (b.x < b.r || b.x > glyphArea.width-b.r) {
+        b.x = limit(b.x,b.r,glyphArea.width-b.r); b.vx *= -.72;
+      }
+    }
+    for (let i=0; i<bodies.length; i++) for (let j=i+1; j<bodies.length; j++) {
+      const a=bodies[i], b=bodies[j], dx=b.x-a.x, dy=b.y-a.y;
+      const d=Math.hypot(dx,dy)||.01, overlap=a.r+b.r-d;
+      if (overlap<=0) continue;
+      const nx=dx/d, ny=dy/d, closing=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;
+      a.x -= nx*overlap/2; a.y -= ny*overlap/2;
+      b.x += nx*overlap/2; b.y += ny*overlap/2;
+      if (closing<0) {
+        const hit=-.72*closing;
+        a.vx-=hit*nx; a.vy-=hit*ny; b.vx+=hit*nx; b.vy+=hit*ny;
+      }
+    }
+  }
+  function simulate(chars, shot) {
+    const gap=Math.min(81,896/chars.length), r=Math.min(27,gap*.39);
+    const bodies=chars.map((_,i)=>({x:500+(i-(chars.length-1)/2)*gap,y:54,
+      vx:48*Math.sin(i*2.2+.6),vy:-21*Math.sin(i*1.45),r,angle:0,spin:.72*Math.sin(i*1.7+.25)}));
+    const frames=[];
+    for (let step=0;step<=300;step++) {
+      if (shot && step===shot.at*3) launch(bodies,shot);
+      if (step%3===0) frames.push(bodies.map(b=>[b.x,b.y,b.angle*180/Math.PI]));
+      if (step<300) advance(bodies);
+    }
+    return frames;
+  }
+  function paint(view, percent) {
+    const pos=limit(Math.round(percent),0,100);
+    view.pos=pos;
+    view.letters.forEach(({text,tail},i)=>{
+      const [x,y,angle]=view.frames[pos][i];
+      text.setAttribute('transform',`translate(${x} ${y}) rotate(${angle})`);
+      const first=Math.max(view.shot && pos>=view.shot.at?view.shot.at:0,pos-4);
+      const trail=view.frames.slice(first,pos+1).map(frame=>frame[i].slice(0,2).join(','));
+      tail.setAttribute('points',trail.join(' '));
+    });
+  }
+  function point(event, svg) {
+    const matrix=svg.getScreenCTM();
+    if (!matrix) return null;
+    return new DOMPoint(event.clientX,event.clientY).matrixTransform(matrix.inverse());
+  }
+  function bindGestures(view) {
+    const svg=view.svg;
+    let drag=null;
+    svg.addEventListener('pointerdown',e=>{
+      if (!view.interactive || e.button!==0 || !e.isPrimary) return;
+      const p=point(e,svg);
+      if(!p) return;
+      cancelAnimationFrame(view.raf);
+      const target=e.target.closest('[data-glyph]');
+      const index=target?Number(target.dataset.glyph):-1;
+      drag={index,p,pressed:p,time:e.timeStamp,vx:0,vy:0,at:Math.min(90,view.pos)};
+      svg.setPointerCapture(e.pointerId);
+    });
+    svg.addEventListener('pointermove',e=>{
+      if(!drag || !e.isPrimary) return;
+      const p=point(e,svg); if(!p) return;
+      const dt=Math.max(.008,(e.timeStamp-drag.time)/1000);
+      drag.vx=limit((p.x-drag.p.x)/dt/glyphArea.width,-2,2);
+      drag.vy=limit((p.y-drag.p.y)/dt/glyphArea.height,-2,2);
+      drag.p=p;drag.time=e.timeStamp;
+      if(drag.index>=0)view.letters[drag.index].text.setAttribute('transform',`translate(${p.x} ${p.y})`);
+    });
+    svg.addEventListener('pointerup',e=>{
+      if(!drag || !e.isPrimary) return;
+      const {index,p,vx,vy,at}=drag; drag=null;
+      const impulse={index,at,x:limit(p.x/glyphArea.width,0,1),y:limit(p.y/glyphArea.height,0,1),vx,vy};
+      view.host.dispatchEvent(new CustomEvent('scene-action',{bubbles:true,detail:{type:'cinema-throw',impulse}}));
+    });
+    svg.addEventListener('lostpointercapture',()=>{if(drag){drag=null;paint(view,view.pos);}});
+  }
+  function create(host,model,summary) {
+    const chars=symbols(model.text), shell=document.createElement('figure');
+    shell.className='cine-kinetic';
+    const svg=svgNode('svg',{viewBox:'0 0 1000 248',role:'img','aria-label':model.text},shell);
+    svgNode('line',{x1:22,x2:978,y1:211,y2:211,class:'kinetic-floor'},svg);
+    const letters=chars.map((char,i)=>{
+      const tail=svgNode('polyline',{class:'kinetic-tail'},svg);
+      const text=svgNode('text',{'data-glyph':i,'text-anchor':'middle',dy:'.33em',class:i%3===0?'kinetic-accent':''},svg);
+      text.textContent=char;
+      return {text,tail};
+    });
+    const caption=document.createElement('figcaption');
+    caption.textContent=summary?model.text:'拖动一个字后松手，或点空白处把字震开。';
+    shell.append(caption);host.replaceChildren(shell);
+    const view={host,svg,shell,letters,chars,frames:simulate(chars,null),shot:null,key:'null',pos:0,raf:0,stage:-1};
+    if(!summary)bindGestures(view);
+    return view;
+  }
+  registry['kinetic-type']={render(host,model,state,opts={}) {
+    let view=views.get(host);
+    if(!view || view.shell.parentNode!==host) {view=create(host,model,!!opts.summary);views.set(host,view)}
+    view.interactive=!opts.summary && opts.interactive!==false;
+    const shot=state.impulse||null,key=JSON.stringify(shot);
+    const changed=key!==view.key;
+    if(changed){view.key=key;view.shot=shot;view.frames=simulate(view.chars,shot)}
+    const target=state.position,old=view.stage;
+    view.stage=state.stage;
+    cancelAnimationFrame(view.raf);
+    if(opts.instant||opts.summary||reduced.matches||old<0||(!changed && old===state.stage)){
+      paint(view,target);return;
+    }
+    const from=changed && shot?shot.at:view.pos, start=performance.now();
+    const duration=Math.min(1200,Math.max(200,Math.abs(target-from)*25));
+    function tick(now){
+      if(!host.isConnected || host.closest('[hidden]') || document.hidden || reduced.matches){paint(view,target);return}
+      const t=Math.min(1,(now-start)/duration);
+      paint(view,from+(target-from)*t);
+      if(t<1)view.raf=requestAnimationFrame(tick);
+    }
+    view.raf=requestAnimationFrame(tick);
+  }};
+})();
+</script>
+<script></script>
+<script></script>
+<script>
+"use strict";
+const deck={"edition":"2.0","title":"科学馆夜场 · 试展彩排","theme":"warm","tokens":{"navy":"#18343b","ink":"#18343b","accent":"#bd6046","paper":"#fbf8f0","canvas":"#eeeae0","line":"#d4d7ca","muted":"#53676b"},"slides":[{"id":"exhibit-route","chapter":"展厅动线","title":"从一张入场券，看完整个夜场","subtitle":"先带大家进门，再拉远看四站怎样连成一条参观路线。","minutes":1,"notes":"停在入场券上，问大家进门后往哪走。拉远以后，沿四站指出集合地点。","scene":{"type":"curve-ribbon","cards":[{"title":"领取入场券","body":"入口领票，选好场次。","color":"#276a6b"},{"title":"字的重力场","body":"抓住一个字，试试它怎样落下。","color":"#ac5d44"},{"title":"观察曲面","body":"转动线框，看清圆环与结。","color":"#665a85"},{"title":"出口集合","body":"交回体验卡，记录一次观察。","color":"#65774f"}],"stages":[{"label":"入口特写","cue":"领取一张票，从哪里进入展厅？","value":0},{"label":"展项出现","cue":"看入口之后的体验如何连接。","value":49},{"label":"整条路线","cue":"沿整条路线指出出口。","value":100}]}},{"id":"letter-gravity","chapter":"展项试玩","title":"把一个字抛出去，它会落在哪里？","subtitle":"观察字离开手指后的方向，以及触地后的反弹。","minutes":1,"notes":"先让观众预测。按下一步看下落，再抓一个字甩出。回到上一步可以重讲。","scene":{"type":"kinetic-type","text":"字也有重量","stages":[{"label":"举起","cue":"松手之前，猜一猜字会在哪儿停住。","value":0},{"label":"下落","cue":"观察下落方向与运动尾迹。","value":20},{"label":"触地后","cue":"哪几个字发生了反弹？现在抛一个试试。","value":70}]}},{"id":"curved-objects","chapter":"展项试玩","title":"从哪个角度能看清这个环？","subtitle":"先看穿过圆环的空隙，再观察环面结如何绕过自身。","minutes":1,"notes":"先转动圆环。换成环面结后请观众沿着线框走一圈。","scene":{"type":"wire-shape","stages":[{"label":"圆环","cue":"绕着圆环转，找出中间的空隙。","value":12,"shape":"torus","color":"#206765"},{"label":"观察侧面","cue":"从另一面能看清管子有多厚吗？","value":64,"shape":"torus","color":"#206765"},{"label":"环面结","cue":"换成结以后，还有哪些部分互相遮挡？","value":28,"shape":"knot","color":"#a5523c"}]}},{"id":"queue-compare","chapter":"夜场筹备","title":"改了入场动线，哪一晚少排了队？","subtitle":"模拟试展记录 · 同一时段的平均等候时间","minutes":1,"notes":"这些数据是彩排用的假设记录。先读旧动线，再拖动查看新动线；周六仍然最需要引导。","scene":{"type":"split-reveal","categories":["周三","周四","周五","周六","周日"],"before":[8,9,16,22,14],"after":[7,7,11,15,9],"beforeLabel":"旧动线","afterLabel":"新动线","unit":"分钟","stages":[{"label":"旧动线","cue":"看原先等候最久的是哪一晚。","value":0},{"label":"拖动对照","cue":"把把手拖过周六，比较同一晚。","value":50},{"label":"新动线","cue":"用了新动线后，周六还要等多久？","value":100}]}},{"id":"visitor-growth","chapter":"夜场筹备","title":"如果预约逐周增长，第六周要留多少名额？","subtitle":"假设首周 80 人，以同一增长率连续推算五次。","minutes":1,"notes":"取整展示人数。这是用于安排容量的假设推演。问观众为什么增长率升高时，靠前的柱子相对变矮。","scene":{"type":"growth-series","start":80,"periods":6,"unit":"人","rateMin":0,"rateMax":20,"stages":[{"label":"维持首周人数","cue":"如果每周持平，第六周仍是 80 人。","value":0},{"label":"每周增长 10%","cue":"请先估算，再看末期人数。","value":50},{"label":"每周增长 20%","cue":"约 199 人时，现有名额够吗？","value":100}]}}]};
+const $=id=>document.getElementById(id);
+const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[c]);
+const slides=deck.slides, byId=new Map(slides.map((slide,index)=>[slide.id,index]));
+const themes={"blue-gold":{navy:"#102b4c",accent:"#c9a248",paper:"#fff",canvas:"#e9eff7",ink:"#15365e",muted:"#637994",line:"#d9e5f3"},slate:{navy:"#1f2937",accent:"#68b6b4",paper:"#fff",canvas:"#e9eef2",ink:"#273647",muted:"#657585",line:"#d6e0e8"},warm:{navy:"#40342d",accent:"#ba7347",paper:"#fffcf7",canvas:"#eee9e1",ink:"#503b2e",muted:"#79685a",line:"#ded3c8"}};
+Object.entries({...themes[deck.theme||"blue-gold"],...(deck.tokens||{})}).forEach(([key,value])=>document.documentElement.style.setProperty("--"+key,value));
+document.title=deck.title;$("brand").textContent=deck.title;
+document.body.classList.toggle('scene-deck',slides.every(s=>s.scene));
+function staticQuestion(block){
+ const {material,answer,evidence,explanation}=block;
+ const start=material.indexOf(evidence);
+ const excerpt=evidence && start>=0
+  ? esc(material.slice(0,start))+'<mark>'+esc(evidence)+'</mark>'+esc(material.slice(start+evidence.length))
+  : esc(material);
+ return '<section class="static-question"><p>'+excerpt+'</p><p><strong>'+esc(answer)+'</strong></p>'+(explanation?'<p>'+esc(explanation)+'</p>':'')+'</section>';
+}
+function staticMetric(metric){
+ return '<div class="story-static-metric"><span>'+esc(metric.label)+'</span><strong data-carry-value data-carry-label="'+esc(metric.label)+'">'+esc(metric.value)+'</strong></div>';
+}
+function staticStoryItems(items){
+ return items.map(item=>'<li><strong>'+esc(item.title)+'</strong><p>'+esc(item.body)+'</p></li>').join('');
+}
+function renderBlock(block,position){
+ switch(block.type){
+  case "text":return '<p class="block-text">'+esc(block.text)+'</p>';
+  case "bullets":return '<ul class="bullets">'+block.items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+  case "cards":return '<div class="cards" data-source-block="'+position+'">'+block.items.map(x=>'<section class="card">'+(x.icon?TeachingEntrances.icon(x):'')+'<h2>'+esc(x.title)+'</h2><p>'+esc(x.body)+'</p></section>').join('')+'</div>';
+  case "question":return staticQuestion(block);
+  case "metric":return staticMetric(block);
+  case "decision":return '<section class="story-static-decision">'+(block.metric?staticMetric(block.metric):'')+'<ul class="story-static-items">'+staticStoryItems(block.items)+'</ul><p class="story-static-takeaway">'+esc(block.takeaway)+'</p></section>';
+  case "checklist":return '<ol class="story-static-items story-static-checklist">'+staticStoryItems(block.items)+'</ol>';
+  case "comparison":
+  case "table":return '<div class="table-wrap" data-source-block="'+position+'"><table><thead><tr>'+block.headers.map(x=>'<th scope="col">'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+block.rows.map(row=>'<tr>'+row.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+  case "flow":return '<div class="flow" data-source-block="'+position+'">'+block.items.map(x=>'<section class="flow-node"><h2>'+esc(x.title)+'</h2><p>'+esc(x.body)+'</p>'+(x.src?'<img src="'+esc(x.src)+'" alt="'+esc(x.alt)+'">':'')+'</section>').join('')+'</div>';
+  case "callout":return '<div class="callout '+(block.tone==="warning"?"warning":"")+'">'+esc(block.text)+'</div>';
+  case "image":return '<figure class="block-image" data-source-block="'+position+'"><img src="'+esc(block.src)+'" alt="'+esc(block.alt)+'"><figcaption>'+esc(block.caption||"")+'</figcaption></figure>';
+ }
+ return "";
+}
+function motionMarkup() {
+ return '<div class="motion-host motion-live"></div><div class="motion-host motion-summary"></div><div class="step-actions"><button data-step-action="-1">↑ 上一步</button><button data-step-action="1">下一步 ↓</button></div>';
+}
+function sceneMarkup(position){
+ return '<div class="scene-host scene-live" data-source-block="'+position+'"></div><div class="scene-host scene-summary"></div>';
+}
+function sceneControls(s){
+ const reset=s.scene.type==='focus'?'<button type="button" data-focus-reset hidden>恢复本步重点</button>':'';
+ return '<div class="step-actions scene-controls"><span class="scene-stage-label"></span>'+reset+'<button data-step-action="-1">↑ 上一步</button><button data-step-action="1">下一步 ↓</button></div>';
+}
+function renderSlide(s,index){
+ const steps=s.steps||[];
+ const chapter=s.entrance==='chapter';
+ const position=s.scene?.position??(s.blocks||[]).length;
+ const blocks=(s.blocks||[]).map((b,i)=>renderBlock(b,s.scene && i>=position?i+1:i));
+ if(s.scene){
+  blocks.splice(position,0,sceneMarkup(position));
+  blocks.push(sceneControls(s));
+ }else if(s.motion)blocks.push(motionMarkup());
+ return '<article class="slide '+esc(s.layout||"content")+(s.scene?' scene-slide':'')+'" data-slide-id="'+esc(s.id)+'" '+(chapter?'data-entrance="chapter" ':'')+(index?'hidden':'')+'><div class="eyebrow">'+esc(s.chapter)+' / '+String(index+1).padStart(2,"0")+(chapter?'<span aria-hidden="true" class="entrance-rule"></span>':'')+'</div><h1 tabindex="-1"'+(chapter?' class="entrance-title"':'')+'>'+esc(s.title)+'</h1>'+(s.subtitle?'<p class="subtitle">'+esc(s.subtitle)+'</p>':'')+'<div class="slide-body">'+blocks.join('')+(steps.length?'<div class="step-list">'+steps.map((step,i)=>'<section class="step" data-step="'+i+'"><strong>'+String(i+1).padStart(2,"0")+' · '+esc(step.title)+'</strong><p>'+esc(step.body||"")+'</p></section>').join('')+'</div><div class="step-actions"><button data-step-action="-1">← 上一步</button><button data-step-action="1">下一步 →</button></div>':'')+'</div><div class="slide-footer">'+esc(deck.title)+' · '+String(index+1).padStart(2,"0")+' / '+slides.length+'</div></article>';
+}
+$("stage").innerHTML=slides.map(renderSlide).join("");
+const elements=new Map([...$("stage").children].map(el=>[el.dataset.slideId,el]));
+let current=0, speakerWindow=null, elapsedStart=Date.now();
+const stepState = new Map(slides.map(s => [s.id, s.motion || s.scene ? 0 : -1]));
+const parameters = new Map();
+const sceneStates = new Map();
+let playTimer = 0;
+const presenter = new URLSearchParams(location.search).get('presenter') === '1';
+function preset(s, stage, previous){
+ const model=s.scene, variant=previous?.variant||'sjf';
+ if(CinemaControls.has(model))return {stage,selection:null,position:model.stages[stage].value,playing:false,variant};
+ return {stage, selection:model.type==='regroup'?(previous?.selection??null):null,
+         position:model.type==='replay'?TeachingScenes.replay.stagePosition(model,stage,variant):0,
+         playing:false, variant};
+}
+function sceneRenderer(s){return window.TeachingScenes[s.scene.type]}
+function sceneStageLabel(s, state){
+ const model=s.scene, stop=model.stages[state.stage];
+ if(model.type==='focus' && state.selection!==null)return '临时查看 · '+model.rows[Number(state.selection)][0]+'　｜　'+stop.label;
+ if(['focus','compare','walkthrough','reveal','zoom','decision','checklist','icon-group'].includes(model.type))return stop.label;
+ const presetLabel='预设停点 '+(state.stage+1)+' / '+model.stages.length+' · '+stop.label;
+ if(model.type==='atlas' && state.selection && state.selection!==stop.focus){
+  const node=model.nodes.find(n=>n.id===state.selection);
+  return '自由查看 · '+node.label+'　｜　'+presetLabel;
+ }
+ if(model.type==='replay' && (state.playing || state.variant!=='sjf' ||
+    state.position!==TeachingScenes.replay.stagePosition(model,state.stage,'sjf'))){
+  return '自由回放至 '+state.position+' '+(model.unit||'')+'　｜　'+presetLabel;
+ }
+ return presetLabel;
+}
+function activeSlide(){return slides[current]}
+function firstStep(s){return s.motion || s.scene ? 0 : -1}
+function lastStep(s){return (s.scene?.stages || s.motion?.stages || s.steps || []).length - 1}
+function renderStage(s, el, stage, value, instant=false, previewState=null, interactive=true){
+ if(s.scene){
+  const scene=previewState||sceneStates.get(s.id)||preset(s,stage);
+  sceneRenderer(s).render(el.querySelector('.scene-live'),s.scene,scene,{instant,interactive});
+  if(CinemaControls.has(s.scene) && !el.dataset.previewId)CinemaControls.draw(el.querySelector('.scene-controls'),s,scene,handleSceneAction);
+  el.querySelector('.scene-stage-label').textContent=sceneStageLabel(s,scene);
+  const reset=el.querySelector('[data-focus-reset]');
+  if(reset)reset.hidden=scene.selection===null;
+ }else if(s.motion){
+  TeachingMotion.render(el.querySelector('.motion-live'), s.motion, stage, value, {instant});
+ }else{
+  el.querySelectorAll('.step').forEach((node,i)=>{
+   node.classList.toggle('active',i===stage);
+   node.classList.toggle('done',i<stage);
+  });
+ }
+ const back=el.querySelector('[data-step-action="-1"]'), forward=el.querySelector('[data-step-action="1"]');
+ if(back) back.disabled=stage<=firstStep(s);
+ if(forward) forward.disabled=stage>=lastStep(s);
+}
+function syncState(){
+ const peer=document.body.classList.contains('speaker-mode') ? window.opener : speakerWindow;
+ if(!peer || peer.closed) return;
+ const s=activeSlide();
+ peer.postMessage({deck:'html-ppt',type:'state',id:s.id,step:stepState.get(s.id),value:parameters.get(s.id)??null,scene:sceneStates.get(s.id)}, location.protocol==='file:'?'*':location.origin);
+}
+function setStage(s,stage,value=null,instant=false,scene=null){
+ if(s===activeSlide())window.TeachingContinuity?.cancel();
+ stepState.set(s.id,stage);
+ if(s.scene) sceneStates.set(s.id,scene||preset(s,stage,sceneStates.get(s.id)));
+ if(value==null) parameters.delete(s.id); else parameters.set(s.id,value);
+ renderStage(s,elements.get(s.id),stage,value,instant);
+}
+function setParameter(value){
+ const s=activeSlide(), st=stepState.get(s.id);
+ if(s.motion?.type!=='parameter' || st!==lastStep(s)) return;
+ setStage(s,st,value);
+ renderSpeaker();syncState();
+}
+for (const slide of slides){
+ const el=elements.get(slide.id);
+ if(slide.scene){
+  sceneStates.set(slide.id,preset(slide,0));
+  const sum=slide.scene.summaryStage??lastStep(slide);
+  sceneRenderer(slide).render(el.querySelector('.scene-summary'),slide.scene,preset(slide,sum),{instant:true,summary:true,interactive:false});
+ }
+ renderStage(slide,el,stepState.get(slide.id),null,true);
+ if(slide.motion){
+  TeachingMotion.render(el.querySelector('.motion-summary'), slide.motion, lastStep(slide), null, {summary:true,instant:true});
+ }
+}
+function delegateScene(kind,payload={}){
+ if(!presenter || !window.opener || window.opener.closed)return false;
+ window.opener.postMessage({deck:'html-ppt',type:'command',kind,id:activeSlide().id,...payload},location.protocol==='file:'?'*':location.origin);
+ return true;
+}
+function scheduleReplay(){
+ clearTimeout(playTimer);
+ const s=activeSlide(), state=sceneStates.get(s.id);
+ if(!state?.playing || (presenter && window.opener && !window.opener.closed))return;
+ playTimer=setTimeout(()=>{
+  if(activeSlide()!==s || sceneStates.get(s.id)!==state)return;
+  const {end}=TeachingScenes.replay.info(s.scene,state.variant);
+  const position=Math.min(end,state.position+1);
+  commitScene(s,{...state,position,playing:position<end});
+ },900);
+}
+function commitScene(s,state){
+ setStage(s,state.stage,null,false,state);
+ renderSpeaker();syncState();scheduleReplay();
+}
+function handleSceneAction(action){
+ const s=activeSlide(), m=s.scene, st=sceneStates.get(s.id);
+ if(!m || !action || typeof action!=='object') return;
+ if(delegateScene('interact',{action}))return;
+ if(action.type==='reset'){
+  commitScene(s,preset(s,st.stage));return;
+ }
+ if(CinemaControls.has(m)){
+  const next=CinemaControls.apply(m,st,action);
+  if(next)commitScene(s,next);
+  return;
+ }
+ if(m.type==='focus' && action.type==='focus-row'){
+  const row=action.row;
+  if(!Number.isInteger(row) || row<0 || row>=m.rows.length)return;
+  const selection=String(row);
+  commitScene(s,{...st,selection:st.selection===selection || m.stages[st.stage].row===row?null:selection});return;
+ }
+ if(m.type==='regroup' && action.type==='select'){
+  const id=action.id;
+  if(id!==null && !m.objects.some(v=>v.id===id))return;
+  commitScene(s,{...st,selection:st.selection===id?null:id});return;
+ }
+ if(m.type==='atlas'){
+  const node=m.nodes.find(v=>v.id===(st.selection||m.stages[st.stage].focus));
+  const id=action.type==='up'?node.parent:action.type==='select'?action.id:null;
+  if(m.nodes.some(v=>v.id===id))commitScene(s,{...st,selection:id});
+  return;
+ }
+ if(m.type!=='replay')return;
+ const {end}=TeachingScenes.replay.info(m,st.variant);
+ switch(action.type){
+  case 'variant':
+   if(['sjf','fcfs'].includes(action.variant))commitScene(s,{...st,variant:action.variant,position:0,playing:false});
+   break;
+  case 'seek':
+   if(Number.isFinite(action.position))commitScene(s,{...st,position:Math.max(0,Math.min(end,Math.round(action.position))),playing:false});
+   break;
+  case 'play':commitScene(s,{...st,position:st.position===end?0:st.position,playing:true});break;
+  case 'pause':commitScene(s,{...st,playing:false});break;
+ }
+}
+document.addEventListener('scene-action',event=>{
+ if(event.target.closest('#speaker-next,.scene-summary'))return;
+ handleSceneAction(event.detail);
+});
+function nav(){
+ const groups=[...new Set(slides.map(s=>s.chapter))];
+ $("chapter-list").innerHTML=groups.map((group,gi)=>'<div class="chapter-group"><button class="chapter-button '+(activeSlide().chapter===group?'active':'')+'" data-go="'+esc(slides.find(s=>s.chapter===group).id)+'">'+String(gi+1).padStart(2,"0")+' · '+esc(group)+'</button>'+slides.filter(s=>s.chapter===group).map(s=>'<button class="page-button" data-go="'+esc(s.id)+'" '+(s.id===activeSlide().id?'aria-current="page"':'')+'>'+esc(s.title)+'</button>').join('')+'</div>').join('');
+ $("outline-grid").innerHTML=groups.map(group=>'<section><h3>'+esc(group)+'</h3>'+slides.filter(s=>s.chapter===group).map(s=>'<button data-go="'+esc(s.id)+'" '+(s.id===activeSlide().id?'aria-current="page"':'')+'>'+esc(s.title)+'</button>').join('')+'</section>').join('');
+}
+function go(index,focus=false,notify=true,adjacent=true){
+ if(index<0||index>=slides.length)return;
+ const old=activeSlide(), next=slides[index];
+ const hasCarry=old.carry?.to===next.id || next.carry?.to===old.id;
+ if(notify && (old.scene||next.scene||old.entrance||next.entrance||hasCarry) && delegateScene('go',{target:next.id,adjacent}))return;
+ if(index!==current && sceneStates.get(activeSlide().id)?.playing){
+  const prev=activeSlide();
+  setStage(prev,stepState.get(prev.id),null,true,{...sceneStates.get(prev.id),playing:false});
+  clearTimeout(playTimer);
+ }
+ const changed=index!==current, from=elements.get(old.id), to=elements.get(next.id);
+ if(changed && notify && CinemaControls.has(next.scene))setStage(next,stepState.get(next.id),null,true);
+ if(changed)window.TeachingEntrances?.cancel(from);
+ const interrupted=window.TeachingContinuity?.cancel();
+ const animate=changed && adjacent && !presenter && !interrupted && !document.hidden && Math.abs(index-current)===1 && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const carry=animate && hasCarry && window.TeachingContinuity?.capture(old,next,from);
+ from.hidden=true;current=index;to.hidden=false;
+ $("page-status").textContent=(current+1)+' / '+slides.length;$("page-title").textContent=activeSlide().title;$("play-count").textContent=(current+1)+' / '+slides.length;
+ $("prev").disabled=current===0;$("next").disabled=current===slides.length-1;$("progress").style.width=((current+1)/slides.length*100)+'%';
+ nav();if(!location.href.startsWith('about:srcdoc')) history.replaceState(null,'','#slide-'+activeSlide().id);fit();
+ if(changed){
+  to.dispatchEvent(new CustomEvent('slide-enter',{bubbles:true,detail:{animate:animate&&!carry}}));
+  if(carry)window.TeachingContinuity.play(carry,to);
+ }
+ if(focus)elements.get(activeSlide().id).querySelector('h1').focus({preventScroll:true});
+ if(document.body.classList.contains('speaker-mode'))renderSpeaker();
+ if(notify)syncState();
+}
+function advance(direction){
+ const s=activeSlide(), target=stepState.get(s.id)+direction;
+ const adjacent=slides[current+direction];
+ const hasCarry=adjacent && (s.carry?.to===adjacent.id || adjacent.carry?.to===s.id);
+ if((s.scene||adjacent?.scene||s.entrance||adjacent?.entrance||hasCarry) && delegateScene('advance',{direction}))return;
+ if(target>=firstStep(s) && target<=lastStep(s)){
+  setStage(s,target);renderSpeaker();syncState();if(s.scene)scheduleReplay();return;
+ }
+ const dest=slides[current+direction];
+ if(!dest)return;
+ if(dest.motion||dest.scene)setStage(dest,direction>0 ? firstStep(dest) : lastStep(dest),null,true);
+ go(current+direction);
+}
+function fit(){const stage=$("stage"),slot=$("stage-slot"),work=document.querySelector('.workspace'),playing=document.body.classList.contains('playback');const width=playing?innerWidth:work.clientWidth-30,height=playing?innerHeight:innerHeight-108-30;const scale=Math.max(.1,Math.min(width/1280,height/720,1.8));stage.style.transform='scale('+scale+')';slot.style.width=1280*scale+'px';slot.style.height=720*scale+'px';}
+addEventListener('resize',()=>{fit();if(document.body.classList.contains('speaker-mode'))renderSpeaker()});fit();
+document.addEventListener('click',event=>{
+ const page=event.target.closest('[data-go]');if(page){go(byId.get(page.dataset.go),true,true,false);if($("outline").open)$("outline").close();return}
+ const step=event.target.closest('[data-step-action]');if(step){advance(Number(step.dataset.stepAction));return}
+ if(event.target.closest('[data-focus-reset]'))handleSceneAction({type:'reset'});
+});
+$("prev").onclick=()=>go(current-1,true);$("next").onclick=()=>go(current+1,true);
+$("play-prev").onclick=()=>go(current-1);$("play-next").onclick=()=>go(current+1);
+$("outline-open").onclick=()=>$("outline").showModal();$("outline-close").onclick=()=>$("outline").close();
+$("print-open").onclick=()=>window.print();
+function openSpeaker(){
+ if(speakerWindow&&!speakerWindow.closed){speakerWindow.focus();return speakerWindow}
+ const url=new URL(location.href);url.searchParams.set('presenter','1');url.hash='slide-'+activeSlide().id;
+ speakerWindow=window.open(url.href,'html-ppt-speaker','width=1400,height=850');
+ if(!speakerWindow)alert('浏览器阻止了演讲者窗口，请允许此页面打开弹窗。');
+ return speakerWindow;
+}
+$("speaker-open").onclick=openSpeaker;
+function enterPlayback(){
+ const panel=$('play-status');
+ if('getScreenDetails' in window){
+  const win=openSpeaker();panel.textContent='正在检测第二屏…';
+  window.getScreenDetails().then(details=>{
+   if(!win||win.closed)return;
+   const other=details.screens.find(s=>s!==details.currentScreen);
+   if(!other){panel.textContent='可手动移动讲师窗口';return}
+   try{win.moveTo(other.availLeft,other.availTop);win.resizeTo(other.availWidth,other.availHeight);panel.textContent='讲师窗口已移至第二屏'}catch(e){panel.textContent='请手动将讲师窗口移至第二屏'}
+  }).catch(()=>panel.textContent='未获跨屏权限，请手动移动讲师窗口');
+ }else panel.textContent='可手动打开讲师窗口并移动到第二屏';
+ document.body.classList.add('playback');fit();
+ window.TeachingEntrances?.chapter(elements.get(activeSlide().id));
+ if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});
+}
+function exitPlayback(){document.body.classList.remove('playback');fit();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
+$("play-open").onclick=enterPlayback;$("play-exit").onclick=exitPlayback;
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('playback'))exitPlayback();fit()});
+function handleKeys(event){
+ if(event.altKey||event.ctrlKey||event.metaKey||event.target.closest('input,textarea,select,[contenteditable]')||$("outline").open)return;
+ if(['ArrowDown','PageDown'].includes(event.key)){event.preventDefault();advance(1)}
+ else if(['ArrowUp','PageUp'].includes(event.key)){event.preventDefault();advance(-1)}
+ else if(event.key==='ArrowRight'){event.preventDefault();go(current+1)}
+ else if(event.key==='ArrowLeft'){event.preventDefault();go(current-1)}
+ else if(event.key==='Escape'&&document.body.classList.contains('playback'))exitPlayback();
+}
+document.addEventListener('keydown',handleKeys);
+function syncMessage(event){
+ const peer=document.body.classList.contains('speaker-mode') ? window.opener : speakerWindow;
+ const m=event.data;
+ if(!peer || event.source!==peer || !m || m.deck!=='html-ppt')return;
+ if(location.protocol!=='file:' && event.origin!==location.origin)return;
+ if(m.type==='ready'){syncState();return}
+ if(m.type==='command' && !presenter && m.id===activeSlide().id){
+  if(m.kind==='interact')handleSceneAction(m.action);
+  else if(m.kind==='advance' && (m.direction===1 || m.direction===-1))advance(m.direction);
+  else if(m.kind==='go' && byId.has(m.target))go(byId.get(m.target),false,true,m.adjacent!==false);
+  return;
+ }
+ if(m.type!=='state' || !byId.has(m.id))return;
+ const index=byId.get(m.id), s=slides[index];
+ if(!Number.isInteger(m.step) || m.step<firstStep(s) || m.step>lastStep(s))return;
+ if(m.value!=null && (s.motion?.type!=='parameter' || m.step!==lastStep(s) ||
+   !Number.isFinite(m.value) || m.value<s.motion.x.min || m.value>s.motion.x.max))return;
+ let nextScene=null;
+ if(s.scene){
+  const data=m.scene;
+  if(!presenter || !data || data.stage!==m.step || typeof data.playing!=='boolean' ||
+     !Number.isInteger(data.position) || !['fcfs','sjf'].includes(data.variant))return;
+  if(data.selection!=null){
+   const selectable=s.scene.type==='focus'
+    ? s.scene.rows.some((_,i)=>String(i)===data.selection)
+    : (s.scene.objects||s.scene.nodes||[]).some(r=>r.id===data.selection);
+   if(!selectable)return;
+  }
+  if(s.scene.type==='replay'){
+   if(data.position<0 || data.position>TeachingScenes.replay.info(s.scene,data.variant).end)return;
+  }else if(CinemaControls.has(s.scene)){
+   if(data.playing || data.selection!=null || !CinemaControls.positionOK(data.position))return;
+   if(data.impulse!=null && !CinemaControls.validImpulse(s.scene,data.impulse))return;
+  }else if(data.playing || data.position!==0)return;
+  nextScene={stage:m.step,selection:data.selection??null,position:data.position,playing:data.playing,variant:data.variant};
+  if(CinemaControls.has(s.scene) && data.impulse!=null)nextScene.impulse=data.impulse;
+ }
+ setStage(s,m.step,m.value,current!==index,nextScene);
+ if(current!==index)go(index,false,false,false);
+ else renderSpeaker();
+}
+addEventListener('message',syncMessage);
+const savedNotesKey='html-ppt-notes:'+deck.title;
+let savedNotes={};try{savedNotes=JSON.parse(localStorage.getItem(savedNotesKey)||'{}')}catch(e){}
+function speakerPreview(boxId,index,stage,value=null){
+ const box=$(boxId), s=slides[index];
+ if(!s){box.replaceChildren();box.hidden=true;return}
+ box.hidden=false;
+ let clone=box.firstElementChild;
+ if(!clone || clone.dataset.previewId!==s.id){
+  clone=elements.get(s.id).cloneNode(true);
+  clone.hidden=false;clone.removeAttribute('data-slide-id');clone.dataset.previewId=s.id;
+  clone.querySelector('.motion-summary')?.remove();
+  clone.querySelector('.scene-summary')?.remove();
+  clone.querySelector('.scene-live')?.replaceChildren();
+  clone.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+  box.replaceChildren(clone);
+ }
+ const isCurrent=boxId==='speaker-current';
+ clone.inert=!isCurrent;
+ const st=s.scene ? (isCurrent ? sceneStates.get(s.id) : preset(s,stage,sceneStates.get(s.id))) : null;
+ renderStage(s,clone,stage,value,true,st,isCurrent);
+ clone.style.transform='scale('+box.clientWidth/1280+')';
+}
+function renderSpeaker(){
+ if(!document.body.classList.contains('speaker-mode'))return;
+ const s=activeSlide(), stage=stepState.get(s.id), model=s.motion||s.scene;
+ const hasNextStage=model && stage<lastStep(s);
+ const value=parameters.get(s.id)??null;
+ $('speaker-meta').textContent='第 '+(current+1)+' / '+slides.length+' 页 · '+s.chapter+' · 建议 '+(s.minutes||0)+' 分钟';
+ $('speaker-current-title').textContent=s.title;
+ $('speaker-next-kind').textContent=hasNextStage?'下一阶段':'下一页';
+ $('speaker-next-title').textContent=hasNextStage?model.stages[stage+1].label:(slides[current+1]?.title||'演示结束');
+ speakerPreview('speaker-current',current,stage,value);
+ if(hasNextStage)speakerPreview('speaker-next',current,stage+1);
+ else speakerPreview('speaker-next',current+1,slides[current+1]?stepState.get(slides[current+1].id):0,parameters.get(slides[current+1]?.id)??null);
+ $('motion-guidance').hidden=!model;
+ drawSceneTools(s);
+ if(model){
+  const st=model.stages[stage];
+  $('motion-position').textContent=s.scene?sceneStageLabel(s,sceneStates.get(s.id)):'阶段 '+(stage+1)+' / '+model.stages.length+' · '+st.label;
+  $('motion-cue').textContent=st.cue;
+  $('motion-note').textContent=st.notes||'';
+  $('motion-note').hidden=!st.notes;
+  const editable=model.type==='parameter' && stage===lastStep(s);
+  $('parameter-controls').hidden=!editable;
+  if(editable){
+   const control=$('speaker-parameter'), actual=value??st.x;
+   control.min=model.x.min;control.max=model.x.max;control.step=model.x.step;control.value=actual;
+   $('parameter-label').textContent=model.x.label+'　'+actual+(model.x.unit||'');
+   $('parameter-reset').disabled=value==null;
+  }
+ }
+ const notes=$('speaker-notes');
+ if(notes.dataset.page!==s.id || document.activeElement!==notes) notes.value=savedNotes[s.id]??s.notes??'';
+ notes.dataset.page=s.id;
+ $('speaker-connect').textContent=window.opener&&!window.opener.closed?'已连接学员画面':'未连接学员画面';
+ $('speaker-prev').disabled=current===0;
+ $('speaker-next-page').disabled=current===slides.length-1;
+ $('speaker-step-back').disabled=current===0 && stage<=firstStep(s);
+ $('speaker-step-next').disabled=current===slides.length-1 && stage>=lastStep(s);
+}
+function drawSceneTools(s){
+ const box=$('scene-speaker-tools'), m=s.scene;
+ if(CinemaControls.has(m)){CinemaControls.draw(box,s,sceneStates.get(s.id),handleSceneAction,true);return}
+ box.hidden=!['focus','regroup','atlas','replay'].includes(m?.type);
+ if(box.hidden){box.replaceChildren();delete box.dataset.slide;return}
+ const st=sceneStates.get(s.id);
+ if(box.dataset.slide!==s.id){
+  box.dataset.slide=s.id;
+  const options=records=>records.map(r=>'<option value="'+esc(r.id)+'">'+esc(r.label)+'</option>').join('');
+  if(m.type==='focus'){
+   box.innerHTML='<label>临时查看 <select data-sc-row><option value="">使用本步重点</option>'+m.rows.map((row,i)=>'<option value="'+i+'">'+esc(row[0])+'</option>').join('')+'</select></label><div class="scene-buttons"><button type="button" data-sc-reset>恢复本步重点</button></div>';
+   box.querySelector('[data-sc-row]').onchange=e=>handleSceneAction(e.target.value===''?{type:'reset'}:{type:'focus-row',row:Number(e.target.value)});
+  }else if(m.type==='regroup' || m.type==='atlas'){
+   box.innerHTML='<label>'+(m.type==='atlas'?'查看区域':'锁定对象')+' <select data-sc-pick>'+
+    (m.type==='regroup'?'<option value="">不锁定</option>':'')+options(m.objects||m.nodes)+'</select></label><div class="scene-buttons">'+
+    (m.type==='atlas'?'<button type="button" data-sc-up>返回上层</button>':'')+'<button type="button" data-sc-reset>恢复本步预设</button></div>';
+   box.querySelector('[data-sc-pick]').onchange=e=>handleSceneAction({type:'select',id:e.target.value||null});
+   if(m.type==='atlas')box.querySelector('[data-sc-up]').onclick=()=>handleSceneAction({type:'up'});
+  }else{
+   box.innerHTML='<label>右侧处理规则 <select data-sc-rule><option value="sjf">短任务优先</option><option value="fcfs">先到先办</option></select></label>'+
+    '<label>共享时间 <output></output> <input type="range" min="0" step="1" aria-label="回放时间"></label>'+
+    '<div class="scene-buttons"><button type="button" data-sc-play></button><button type="button" data-sc-div>首次分歧</button><button type="button" data-sc-reset>恢复本步预设</button></div>';
+   box.querySelector('[data-sc-rule]').onchange=e=>handleSceneAction({type:'variant',variant:e.target.value});
+   box.querySelector('input').oninput=e=>handleSceneAction({type:'seek',position:e.target.valueAsNumber});
+   box.querySelector('[data-sc-play]').onclick=()=>handleSceneAction({type:sceneStates.get(s.id).playing?'pause':'play'});
+   box.querySelector('[data-sc-div]').onclick=()=>{
+    const point=TeachingScenes.replay.info(m,sceneStates.get(s.id).variant).divergence;
+    if(point!=null)handleSceneAction({type:'seek',position:point});
+   };
+  }
+  box.querySelector('[data-sc-reset]').onclick=()=>handleSceneAction({type:'reset'});
+ }
+ if(m.type==='replay'){
+  const info=TeachingScenes.replay.info(m,st.variant), range=box.querySelector('input');
+  range.max=info.end;range.value=st.position;
+  box.querySelector('output').textContent=st.position+' '+(m.unit||'');
+  box.querySelector('[data-sc-rule]').value=st.variant;
+  box.querySelector('[data-sc-play]').textContent=st.playing?'暂停':'同步播放';
+  box.querySelector('[data-sc-div]').disabled=info.divergence==null;
+ }else if(m.type==='focus'){
+  box.querySelector('select').value=st.selection??'';
+  box.querySelector('[data-sc-reset]').disabled=st.selection===null;
+ }else{
+  const selected=st.selection||(m.type==='atlas'?m.stages[st.stage].focus:'');
+  box.querySelector('select').value=selected;
+  if(m.type==='atlas')box.querySelector('[data-sc-up]').disabled=!m.nodes.find(n=>n.id===selected)?.parent;
+ }
+}
+if(new URLSearchParams(location.search).get('presenter')==='1'){
+ document.body.classList.add('speaker-mode');
+ const shell=document.createElement('section');
+ shell.className='speaker-shell';
+ shell.innerHTML=`
+ <header class="speaker-head"><div><h1>演讲者视图</h1><div class="speaker-meta" id="speaker-meta"></div></div>
+  <div class="speaker-actions"><span class="speaker-clock" id="speaker-clock">00:00</span><button id="speaker-reset-clock">重置计时</button>
+  <button id="speaker-prev">← 上一页</button><button id="speaker-step-back">↑ 上一步</button><button id="speaker-step-next">↓ 下一步</button><button id="speaker-next-page">下一页 →</button></div></header>
+ <div class="speaker-grid">
+  <section class="speaker-panel speaker-monitor"><h2>当前页 · <span id="speaker-current-title"></span></h2><div class="speaker-preview" id="speaker-current"></div>
+   <div class="speaker-up-next"><div class="speaker-preview" id="speaker-next"></div><div><small id="speaker-next-kind">下一页</small><h3 id="speaker-next-title"></h3></div></div>
+  </section>
+  <section class="speaker-panel speaker-reader">
+   <div class="motion-speaker-controls" id="motion-guidance" hidden><strong id="motion-position"></strong><p id="motion-cue"></p><p id="motion-note"></p><div id="scene-speaker-tools" hidden></div>
+    <div id="parameter-controls" hidden><label id="parameter-label" for="speaker-parameter"></label><input id="speaker-parameter" type="range"><button id="parameter-reset" type="button">恢复预设</button></div>
+   </div>
+   <h2><label for="speaker-notes">整页讲稿</label></h2><textarea class="speaker-notes" id="speaker-notes"></textarea>
+   <div class="speaker-note-actions"><button id="speaker-reset-note">恢复原稿</button><div class="speaker-hint" id="speaker-connect"></div></div>
+  </section></div>`;
+ document.body.appendChild(shell);document.title='演讲者视图 · '+deck.title;
+ $("speaker-prev").onclick=()=>go(current-1);$("speaker-next-page").onclick=()=>go(current+1);
+ $("speaker-step-back").onclick=()=>advance(-1);$("speaker-step-next").onclick=()=>advance(1);
+ $('speaker-parameter').oninput=e=>setParameter(e.target.valueAsNumber);
+ $('parameter-reset').onclick=()=>setParameter(null);
+ $("speaker-reset-clock").onclick=()=>elapsedStart=Date.now();
+ $("speaker-notes").oninput=function(){savedNotes[activeSlide().id]=this.value;try{localStorage.setItem(savedNotesKey,JSON.stringify(savedNotes))}catch(e){}};
+ $("speaker-reset-note").onclick=()=>{delete savedNotes[activeSlide().id];$("speaker-notes").value=activeSlide().notes||'';try{localStorage.setItem(savedNotesKey,JSON.stringify(savedNotes))}catch(e){}};
+ setInterval(()=>{const seconds=Math.floor((Date.now()-elapsedStart)/1000);$("speaker-clock").textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')},1000);
+ const initial=decodeURIComponent(location.hash.slice(7));if(byId.has(initial))go(byId.get(initial),false,false,false);
+ renderSpeaker();if(window.opener&&!window.opener.closed)window.opener.postMessage({deck:'html-ppt',type:'ready'},'*');
+ }else{
+ const initial=decodeURIComponent(location.hash.slice(7));
+ go(byId.has(initial)?byId.get(initial):0,false,true,false);
+ if(!initial)window.TeachingEntrances?.chapter(elements.get(activeSlide().id));
+}
+</script>
+</body>
+</html>

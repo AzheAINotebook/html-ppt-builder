@@ -1,0 +1,20 @@
+{
+  "title":"仓库班前会", "slides":[
+    {"id":"stock-comparison","chapter":"收发与结存","layout":"content","title":"是什么改变了当天的库存增量？",
+     "motion":{"type":"comparison","series":["入库","出库","净增加"],"max":20,"unit":"箱",
+       "stages":[
+         {"label":"日常收发","cue":"先核对入库和出库。","values":[10,3,7],"summary":"10 箱入库，3 箱出库。"},
+         {"label":"集中补货","cue":"出库量保持一致。","values":[15,3,12],"summary":"入库多了 5 箱，库存增量也多了 5 箱。"},
+         {"label":"出库高峰","cue":"看看出库增加的影响。","values":[15,9,6],"summary":"出库增加到 9 箱，净增加降到 6 箱。"}],
+       "footnote":"三组情境采用相同口径。净增加等于入库减去出库。"}},
+    {"id":"parcel-cost","chapter":"配送报价","layout":"content","title":"同一批订单，多发几件要加多少钱？",
+     "motion":{"type":"parameter","x":{"label":"包裹数量","unit":"件","min":1,"max":10,"step":1},
+       "y":{"label":"本批运费","unit":"元","decimals":0},"formula":{"kind":"linear","slope":2,"intercept":8},
+       "formulaText":"本批运费 = 8 元 + 每件 2 元 × 件数","fixed":{"label":"每批起步价","value":"8 元"},
+       "stages":[{"label":"先发两件","cue":"先看两件的运费。","x":2},{"label":"试算八件","cue":"先留时间心算。","x":8,"predict":true},{"label":"揭晓并试算","cue":"再调节件数。","x":8}]}},
+    {"id":"dispatch-time","chapter":"发车记录","layout":"content","title":"周检当天，已发出几班车？",
+     "motion":{"type":"timeline","seriesLabel":"本月累计发车","unit":"班","events":[["2025-01-01",2],["2025-01-04",5],["2025-01-10",6],["2025-01-28",10]],
+       "annotation":{"date":"2025-01-08","label":"车辆周检"},"finalMetric":{"value":"10","unit":"班","label":"截至月底累计发车"},
+       "stages":[{"label":"月初","cue":"先看月初的发车记录。","date":"2025-01-01"},{"label":"周检当天","cue":"在 8 日周检时停下来。","date":"2025-01-08"},{"label":"月底","cue":"查看月底累计数量。","date":"2025-01-28"}]}}
+  ]
+}

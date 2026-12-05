@@ -1,0 +1,18 @@
+[
+  {"id":"chapter-entrance","group":"开场与呈现","title":"章节标题入场","cue":"这一章开场利落一点。","start":"service-opening","actions":[{"entrance":true}]},
+  {"id":"grouped-icons","group":"开场与呈现","title":"并列图标入场","cue":"这三项服务一起带出来，我接着讲。","start":"service-group","compare":"step-talk","poster":1,"actions":[{"stage":1}]},
+  {"id":"step-talk","group":"开场与呈现","title":"分步讲解","cue":"这三项服务我一项一项讲，先讲第一项。","start":"service-walk","compare":"grouped-icons","actions":[{"stage":1},{"stage":2},{"stage":3}]},
+  {"id":"focus","group":"日常讲解","title":"重点聚焦","cue":"先看退款率这一行，有问题再看服务满意度。","start":"weekly-refunds","actions":[{"stage":1},{"interact":{"type":"focus-row","row":3}}]},
+  {"id":"compare","group":"日常讲解","title":"前后对照","cue":"先看旧方案，再看我们改了哪儿。","start":"approval-change","actions":[{"stage":1}]},
+  {"id":"reveal","group":"日常讲解","title":"提问揭晓","cue":"先让大家判断这封邮件能不能发，再揭晓答案和依据。","start":"attachment-check","actions":[{"stage":1}]},
+  {"id":"zoom","group":"日常讲解","title":"局部放大","cue":"先看全图，再放大右上角的「发送前确认」，然后回到全图。","start":"confirm-setting","actions":[{"stage":1},{"stage":2}]},
+  {"id":"carry","group":"结论与转场","title":"跨页接续","cue":"下一页接着讲退款率。","start":"weekly-metrics","actions":[{"stage":1},{"page":"review-decision"}]},
+  {"id":"decision","group":"结论与转场","title":"决定留场","cue":"讲完这两项原因，只留下本周的决定。","start":"review-decision","actions":[{"stage":1}]},
+  {"id":"checklist","group":"结论与转场","title":"图标确认","cue":"讲到核对附件，让勾落下来，再进入下一步。","start":"check-attachment","actions":[{"stage":1},{"stage":2}]},
+  {"id":"chart-comparison","group":"数据变化","title":"分步数据对照","cue":"先看日常收发量，再分别看补货和出库高峰对库存的影响。","start":"stock-comparison","actions":[{"stage":1},{"stage":2}]},
+  {"id":"parameter","group":"数据变化","title":"参数推演","cue":"固定起步价，先猜八件的运费，再改件数试算。","start":"parcel-cost","actions":[{"stage":1},{"stage":2},{"parameter":5}]},
+  {"id":"timeline","group":"数据变化","title":"时间轴停点","cue":"先停在周检当天，看看当时已经发了几班车，再看到月底。","start":"dispatch-time","actions":[{"stage":1},{"stage":2}]},
+  {"id":"regroup","group":"深入演示","title":"对象重排","cue":"选中纽约代表，看看改按投票权分组后它去了哪里。","start":"who-votes","actions":[{"interact":{"type":"select","id":"new-york"}},{"stage":1},{"stage":2}]},
+  {"id":"atlas","group":"深入演示","title":"全景钻取","cue":"先看回答问题的全流程，再进入检索环节核查一条证据。","start":"answer-atlas","actions":[{"stage":1},{"stage":2},{"stage":3}]},
+  {"id":"replay","group":"深入演示","title":"双场景同步回放","cue":"两边用同一批订单，停在第一次选了不同订单的时刻。","start":"two-queues","actions":[{"stage":1},{"stage":2}]}
+]
