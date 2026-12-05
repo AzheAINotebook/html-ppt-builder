@@ -2,9 +2,9 @@
 
 把一份周报、培训材料或讲课大纲做成可以现场讲的 **16:9 HTML 幻灯片**。观众看投影，讲师在自己的屏幕看备注、下一页和计时。生成的 HTML 文件可以离线打开，也可以直接发给同事。
 
-![《一个 5 人团队的算账提案》新版封面，工时表盘显示排版与对齐占案例工时的 32%](examples/previews/team-cover.png)
+[![循环预览：工时表盘开场、成本卡翻面、团队人数变化时实时测算](examples/previews/team-overview.gif)](examples/previews/team-overview.mp4)
 
-[观看开场动画（MP4）](examples/previews/team-opening.mp4) · [下载七页互动演示（HTML）](examples/team-proposal.html)
+[观看高清演示（MP4）](examples/previews/team-overview.mp4) · [下载七页互动演示（HTML）](examples/team-proposal.html)
 
 打开 HTML，先看表针从零扫到 12.8 小时，再按 **→** 查看一周的工时分布。第 6 页可以调节团队人数，观察工时和折合价值如何变化。在 GitHub 的 HTML 文件页点 **Download raw file**，下载后用浏览器打开即可。
 
