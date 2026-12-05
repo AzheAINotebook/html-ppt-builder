@@ -39,6 +39,8 @@
 .key{width:12px;height:12px;display:inline-block;margin-right:5px;border-radius:2px}.key.old{background:#ecb784}.key.new{background:#83d8bc}
 #roiPlot{width:100%;height:auto;display:block;overflow:visible}#roiPlot text{font:15px "Segoe UI","Microsoft YaHei",sans-serif;fill:#bbcbd1}
 #roiPlot .number{font-size:17px;font-weight:600;fill:#fff}.roi-foot{margin-top:5px;text-align:right}.roi-foot b{color:#a7efd5}
+#roiPlot rect{transform-box:fill-box;transform-origin:center bottom}
+@media print,(prefers-reduced-motion:reduce){#roiPlot [data-delay]{transform:none!important;opacity:1!important}}
 </style><main>
 <section id="cover" data-title="提案定调" data-sec="12" data-note="封面停两秒。一个五人团队，每到周五都要留时间做汇报。今天我们算一笔账，这些时间到底花在哪里，换工具又能拿回多少？"><div class="cover-copy"><small>团队效能提案</small><h1>一个 <em>5</em> 人团队的<br>算账提案</h1><p>每周 40 小时，花在了哪里？</p><span class="assumption">按案例假设测算</span></div>
 <figure class="dial"><svg viewBox="0 0 600 550" aria-label="40 小时中，排版与对齐占 32%，折合 12.8 小时" role="img">
@@ -192,7 +194,21 @@ function set(v){state[current().id]=v;render()}
 $('.target').onmouseenter=()=>set(1);$('.target').onmouseleave=()=>{if(current().id==='audit')set(0)};$('#friction').onclick=()=>advance(1);$('.flip').onclick=()=>set(1-step());$('.flip').onkeydown=e=>{if(e.key==='Enter')set(1-step())};
 const fmt=x=>Math.round(x).toLocaleString('en-US');
 // Both series share a zero baseline and the same hours scale.
+let workloadEntrance = null;
+function revealWorkload(slide) {
+  if (workloadEntrance === null || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const elapsed = performance.now() - workloadEntrance;
+  slide.querySelectorAll('#roiPlot [data-delay]').forEach(node => {
+    const label = node.matches('text');
+    const duration = label ? 360 : 1250;
+    const delay = Number(node.dataset.delay) - elapsed;
+    if (delay + duration <= 0) return;
+    node.animate(label ? [{opacity:0},{opacity:1}] : [{transform:'scaleY(0)'},{transform:'scaleY(1)'}],
+      {duration, delay, easing:'cubic-bezier(.25,.65,.25,1)', fill:'backwards'});
+  });
+}
 function drawWorkload(total, remaining) {
+  workloadEntrance = null;
   const plot = document.getElementById('roiPlot');
   const magnitude = 10 ** Math.floor(Math.log10(total));
   const ceiling = Math.ceil(total / (magnitude / 2)) * magnitude / 2;
@@ -207,8 +223,8 @@ function drawWorkload(total, remaining) {
     const center = 117 + (quarter - 1) * 161;
     for (const [annual, offset, color] of [[total,-31,'#ecb784'],[remaining,5,'#83d8bc']]) {
       const value = annual * quarter / 4, top = y(value);
-      parts.push(`<rect x="${center+offset}" y="${top}" width="27" height="${bottom-top}" rx="3" fill="${color}"><title>${quarter*12} 周：${fmt(value)} 小时</title></rect>`);
-      if (quarter === 4) parts.push(`<text class="number" x="${center+offset+13}" y="${top-9}" text-anchor="middle">${fmt(value)}</text>`);
+      parts.push(`<rect data-delay="${(quarter-1)*300}" x="${center+offset}" y="${top}" width="27" height="${bottom-top}" rx="3" fill="${color}"><title>${quarter*12} 周：${fmt(value)} 小时</title></rect>`);
+      if (quarter === 4) parts.push(`<text class="number" data-delay="1880" x="${center+offset+13}" y="${top-9}" text-anchor="middle">${fmt(value)}</text>`);
     }
     parts.push(`<text x="${center}" y="202" text-anchor="middle">第 ${quarter*12} 周</text>`);
   }
@@ -222,7 +238,7 @@ oldNodes.forEach(()=>$('.map').insertAdjacentHTML('beforeend','<div class="node"
 function replay(){let s=state.replay||0,f=s>0,nodes=f?newNodes:oldNodes;$('#replay').classList.toggle('fresh',f);all('.node').forEach((x,i)=>{x.hidden=!nodes[i];if(nodes[i]){let [v,a,b]=nodes[i];x.textContent=v;x.style.setProperty('--x',a+'%');x.style.setProperty('--y',b+'%')}});$('.map g').innerHTML=(f?['M235 142H407','M596 142H758']:['M152 138L252 78','M382 75L460 148','M639 154L697 86','M805 91L870 175','M855 232Q664 308 554 208','M483 188Q277 248 151 169']).map(d=>'<path d="'+d+'"/>').join('');$('.status').textContent=f?'✓ 一次成型，直接演示，准时下班':'依然在微调像素，离准时下班还有 3 小时';all('.switch button').forEach((x,i)=>x.classList.toggle('selected',i===+f));$('.endbtn').hidden=s!==1;$('.ending').hidden=s!==2}
 all('.switch button').forEach((x,i)=>x.onclick=()=>set(i));$('.endbtn').onclick=()=>set(2);
 function render(){slides.forEach((s,i)=>s.classList.toggle('on',i===index));$('.grid').classList.toggle('focus',!!state.audit);all('.step').forEach((x,i)=>x.classList.toggle('active',i<=(state.friction||0)));$('.flowline').hidden=state.friction!==2;$('.flip').classList.toggle('turned',!!state.bill);replay();all('.badge').forEach(x=>x.style.viewTransitionName=current().contains(x)?'cost':'none');page.textContent=String(index+1).padStart(2,'0')+' / 07';hint.textContent=({cover:'空格或 → 翻页',audit:'移入第三栏聚焦 · → 继续',friction:'单击或按空格展开',bill:'点击卡片揭晓 · → 继续',bridge:'个人工时追踪 → 团队成本模型',roi:'拖动滑块推演 · → 继续',replay:step()===2?'提案完':'点击切换场景 · 空格推进'})[current().id];sync()}
-function go(i,auto=false){i=Math.max(0,Math.min(6,i));if(i===index)return;clearTimeout(tour);let old=current().id;let paint=()=>{index=i;render();$('aside').classList.remove('open')};if(document.startViewTransition&&(['bill','bridge'].includes(old))&&i===index+1)document.startViewTransition(paint);else paint();if(auto&&i===4)tour=setTimeout(()=>go(5),1500)}
+function go(i,auto=false){i=Math.max(0,Math.min(6,i));if(i===index)return;clearTimeout(tour);let old=current().id;let paint=()=>{index=i;workloadEntrance=current().id==='roi'?performance.now():null;render();if(current().id==='roi')revealWorkload(current());$('aside').classList.remove('open')};if(document.startViewTransition&&(['bill','bridge'].includes(old))&&i===index+1)document.startViewTransition(paint);else paint();if(auto&&i===4)tour=setTimeout(()=>go(5),1500)}
 function advance(d,autoBridge=true){let s=step(),limit=caps[current().id]||0;if(s+d>=0&&s+d<=limit)set(s+d);else go(index+d,d>0 && autoBridge)}
 prev.onclick=()=>go(index-1);next.onclick=()=>go(index+1,true);menu.onclick=()=>$('aside').classList.toggle('open');slides.forEach((s,i)=>{let b=document.createElement('button');b.textContent=(i+1)+'　'+s.dataset.title;b.onclick=()=>{go(i);$('aside').classList.remove('open');menu.focus()};$('aside').append(b)});
 play.onclick=()=>document.documentElement.requestFullscreen();document.onfullscreenchange=()=>document.body.classList.toggle('play',!!document.fullscreenElement);
@@ -261,6 +277,7 @@ function updatePreview(frame, slide){
   clone.classList.add('on');
   clone.querySelectorAll('input').forEach((x,i)=>x.value=slide.querySelectorAll('input')[i].value);
   doc.querySelector('main').replaceChildren(clone);
+  if(slide.id==='roi' && slide===current()) revealWorkload(clone);
   doc.documentElement.style.setProperty('--thumb',frame.clientWidth/1280);
 }
 function sync(){
