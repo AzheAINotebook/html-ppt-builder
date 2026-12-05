@@ -23,7 +23,9 @@
 
 右侧是讲师窗口，左侧是观众看到的投影。在第 4 页点「下一步」，成本卡翻面，两边同时显示 43.8%。继续推进，可以停在「从个人到团队」提问；进入测算页后，在讲师屏把人数从 5 调到 20，两边的年度估算一起更新。讲稿可逐页编辑、保存，也可点「恢复原稿」还原当前页。
 
-[![新版讲师窗口与投影同步播放：翻卡、手动翻页、团队人数联动测算](examples/previews/presenter-live.gif)](examples/previews/presenter-live.mp4)
+| 观众屏 · 投影画面 | 讲师屏 · 演讲者窗口 |
+| :---: | :---: |
+| [![观众屏：成本卡翻面，再切到团队测算](examples/previews/live-audience.gif)](examples/previews/live-audience.mp4) | [![讲师屏：推进步骤、查看讲稿、调节团队人数](examples/previews/live-speaker.gif)](examples/previews/live-speaker.mp4) |
 
 ---
 
