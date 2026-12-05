@@ -6,7 +6,7 @@
 
 [![循环预览：工时表盘开场、成本卡翻面、团队人数变化时实时测算](examples/previews/team-overview.gif)](examples/previews/team-overview.mp4)
 
-🎬 [观看高清演示（MP4）](examples/previews/team-overview.mp4) · 🎮 [下载 7 页互动样例（HTML）](examples/team-proposal.html)
+🎬 [观看高清演示（MP4）](examples/previews/team-overview.mp4) · [视频原版 HTML（含逐页讲稿）](examples/team-proposal-original.html) · [新版 HTML（动态表盘封面）](examples/team-proposal.html)
 
 ---
 
